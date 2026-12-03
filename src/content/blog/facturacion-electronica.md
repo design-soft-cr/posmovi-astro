@@ -1,8 +1,9 @@
 ---
-title: "Facturación electrónica"
+title: "Facturación electrónica en Costa Rica: guía de la versión 4.4"
 h1: "Facturación electrónica en Costa Rica: qué es, cómo funciona y requisitos"
 description: "Guía de facturación electrónica en Costa Rica: versión 4.4, Hacienda, TRIBU-CR, CAByS, XML, comprobantes y aspectos que debe revisar un negocio."
 pubDate: 2026-08-24
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Facturación electrónica"
 tags: ["facturación electrónica", "factura electrónica Costa Rica", "Hacienda", "TRIBU-CR", "CAByS", "XML", "versión 4.4"]
@@ -58,9 +59,16 @@ La configuración inicial merece especial atención. Un nombre de producto claro
 
 La versión 4.4 corresponde a las estructuras técnicas vigentes para la emisión de comprobantes electrónicos en Costa Rica. Hacienda publicó sus anexos, esquemas y documentación técnica para definir los campos, catálogos y validaciones que deben utilizar los sistemas emisores.
 
-De acuerdo con la presentación oficial de Hacienda, la versión 4.4 fue de uso voluntario desde el 1 de abril de 2025 y pasó a ser obligatoria el 1 de septiembre de 2025, después de un periodo de convivencia con la versión anterior. La fuente técnica que debe consultarse ante cualquier actualización es el documento oficial de [Anexos y Estructuras de la versión 4.4](https://www.hacienda.go.cr/docs/ANEXOS_Y_ESTRUCTURAS_V4.4.pdf).
+La versión 4.4 se estableció en las disposiciones técnicas de la resolución MH-DGT-RES-0027-2024 ([resumen de KPMG](https://kpmg.com/cr/es/home/tendencias/2024/11/newsflash-noviembre-2024-4.html)). De acuerdo con la presentación oficial de Hacienda, la versión 4.4 fue de uso voluntario desde el 1 de abril de 2025 y pasó a ser obligatoria el 1 de septiembre de 2025, después de un periodo de convivencia con la versión anterior. La fuente técnica que debe consultarse ante cualquier actualización es el documento oficial de [Anexos y Estructuras de la versión 4.4](https://www.hacienda.go.cr/docs/ANEXOS_Y_ESTRUCTURAS_V4.4.pdf).
 
 Para un negocio, esto significa que el proveedor de facturación debe mantener su solución alineada con las estructuras y validaciones publicadas. Para una persona desarrolladora, implica trabajar con los esquemas técnicos, códigos y reglas documentados por Hacienda, no únicamente cambiar el número de versión mostrado en pantalla.
+
+## SINPE Móvil y recibo electrónico de pago
+
+Dos cambios de la versión 4.4 afectan la operación diaria:
+
+- **SINPE Móvil** se identifica como medio de pago en el comprobante. Es un cambio en la información que se reporta, según explica [Delfino.cr](https://delfino.cr/2025/09/factura-electronica-4-4-entra-en-vigor-y-cada-pago-por-sinpe-debera-quedar-en-la-factura).
+- El **recibo electrónico de pago (REP)** documenta cobros en escenarios definidos, como ciertas ventas a crédito y ventas al Estado. Confirma con tu contador si aplica a tu actividad.
 
 ## ¿Qué relación tiene TRIBU-CR con la facturación electrónica?
 

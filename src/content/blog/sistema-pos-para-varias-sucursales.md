@@ -3,7 +3,7 @@ title: "Sistema POS para varias sucursales"
 h1: "Cómo administrar varias sucursales desde un solo sistema POS"
 description: "Guía para elegir un sistema POS para varias sucursales: inventario por local, traslados, usuarios, precios y reportes consolidados."
 pubDate: 2026-08-06
-updatedDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Gestión de negocios"
 tags: ["sistema POS para varias sucursales", "POS multisucursal", "inventario por sucursal", "traslados entre bodegas", "reportes consolidados"]
@@ -71,6 +71,10 @@ Con ambos niveles puedes comparar desempeño, detectar inventario inmovilizado y
 Si un cliente compra en varias sucursales, conviene mantener una ficha central para evitar registros duplicados. Cuando el negocio vende a crédito, también debe definir si los abonos pueden recibirse en cualquier local y cómo se reflejan en el estado de cuenta.
 
 La regla debe estar clara antes de configurar el sistema.
+
+## Sucursales y terminales en la facturación de Costa Rica
+
+Los comprobantes electrónicos identifican la sucursal y la terminal en su numeración consecutiva. Antes de abrir un local, define con tu contador y tu proveedor cómo se asignan, qué usuarios operan en cada terminal y cómo se consultan los documentos por ubicación. Revisa la [guía de facturación electrónica en Costa Rica](/blog/facturacion-electronica/).
 
 ## Qué revisar antes de implementar un POS multisucursal
 

@@ -1,0 +1,40 @@
+---
+import type { RegionHome } from "../data/regions";
+interface Props { region?: RegionHome }
+const { region } = Astro.props;
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import Hero from "@components/control-inventario/Hero.astro";
+import Overview from "@components/control-inventario/Overview.astro";
+import PerfilProducto from "@components/control-inventario/PerfilProducto.astro";
+import RuteoEntregas from "@components/control-inventario/RuteoEntregas.astro";
+import SoftwareInventario from "@components/control-inventario/SoftwareInventario.astro";
+import TrasladoBodegas from "@components/control-inventario/TrasladoBodegas.astro";
+import { regionSections } from "../data/regions";
+import { regionalPageCopy } from "../data/regions/pages";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const copy = region && regionalPageCopy(region).inventory;
+const sections = region && regionSections(region);
+const title = copy?.title ?? "Software de Control de Inventario para Negocios | Posmovi";
+const description = copy?.description ??
+  "Software de control de inventario para administrar stock, bodegas, conteos, costos y ventas sincronizadas desde una sola plataforma.";
+const keywords = copy?.keywords ??
+  "software de control de inventario, sistema de inventario, software de inventario para negocios, control de stock, inventario en tiempo real, control de bodegas, sistema de ventas e inventario, facturación e inventario";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={`${region ? `/${region.slug}` : ""}/control-de-inventario/`}
+  lang={region ? `es-${region.slug.toUpperCase()}` : undefined}
+  ogImageAlt={region ? title : undefined}
+>
+  <Hero region={region} />
+  <Overview region={region} />
+  <SoftwareInventario region={region} />
+  <TrasladoBodegas region={region} />
+  <RuteoEntregas region={region} />
+  <PerfilProducto region={region} />
+  <DescargaApp adapt={sections?.apps} />
+</MainLayout>

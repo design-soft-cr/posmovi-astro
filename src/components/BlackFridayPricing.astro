@@ -9,7 +9,7 @@ import ruteoImg from "@images/oferta/Ruteo-Posmovi-scaled.webp";
 import ruteoVideo from "@videos/Ruteo-Posmovi.mp4";
 import tooltipIcon from "@icons/tooltip.svg?raw";
 
-interface Props { campaign?: "blackfriday" | "navidad"; }
+interface Props { campaign?: "blackfriday" | "navidad" }
 const { campaign = "blackfriday" } = Astro.props;
 const isNavidad = campaign === "navidad";
 const campaignName = isNavidad ? "Navidad" : "Black Friday";
@@ -168,6 +168,7 @@ const plans: Plan[] = [
     ]
   }
 ];
+
 
 const whatsappUrl = "https://api.whatsapp.com/send/?phone=50670243401&text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20oferta%20Black%20Friday%20de%20Posmovi.";
 

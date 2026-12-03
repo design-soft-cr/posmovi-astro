@@ -1,4 +1,7 @@
 ---
+import type { RegionHome } from "../../data/regions";
+interface Props { region?: RegionHome }
+const { region } = Astro.props;
 const faqItems = [
   {
     question: "¿Qué incluye el sistema POS de POSMOVI?",
@@ -26,10 +29,13 @@ const faqItems = [
   }
 ];
 
+const items = region ? faqItems.map((item, index) => index === 5 ? { ...item, answer: `Sí. POSMOVI integra la facturación electrónica con el proceso de venta en ${region.country}. Confirma con ventas los requisitos de configuración y el plan que corresponde a tu negocio.` } : item) : faqItems;
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: faqItems.map((item) => ({
+  ...(region ? { "@id": new URL(`/${region.slug}/sistema-pos-para-negocios/#faq`, Astro.site ?? "https://posmovi.com").toString() } : {}),
+  mainEntity: items.map((item) => ({
     "@type": "Question",
     name: item.question,
     acceptedAnswer: { "@type": "Answer", text: item.answer }
@@ -48,7 +54,7 @@ const faqSchema = {
     </div>
 
     <div class="mt-10 grid gap-3">
-      {faqItems.map((item) => (
+      {items.map((item) => (
         <details class="group rounded-2xl border border-white/10 bg-white/[0.045] px-5 py-1 open:border-cyan-300/25 open:bg-slate-900/90">
           <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left font-bold text-white marker:content-none">
             <span>{item.question}</span>

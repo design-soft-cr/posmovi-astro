@@ -11,6 +11,7 @@ import chromeIcon from "@icons/chrome.svg?raw";
 import edgeIcon from "@icons/edge.svg?raw";
 import firefoxIcon from "@icons/firefox.svg?raw";
 import safariIcon from "@icons/safari.svg?raw";
+import { adaptSlides, type SectionAdapt } from "../../utils/regionalCopy";
 
 const appStoreUrl = "https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB";
 const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.posmoviapprn&hl=es&gl=US";
@@ -60,10 +61,13 @@ const downloadSlides = [
 ];
 
 interface Props {
+  adapt?: SectionAdapt;
+  intro?: string;
   tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
 }
 
-const { tone } = Astro.props;
+const { tone, intro, adapt } = Astro.props;
+const view = adaptSlides(downloadSlides, adapt);
 const isLight = Boolean(tone);
 ---
 
@@ -79,9 +83,12 @@ const isLight = Boolean(tone);
   <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
     <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
       <h2 id="descarga-app-title" class={isLight ? "section-heading max-w-5xl" : "max-w-5xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.35rem] xl:text-[2.65rem]"}>
-        <span class="animate-text" style="--base-delay: 100ms;">Descarga la </span>
-        <span class={isLight ? "title-accent animate-block inline-block" : "download-title-accent animate-block inline-block"} style="--base-delay: 380ms;">App Posmovi</span>
+        <span class="animate-text" style="--base-delay: 100ms;">{adapt?.heading?.[0] ?? "Descarga la "}</span>
+        <span class={isLight ? "title-accent animate-block inline-block" : "download-title-accent animate-block inline-block"} style="--base-delay: 380ms;">{adapt?.heading?.[1] ?? "App Posmovi"}</span>
       </h2>
+      {intro && (
+        <p class="animate-block body-text mt-4 max-w-3xl" style="--base-delay: 420ms;">{intro}</p>
+      )}
 
     </div>
   </div>
@@ -93,7 +100,7 @@ const isLight = Boolean(tone);
         data-manual-slider-track
         aria-label="Opciones para descargar o acceder a Posmovi"
       >
-        {downloadSlides.map((slide) => (
+        {view.map((slide) => (
           <li
             class={isLight ? "relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]" : "relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]"}
             data-manual-slider-slide
@@ -125,7 +132,7 @@ const isLight = Boolean(tone);
               <div class:list={["mt-4 flex flex-col gap-4 md:flex-row md:justify-between", slide.type === "web" ? "md:items-center" : "md:items-end"]}>
                 <p class:list={[isLight ? "body-text media-text" : "text-sm leading-6 text-slate-200 sm:text-base", slide.type === "web" ? "max-w-3xl" : "max-w-2xl"]}>{slide.text}</p>
                 {slide.type === "apple" && (
-                  <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" class="inline-flex w-fit transition-transform hover:-translate-y-1" aria-label="Descargar Posmovi en App Store">
+                  <a href={adapt?.appStoreUrl ?? appStoreUrl} target="_blank" rel="noopener noreferrer" class="inline-flex w-fit transition-transform hover:-translate-y-1" aria-label="Descargar Posmovi en App Store">
                     <Image src={appStoreImg} alt="Descargar Posmovi en App Store" class="h-11 w-auto sm:h-12" loading="lazy" widths={[120, 160, 200, 240]} sizes="10rem" quality={88} />
                   </a>
                 )}
@@ -158,7 +165,7 @@ const isLight = Boolean(tone);
 
     <div class="mt-6 flex items-center justify-center px-4 pb-1">
       <ul class={isLight ? "dotnav" : "flex h-12 list-none items-center justify-center gap-3 rounded-full bg-white/10 px-5 backdrop-blur-md"} aria-label="Navegación de descarga de app">
-        {downloadSlides.map((_, index) => (
+        {view.map((_, index) => (
           <li>
             <button
               type="button"

@@ -3,6 +3,7 @@ title: "Sistema POS vs. caja registradora: diferencias"
 h1: "Sistema POS vs. caja registradora: diferencias y cuál elegir para tu negocio"
 description: "Compara un sistema POS y una caja registradora: ventas, inventario, facturación electrónica, reportes, sucursales y crecimiento de tu negocio."
 pubDate: 2026-08-05
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Guías para negocios"
 tags: ["sistema POS", "caja registradora", "punto de venta", "inventario", "facturación electrónica"]
@@ -65,6 +66,10 @@ Estas son señales comunes de que una caja ya no alcanza:
 
 Un sistema POS no elimina por sí solo los errores, pero sí crea un proceso claro para registrarlos, revisarlos y corregirlos con información disponible.
 
+## ¿Una caja registradora sirve para facturar en Costa Rica?
+
+El tiquete que imprime una caja registradora tradicional no es un comprobante electrónico. Si tu negocio está obligado a emitirlos, necesitas un sistema que genere el XML con la versión 4.4, lo envíe a Hacienda y permita consultar la respuesta. Los regímenes especiales tienen reglas propias, así que confirma tu caso con un contador. Más detalles en la [guía de facturación electrónica en Costa Rica](/blog/facturacion-electronica/).
+
 ## ¿Qué opción conviene según el tipo de negocio?
 
 Una tienda o boutique suele necesitar rapidez en cobro, clientes e inventario por producto. Una ferretería requiere además compras, bodegas y control de un catálogo amplio. En supermercados y abarrotes, varias cajas, productos de alta rotación y cierres diarios hacen que el control conectado sea especialmente importante.
@@ -105,4 +110,4 @@ Muchos sistemas permiten importar catálogos, pero debes validar el formato, los
 
 ### ¿Cuánto cuesta un sistema POS?
 
-El precio depende de usuarios, sucursales, módulos y soporte. Consulta la [comparación de planes de POSMOVI](/precios/) para revisar los alcances publicados.
+El precio depende de usuarios, sucursales, módulos y soporte. En Costa Rica, POSMOVI publica planes desde USD 45 al mes; revisa [cuánto cuesta un sistema POS](/blog/cuanto-cuesta-un-sistema-pos/) y la [comparación de planes de POSMOVI](/precios/) para revisar los alcances publicados.

@@ -3,6 +3,7 @@ title: "Cómo controlar ventas e inventario en un negocio"
 h1: "Cómo controlar ventas e inventario desde un solo sistema"
 description: "Aprende cómo controlar ventas, inventario, caja y facturación desde un solo sistema para reducir errores y mejorar la administración de tu negocio."
 pubDate: 2026-08-05
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Gestión de negocios"
 tags: ["control de ventas", "control de inventario", "sistema de ventas e inventario", "facturación electrónica", "caja"]
@@ -61,6 +62,15 @@ El sistema facilita el control, pero necesita procesos claros. Registra cada ent
 También conviene definir existencias mínimas para los productos importantes, revisar los artículos de baja rotación y documentar los traslados entre bodegas. Estas prácticas reducen faltantes, compras de urgencia y capital inmovilizado en productos que no se mueven.
 
 Conoce las funciones de [software de control de inventario](/control-de-inventario/) de POSMOVI para gestionar productos, movimientos y bodegas desde una misma plataforma.
+
+## Qué revisar si tu negocio está en Costa Rica
+
+- **Comprobante en el mismo flujo:** la factura o el tiquete electrónico 4.4 debe salir de la venta que descuenta el inventario.
+- **CAByS por producto:** el código, la unidad de medida y el impuesto se configuran en el catálogo y deben validarse.
+- **SINPE Móvil:** regístralo como medio de pago para que el [cierre de caja](/blog/como-hacer-cierre-de-caja/) cuadre.
+- **Sin internet:** pregunta qué se puede facturar offline y cómo se sincroniza después.
+
+La [guía para elegir un sistema POS en Costa Rica](/blog/como-elegir-sistema-pos-costa-rica/) desarrolla estos criterios.
 
 ## Reportes importantes para tomar decisiones
 

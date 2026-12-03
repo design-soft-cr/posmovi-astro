@@ -1,4 +1,8 @@
 ---
+import { adaptSlides } from "../../utils/regionalCopy";
+import type { RegionHome } from "../../data/regions";
+interface Props { region?: RegionHome }
+const { region } = Astro.props;
 import { Picture } from "astro:assets";
 import kardexImg from "@images/Inventario/Perfil-Producto-Posmovi.webp";
 import comprasImg from "@images/Inventario/Perfil-Producto-Compras-Posmovi.webp";
@@ -80,6 +84,7 @@ const slides = [
     position: "object-contain"
   }
 ];
+const viewSlides = adaptSlides(slides, region ? { vocabulary: region.terms.vocabulary } : undefined);
 ---
 
 <section class="relative isolate w-full overflow-hidden bg-black py-12 text-white sm:py-14 lg:py-16" id="perfil-producto-inventario" aria-labelledby="perfil-producto-inventario-title">
@@ -108,7 +113,7 @@ const slides = [
         data-manual-slider-track
         aria-label="Vistas del perfil de producto Posmovi"
       >
-        {slides.map((slide) => (
+        {viewSlides.map((slide) => (
           <li
             class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]"
             data-manual-slider-slide

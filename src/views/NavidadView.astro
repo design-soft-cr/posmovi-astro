@@ -1,0 +1,27 @@
+---
+import type { RegionHome } from "../data/regions";
+interface Props { region?: RegionHome }
+const { region } = Astro.props;
+import BlackFridayPricing from "@components/BlackFridayPricing.astro";
+import NavidadHero from "@components/NavidadHero.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import { regionSections } from "../data/regions";
+import { regionalPageCopy } from "../data/regions/pages";
+import MainLayout from "@layouts/MainLayout.astro";
+const copy = region && regionalPageCopy(region).christmas;
+const sections = region && regionSections(region);
+---
+
+<MainLayout
+  theme="light"
+  title={copy?.title ?? "Navidad Posmovi"}
+  description={copy?.description ?? "Promoción de Navidad de Posmovi para negocios que buscan software POS, facturación electrónica, inventario y reportes en una sola plataforma."}
+  keywords={copy?.keywords ?? "Navidad Posmovi, promoción navideña software POS, oferta sistema POS, descuento facturación electrónica, software para negocios"}
+  canonical={`${region ? `/${region.slug}` : ""}/navidad/`}
+  lang={region ? `es-${region.slug.toUpperCase()}` : undefined}
+  ogImageAlt={region ? copy?.title : undefined}
+>
+  <NavidadHero region={region} />
+  <BlackFridayPricing campaign="navidad" />
+  <DescargaApp tone="sky-strong" adapt={sections?.apps} />
+</MainLayout>

@@ -1,0 +1,153 @@
+---
+import { findPathRegion, findLocalizedPage, homeRegions } from "../../data/homeRegions.mjs";
+import costaRica from "@icons/flag-costa-rica.svg?raw";
+import panama from "@icons/flag-panama.svg?raw";
+import mexico from "@icons/flag-mexico.svg?raw";
+import colombia from "@icons/flag-colombia.svg?raw";
+import peru from "@icons/flag-peru.svg?raw";
+
+interface Props {
+  placement: "footer" | "mobile";
+  tone?: "dark" | "light";
+}
+
+const { placement, tone = "dark" } = Astro.props;
+const flags: Record<string, string> = { "costa-rica": costaRica, panama, mexico, colombia, peru };
+const page = findLocalizedPage(Astro.url.pathname);
+const current = findPathRegion(Astro.url.pathname) ?? (page ? homeRegions[0] : undefined);
+// Fuera de las portadas por país el contenido corresponde a la versión de Costa Rica.
+const shown = current ?? homeRegions[0]!;
+// La bandera se repite en la página: cada copia necesita ids de máscara propios, se llamen como se llamen.
+const flag = (name: string, spot: string) => flags[name]!.replace(/(id="|url\(#)([^")]+)/g, `$1$2-${name}-${placement}-${spot}`);
+const isMobile = placement === "mobile";
+const panelId = `country-panel-${placement}`;
+const Wrapper = isMobile ? "details" : "div";
+const Trigger = isMobile ? "summary" : "button";
+const triggerProps: Record<string, string | boolean> = isMobile ? {} : { type: "button", "aria-expanded": "false", "aria-controls": panelId, "data-country-trigger": true };
+---
+
+<Wrapper class:list={["country-picker", `country-picker--${placement}`, `country-picker--${tone}`]} data-country-mobile={isMobile ? true : undefined}>
+  <Trigger class="country-trigger" {...triggerProps}>
+    <span class="country-flag" aria-hidden="true" data-country-current-flag set:html={flag(shown.flag, "trigger")}></span>
+    <span data-country-name>{shown.name}</span>
+    <span class="country-trigger__language">Español</span>
+    <svg class="country-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+  </Trigger>
+  <div class:list={["country-panel", isMobile ? "country-panel--mobile" : "country-panel--floating"]} id={panelId} data-country-panel={isMobile ? undefined : true} popover={isMobile ? undefined : "manual"}>
+    <p class="country-label">País · Inicio en español</p>
+    <ul class="country-list">
+      {homeRegions.map((region) => (
+        <li>
+          <a data-country-option href={page ? `${region.path}${page}/` : region.path} hreflang={region.lang} lang={region.lang} aria-current={current?.slug === region.slug ? "page" : undefined}>
+            <span class="country-flag" aria-hidden="true" set:html={flag(region.flag, "list")}></span>
+            <span>{region.name}</span>
+            <span class="country-current" aria-hidden="true" hidden={current?.slug !== region.slug}>✓</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Wrapper>
+
+<style>
+  .country-picker { position: relative; font-family: inherit; }
+  .country-trigger { display: flex; align-items: center; gap: .5rem; min-height: 44px; max-width: 100%; padding: .5rem .7rem; border: 1px solid transparent; border-radius: .65rem; color: #fff; background: transparent; font-size: .875rem; font-weight: 600; white-space: nowrap; cursor: pointer; list-style: none; }
+  .country-trigger::-webkit-details-marker { display: none; }
+  .country-trigger:hover, .country-trigger[aria-expanded="true"] { background: rgb(255 255 255 / .14); }
+  .country-trigger:focus-visible, .country-panel a:focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
+  .country-trigger__language { font-size: .7rem; font-weight: 500; opacity: .85; }
+  .country-flag { display: inline-flex; width: 1.35rem; height: 1.35rem; flex: none; overflow: hidden; border-radius: 50%; }
+  .country-flag :global(svg) { width: 100%; height: 100%; object-fit: cover; }
+  .country-chevron { width: 1rem; height: 1rem; flex: none; }
+  .country-panel { color: #0f172a; background: #fff; }
+  .country-panel--floating { position: fixed; inset: auto; margin: 0; z-index: 9999; width: min(19rem, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow-y: auto; padding: .9rem; border: 1px solid #cbd5e1; border-radius: .85rem; box-shadow: 0 12px 32px rgb(15 23 42 / .2); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-4px); transform-origin: top center; transition: opacity 180ms cubic-bezier(.23,1,.32,1), transform 180ms cubic-bezier(.23,1,.32,1), visibility 180ms; }
+  .country-panel--floating[data-direction="up"] { transform: translateY(4px); transform-origin: bottom center; }
+  .country-panel--floating[data-open] { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
+  .country-label { margin: 0 0 .4rem; color: #475569; font-size: .75rem; font-weight: 600; }
+  .country-list { max-height: min(17.5rem, 42vh); overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 0; list-style: none; }
+  .country-list a { display: flex; align-items: center; gap: .7rem; min-height: 44px; padding: .45rem .55rem; border-radius: .45rem; color: #0f172a; font-size: .875rem; font-weight: 500; text-decoration: none; }
+  .country-list a:hover, .country-list a[aria-current] { background: #e0f2fe; color: #0c4a6e; }
+  .country-current { margin-left: auto; color: #0369a1; font-weight: 700; }
+  .country-picker--footer .country-trigger { margin-left: -.7rem; }
+  .country-picker--mobile .country-trigger { width: 100%; padding: 1rem .25rem; }
+  .country-picker--mobile .country-trigger:hover { background: transparent; }
+  .country-picker--mobile .country-chevron { margin-left: auto; }
+  .country-picker--mobile[open] .country-chevron { transform: rotate(180deg); }
+  .country-picker--mobile.country-picker--light .country-trigger { color: #0f172a; }
+  .country-panel--mobile { margin-bottom: 1rem; padding: .9rem; border: 1px solid #cbd5e1; border-radius: .85rem; }
+  @media (prefers-reduced-motion: reduce) { .country-panel--floating { transition: none; transform: none; } }
+</style>
+
+<script>
+  type PickerWindow = Window & typeof globalThis & { __posmoviCountryCleanup?: () => void };
+  const pickerWindow = window as PickerWindow;
+
+  const initCountryPickers = () => {
+    pickerWindow.__posmoviCountryCleanup?.();
+    const controller = new AbortController();
+    const { signal } = controller;
+    let active: { trigger: HTMLButtonElement; panel: HTMLElement } | null = null;
+
+    const close = (restore = false) => {
+      if (!active) return;
+      const { trigger, panel } = active;
+      trigger.setAttribute("aria-expanded", "false");
+      panel.removeAttribute("data-open");
+      panel.hidePopover?.();
+      active = null;
+      if (restore) trigger.focus({ preventScroll: true });
+    };
+
+    const position = () => {
+      if (!active) return;
+      const { trigger, panel } = active;
+      const rect = trigger.getBoundingClientRect();
+      if (rect.bottom <= 0 || rect.top >= window.innerHeight) { close(); return; }
+      const width = Math.min(304, window.innerWidth - 16);
+      panel.style.width = `${width}px`;
+      panel.style.left = `${Math.max(8, Math.min(rect.left, window.innerWidth - width - 8))}px`;
+      const height = panel.offsetHeight;
+      const below = window.innerHeight - rect.bottom - 8;
+      const above = rect.top - 8;
+      const up = below < height + 8 && above > below;
+      panel.dataset.direction = up ? "up" : "down";
+      panel.style.top = `${Math.max(8, Math.min(up ? rect.top - height - 6 : rect.bottom + 6, window.innerHeight - height - 8))}px`;
+    };
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const trigger = target.closest<HTMLButtonElement>("[data-country-trigger]");
+      if (!trigger) {
+        if (active && !active.panel.contains(target)) close();
+        return;
+      }
+      if (active?.trigger === trigger) { close(true); return; }
+      close();
+      const panel = trigger.parentElement?.querySelector<HTMLElement>("[data-country-panel]");
+      if (!panel) return;
+      active = { trigger, panel };
+      trigger.setAttribute("aria-expanded", "true");
+      // Capa superior: ningún contenedor del pie puede recortar el panel.
+      panel.showPopover?.();
+      position();
+      void panel.offsetWidth;
+      panel.setAttribute("data-open", "");
+    }, { signal });
+
+    document.addEventListener("keydown", (pressed) => {
+      if (pressed.key !== "Escape") return;
+      if (active) { close(true); return; }
+      const details = pressed.target instanceof Element ? pressed.target.closest<HTMLDetailsElement>("[data-country-mobile][open]") : null;
+      if (details) { details.open = false; details.querySelector<HTMLElement>("summary")?.focus(); }
+    }, { signal });
+
+    window.addEventListener("resize", position, { signal });
+    window.addEventListener("scroll", position, { signal, capture: true });
+    pickerWindow.__posmoviCountryCleanup = () => { close(); controller.abort(); };
+  };
+
+  initCountryPickers();
+  document.addEventListener("astro:page-load", initCountryPickers);
+  document.addEventListener("astro:before-swap", () => pickerWindow.__posmoviCountryCleanup?.());
+</script>

@@ -4,13 +4,21 @@ import dashboardImg from "@images/Dashboard-Posmovi-Devices.webp";
 import whatsappIcon from "@icons/whatsapp.svg?raw";
 
 interface Props {
+  description?: string;
+  whatsappText?: string;
+  pricingLink?: boolean;
   tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
 }
 
-const { tone } = Astro.props;
+const {
+  tone,
+  pricingLink = false,
+  whatsappText = "Hola, vengo del sitio web de Posmovi y quiero contactar a ventas.",
+  description = "Supervisa toda la operación de tu empresa desde un panel intuitivo. Analiza la rotación de productos, monitorea ventas, revisa el rendimiento de tu equipo y toma decisiones desde cualquier lugar."
+} = Astro.props;
 const isLight = Boolean(tone);
 
-const whatsappUrl = "https://wa.me/50670243401?text=Hola%2C%20vengo%20del%20sitio%20web%20de%20Posmovi%20y%20quiero%20contactar%20a%20ventas.";
+const whatsappUrl = `https://wa.me/50670243401?text=${encodeURIComponent(whatsappText)}`;
 ---
 
 <section class:list={["relative isolate overflow-hidden", isLight ? `section-${tone} mx-4 my-6 min-h-[36rem] rounded-[2rem] sm:mx-8 lg:mx-12 lg:min-h-[44rem]` : "min-h-[100vh] w-full bg-black text-white"]} id="dashboard-general" aria-labelledby="dashboard-general-title">
@@ -43,18 +51,26 @@ const whatsappUrl = "https://wa.me/50670243401?text=Hola%2C%20vengo%20del%20siti
         <span class={isLight ? "title-accent-inverse animate-block inline-block" : "dashboard-title-accent animate-block inline-block"} style="--base-delay: 430ms;">Negocio</span>
       </h2>
       <p class:list={["animate-block mt-5 max-w-2xl", isLight ? "lead-text" : "text-base font-medium leading-7 text-slate-200 drop-shadow-lg sm:text-lg"]} style="--base-delay: 520ms;">
-        Supervisa toda la operación de tu empresa desde un panel intuitivo. Analiza la rotación de productos, monitorea ventas, revisa el rendimiento de tu equipo y toma decisiones desde cualquier lugar.
+        {description}
       </p>
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        class={isLight ? "button-primary animate-block mt-7" : "dashboard-sales-button animate-block mt-7 inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-extrabold text-white shadow-[0_18px_40px_rgba(34,211,238,0.24)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(34,211,238,0.32)] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-black motion-reduce:transition-none motion-reduce:hover:translate-y-0"}
-        style="--base-delay: 620ms;"
-      >
-        <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>
-        Contactar a Ventas
-      </a>
+      <div class="mt-7 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={isLight ? "button-primary animate-block" : "dashboard-sales-button animate-block inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 text-sm font-extrabold text-white shadow-[0_18px_40px_rgba(34,211,238,0.24)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_22px_48px_rgba(34,211,238,0.32)] focus:outline-none focus:ring-2 focus:ring-cyan-300 focus:ring-offset-2 focus:ring-offset-black motion-reduce:transition-none motion-reduce:hover:translate-y-0"}
+          style="--base-delay: 620ms;"
+        >
+          <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>
+          Contactar a Ventas
+        </a>
+        {pricingLink && (
+          <a href="/precios/" class="button-secondary animate-block" style="--base-delay: 660ms;" data-track-event="click_pricing" data-track-category="conversion" data-track-location="home_dashboard" data-track-label="Ver precios" data-track-text="Ver precios">
+            <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.25" fill="currentColor"></circle></svg>
+            Ver precios
+          </a>
+        )}
+      </div>
       <div class:list={["animate-block mt-7 flex max-w-2xl flex-wrap items-center gap-x-4 gap-y-3", isLight ? "small-text media-text" : "text-sm font-semibold text-slate-200"]} role="list" style="--base-delay: 720ms;">
         <span class="inline-flex items-center gap-2" role="listitem">
           <span class={isLight ? "h-2 w-2 rounded-full bg-(--color-brand-300)" : "h-2 w-2 rounded-full bg-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.75)]"}></span>

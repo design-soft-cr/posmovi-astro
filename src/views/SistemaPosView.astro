@@ -1,0 +1,70 @@
+---
+import type { RegionHome } from "../data/regions";
+interface Props { region?: RegionHome }
+const { region } = Astro.props;
+import SistemaPosNegociosFlujoVenta from "@components/SistemaPosNegociosFlujoVenta.astro";
+import SistemaPosNegociosHero from "@components/SistemaPosNegociosHero.astro";
+import SistemaPosNegociosTiendaLinea from "@components/SistemaPosNegociosTiendaLinea.astro";
+import DashboardGeneral from "@components/sections/DashboardGeneral.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import Inventario from "@components/sections/Inventario.astro";
+import Reportes from "@components/sections/Reportes.astro";
+import SoftwarePuntoVenta from "@components/sections/SoftwarePuntoVenta.astro";
+import SistemaPosNegociosOperacion from "@components/sistema-pos-negocios/OperacionComercial.astro";
+import SistemaPosNegociosFaq from "@components/sistema-pos-negocios/Faq.astro";
+import { regionSections, whatsappMessage } from "../data/regions";
+import { regionalPageCopy } from "../data/regions/pages";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const siteUrl = Astro.site?.origin ?? "https://posmovi.com";
+const pagePath = `${region ? `/${region.slug}` : ""}/sistema-pos-para-negocios/`;
+const pageUrl = `${siteUrl}${pagePath}`;
+const copy = region && regionalPageCopy(region).pos;
+const sections = region && regionSections(region);
+const title = copy?.title ?? "Sistema POS y Punto de Venta para Negocios | POSMOVI";
+const description = copy?.description ??
+  "Sistema POS para negocios con ventas, inventario, caja, facturación electrónica y reportes para administrar tu comercio desde una sola plataforma.";
+const keywords = copy?.keywords ??
+  "sistema POS para negocios, sistema de punto de venta, software de punto de venta, software para punto de venta, punto de venta para negocios, sistema de ventas e inventario, software para negocios";
+
+const posSoftwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "POSMOVI Sistema POS para Negocios",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Sistema de punto de venta para negocios",
+  operatingSystem: "Web, iOS, Android",
+  url: pageUrl,
+  description,
+  offers: {
+    "@type": "Offer",
+    url: `${siteUrl}/precios/`
+  },
+  provider: {
+    "@type": "Organization",
+    name: "POSMOVI",
+    url: `${siteUrl}/`
+  }
+};
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical={pagePath}
+  lang={region ? `es-${region.slug.toUpperCase()}` : undefined}
+  ogImageAlt={region ? title : undefined}
+  structuredData={posSoftwareSchema}
+>
+  <SistemaPosNegociosHero region={region} />
+  <SistemaPosNegociosOperacion />
+  <SoftwarePuntoVenta adapt={sections?.pointOfSale} />
+  <SistemaPosNegociosFlujoVenta region={region} />
+  <Inventario adapt={sections?.base} />
+  <SistemaPosNegociosTiendaLinea region={region} />
+  <Reportes adapt={sections?.reports} />
+  <DescargaApp adapt={sections?.apps} />
+  <SistemaPosNegociosFaq region={region} />
+  <DashboardGeneral description={region?.intros.dashboard} whatsappText={region ? whatsappMessage(region) : undefined} />
+</MainLayout>

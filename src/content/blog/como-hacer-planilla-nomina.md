@@ -1,8 +1,9 @@
 ---
-title: "Cómo hacer una planilla o nómina paso a paso"
-h1: "Cómo hacer una planilla o nómina paso a paso y evitar errores"
-description: "Aprende cómo hacer una planilla o nómina paso a paso, qué información revisar y cómo evitar errores en salarios, horas extra, deducciones y asistencia."
+title: "Cómo hacer una planilla en Costa Rica paso a paso"
+h1: "Cómo hacer una planilla o nómina en Costa Rica paso a paso"
+description: "Cómo hacer una planilla en Costa Rica: horas extra, vacaciones, aguinaldo, cargas de la CCSS 2026, ejemplo en colones y errores a evitar."
 pubDate: 2026-08-20
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Recursos Humanos"
 tags:
@@ -37,7 +38,7 @@ Antes de comenzar, confirma los datos principales de cada colaborador:
 - Deducciones, préstamos o adelantos autorizados.
 - Datos necesarios para entregar el comprobante de pago.
 
-Las reglas laborales, cargas y deducciones varían según el país. Esta guía explica un proceso administrativo general; cada empresa debe aplicar la normativa y los criterios contables correspondientes a su operación.
+Esta guía explica el proceso con referencias para Costa Rica. Es información general: cada empresa debe validar su caso con la CCSS, el Ministerio de Trabajo o su responsable contable.
 
 ## 1. Verifica la información de los empleados
 
@@ -104,6 +105,28 @@ Organiza el resultado en tres bloques fáciles de revisar:
 3. **Pago neto:** monto final después de aplicar las deducciones al pago bruto.
 
 Esta separación ayuda a detectar diferencias y hace que el comprobante sea más comprensible. No conviene mostrar únicamente el total final sin explicar qué movimientos lo forman.
+
+### Cargas de la CCSS en Costa Rica en 2026
+
+Desde enero de 2026, las fuentes consultadas indican:
+
+| Aporte | Porcentaje sobre el salario |
+| --- | ---: |
+| Persona trabajadora: Enfermedad y Maternidad | 5,50 % |
+| Persona trabajadora: Invalidez, Vejez y Muerte | 4,33 % |
+| Persona trabajadora: Banco Popular | 1,00 % |
+| **Total deducido a la persona trabajadora** | **10,83 %** |
+| **Total de cargas patronales** | **26,83 %** |
+
+Fuentes: [EY sobre las cuotas desde enero de 2026](https://www.ey.com/es_ce/technical/tax/tax-alerts/costa-rica-aumento-en-cuotas-obrero-patronales-aplicable-desde-enero-20261) y [La Nación](https://www.nacion.com/economia/atencion-asalariados-en-este-2026-aumentaran-sus/KFRDFLX5GNF65EE5YVIEWD3GFI/story/). Confirma los porcentajes vigentes con la CCSS antes de pagar.
+
+**Ejemplo:** con un salario bruto de ₡500.000, la deducción del 10,83 % es ₡54.150 y quedan ₡445.850 antes del impuesto sobre la renta, cuando corresponda, y de otras deducciones.
+
+### Aguinaldo, vacaciones y horas extra
+
+- **Aguinaldo:** equivale a la doceava parte de los salarios ordinarios y extraordinarios recibidos del 1 de diciembre al 30 de noviembre, y se paga dentro de los primeros veinte días de diciembre ([MTSS](https://www.mtss.go.cr/temas-laborales/aguinaldo/aguinaldo.html)).
+- **Horas extra:** el artículo 139 del [Código de Trabajo](https://www.tse.go.cr/pdf/normativa/codigodetrabajo.pdf) fija un recargo del 50 % sobre el salario de la jornada ordinaria. Consulta [cómo calcular horas extra y atrasos](/blog/como-calcular-horas-extra-y-atrasos-empleados/).
+- **Vacaciones:** el artículo 153 establece como mínimo dos semanas por cada cincuenta semanas de labores continuas.
 
 ## 7. Revisa la planilla antes de pagar
 

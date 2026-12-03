@@ -2,7 +2,7 @@
 title: "Cómo implementar un sistema POS paso a paso"
 description: "Guía para implementar un sistema POS: prepara productos, inventario, usuarios, facturación electrónica, equipos, pruebas y capacitación."
 pubDate: 2026-08-06
-updatedDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Guías para negocios"
 tags: ["cómo implementar un sistema POS", "implementación de POS", "sistema POS", "migrar a POS", "capacitación POS"]
@@ -40,6 +40,8 @@ Registra correctamente los datos del emisor, actividades, impuestos, consecutivo
 ![Facturación electrónica integrada con POSMOVI](../../assets/images/blog/facturacion-electronica.webp)
 
 La facturación debe formar parte del mismo flujo de venta. Conoce cómo funciona un [software de facturación electrónica](/software-facturacion-electronica/) conectado al POS.
+
+En Costa Rica, deja verificado antes del arranque: datos del emisor y actividad económica, sucursales y terminales, códigos CAByS e impuestos del catálogo, medios de pago como SINPE Móvil y una prueba de emisión con la versión 4.4.
 
 ## 4. Haz un conteo inicial de inventario
 

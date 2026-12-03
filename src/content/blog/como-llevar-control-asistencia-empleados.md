@@ -2,6 +2,7 @@
 title: "Cómo llevar el control de asistencia de los empleados"
 description: "Aprende cómo llevar el control de asistencia de los empleados, registrar entradas y salidas y organizar horarios, turnos y jornadas laborales."
 pubDate: 2026-08-17
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Gestión de personal"
 tags:
@@ -68,6 +69,10 @@ Esta rutina no tiene que ser manual. Un tablero de asistencia ayuda a identifica
 Al finalizar la semana, quincena o mes, revisa que las entradas, salidas, permisos y horas extra estén validados. El objetivo es que el registro de jornada laboral quede listo para los procesos internos que dependan de él, como reportes de operación o planillas.
 
 Mantener este cierre periódico crea un historial confiable y ayuda a encontrar patrones: turnos con atrasos frecuentes, horarios que necesitan ajustes o equipos con una carga de horas extra recurrente.
+
+## Control de asistencia en Costa Rica: qué reglas comparar
+
+Cada registro debe permitir contrastar la jornada con los límites del [Código de Trabajo](https://www.tse.go.cr/pdf/normativa/codigodetrabajo.pdf): como regla, 8 horas diarias de día, 6 de noche y 48 semanales en jornada diurna (artículo 136), con las excepciones que la propia ley permite. El tiempo adicional se revisa según la guía para [calcular horas extra en Costa Rica](/blog/como-calcular-horas-extra-y-atrasos-empleados/). Si vas a identificar al personal con el rostro, revisa antes el [control de asistencia con reconocimiento facial](/blog/control-asistencia-reconocimiento-facial/) y la protección de datos.
 
 ## Errores comunes al llevar el registro de asistencia
 

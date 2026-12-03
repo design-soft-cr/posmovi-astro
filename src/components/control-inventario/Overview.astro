@@ -1,4 +1,8 @@
 ---
+import { adaptSlides } from "../../utils/regionalCopy";
+import type { RegionHome } from "../../data/regions";
+interface Props { region?: RegionHome }
+const { region } = Astro.props;
 import { Picture } from "astro:assets";
 import facturacionImg from "@images/FacturacionElectronica/FacturacionElectronica-Posmovi-web.webp";
 import inventarioImg from "@images/Inventario/ControlInventario-BG-Posmovi-scaled.webp";
@@ -30,6 +34,7 @@ const stockSlides = [
     text: "Cuadra existencias con la realidad de tu almacen mediante conteos físicos y ajustes simples para reducir diferencias y tomar mejores decisiones de compra."
   }
 ];
+const viewSlides = adaptSlides(stockSlides, region ? { vocabulary: region.terms.vocabulary } : undefined);
 ---
 
 <section class="relative isolate w-full overflow-hidden bg-black py-12 text-white sm:py-14 lg:py-16" id="inventario-stock" aria-labelledby="inventario-stock-title">
@@ -57,7 +62,7 @@ const stockSlides = [
         data-manual-slider-track
         aria-label="Herramientas de control de inventario en Posmovi"
       >
-        {stockSlides.map((slide) => (
+        {viewSlides.map((slide) => (
           <li
             class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]"
             data-manual-slider-slide

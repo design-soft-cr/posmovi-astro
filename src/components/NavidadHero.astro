@@ -1,4 +1,7 @@
 ---
+import type { RegionHome } from "../data/regions";
+interface Props { region?: RegionHome }
+const { region } = Astro.props;
 import logoImg from "@images/Logo/posmovi_bg.png";
 import promoBgImg from "@images/oferta/Banner-Posmovi-web.webp";
 import promoVideo from "@videos/Facturacion-Posmovi-1.mp4";
@@ -13,7 +16,7 @@ import promoVideo from "@videos/Facturacion-Posmovi-1.mp4";
     <div class="promo-hero__brand"><img src={logoImg.src} alt="" width="44" height="44" /><span>POSMOVI</span></div>
     <div class="promo-hero__card">
       <p class="promo-hero__badge">✦ &nbsp; Promoción de Navidad</p>
-      <h1 id="navidad-title">Navidad Posmovi <span>para vender más</span></h1>
+      <h1 id="navidad-title">Navidad Posmovi <span>para vender más</span>{region && ` en ${region.country}`}</h1>
       <p class="promo-hero__description">Aprovecha la campaña navideña de Posmovi y centraliza ventas, facturación electrónica, inventario y operación diaria en un solo sistema.</p>
       <p class="promo-hero__timer-title">Promoción válida hasta el 31 de diciembre</p>
       <div class="promo-hero__clock navidad-hero__clock" aria-label="Tiempo restante de la oferta">

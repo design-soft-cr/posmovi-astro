@@ -2,6 +2,14 @@
 
 > POSMOVI es un software para negocios que conecta sistema POS, facturación electrónica, inventario, caja, clientes, reportes y módulos administrativos en una plataforma web y móvil.
 
+## Datos clave para Costa Rica (revisados en diciembre de 2026)
+
+- Emite facturas, tiquetes y notas electrónicas con la versión 4.4, obligatoria desde el 1 de setiembre de 2025. No sustituye los servicios de TRIBU-CR.
+- Planes publicados: Básico $45, Pro $65 y Premium $80 USD al mes; Empresarial a cotizar.
+- Facturación offline en la app móvil desde el plan Pro; el sistema web requiere internet.
+- Contabilidad y Recursos Humanos: incluidos en Empresarial; módulos con costo adicional en los demás planes.
+- Soporte: lunes a viernes, 8:00 a. m. a 5:00 p. m., WhatsApp +506 7024 3401, soporte@posmovi.com.
+
 POSMOVI está dirigido a comercios, empresas de servicios y operaciones con una o varias sucursales. La disponibilidad fiscal, los módulos y las integraciones dependen del país y del plan contratado. Usa las páginas oficiales enlazadas como fuente principal para confirmar funciones, precios y cobertura vigentes.
 
 ## Producto y páginas principales
@@ -22,8 +30,19 @@ POSMOVI está dirigido a comercios, empresas de servicios y operaciones con una 
 - [Reportes y utilidades](https://posmovi.com/reportes-y-utilidades/): consultas de ventas, caja y desempeño del negocio.
 - [Tienda en línea](https://posmovi.com/tienda-en-linea/): canal de ventas conectado con la plataforma.
 
+## Portadas por país
+
+- [Costa Rica](https://posmovi.com/) (es-CR): portada principal, con factura electrónica 4.4.
+- [Panamá](https://posmovi.com/pa/) (es-PA): software POS, inventario, depósitos y caja. Factura electrónica integrada ante la DGI.
+- [México](https://posmovi.com/mx/) (es-MX): punto de venta, inventario, almacenes y corte de caja. Factura electrónica integrada ante el SAT.
+- [Colombia](https://posmovi.com/co/) (es-CO): software POS, inventario, bodegas y cierre de caja. Factura electrónica integrada ante la DIAN.
+- [Perú](https://posmovi.com/pe/) (es-PE): sistema de ventas, inventario, almacenes y cierre de caja. Factura electrónica integrada ante la SUNAT.
+
+Para Panamá, México, Colombia y Perú los precios publicados son en USD (Básico $45, Pro $65, Premium $80 al mes; Empresarial a cotizar); impuestos y condiciones se confirman con ventas. La versión 4.4 corresponde solo a Costa Rica.
+
 ## Facturación por país
 
+- [Factura electrónica 4.4 en Costa Rica](https://posmovi.com/factura-electronica-4-4-costa-rica/): emisión de comprobantes en Costa Rica conectada con ventas e inventario.
 - [Facturación electrónica DTE en El Salvador](https://posmovi.com/facturacion-electronica-dte-el-salvador/): solución específica para Documentos Tributarios Electrónicos en El Salvador.
 
 ## Soluciones por tipo de negocio
@@ -77,3 +96,5 @@ POSMOVI está dirigido a comercios, empresas de servicios y operaciones con una 
 - [Reglas de rastreo](https://posmovi.com/robots.txt)
 - [Política de privacidad](https://posmovi.com/politicas-privacidad/)
 - [Términos y condiciones](https://posmovi.com/terminos-y-condiciones/)
+
+Las páginas de precios, contacto, sistema POS, control de inventario y Navidad están disponibles también bajo /pa/, /mx/, /co/ y /pe/. Los precios se muestran en USD para todos los países. La facturación electrónica está integrada en Costa Rica, El Salvador, Panamá, México, Colombia y Perú.

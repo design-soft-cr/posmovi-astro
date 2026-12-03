@@ -1,48 +1,17 @@
 ---
-const faqItems = [
-  {
-    id: "home-faq-1",
-    question: "¿Qué es un sistema POS?",
-    answer:
-      "Un sistema POS o punto de venta es un software que te ayuda a cobrar, registrar ventas, controlar caja, gestionar productos y revisar reportes desde una sola plataforma."
-  },
-  {
-    id: "home-faq-2",
-    question: "¿Qué incluye un software de punto de venta como Posmovi?",
-    answer:
-      "Posmovi integra sistema POS, facturación electrónica, inventario, caja, reportes, tienda en línea, CRM y otros módulos para administrar la operación comercial de tu negocio."
-  },
-  {
-    id: "home-faq-3",
-    question: "¿Posmovi funciona en tablet, celular y computadora?",
-    answer:
-      "Sí. Posmovi está disponible desde web, tablet y celular para que puedas vender, consultar información y revisar la operación desde distintos dispositivos."
-  },
-  {
-    id: "home-faq-4",
-    question: "¿Posmovi sirve para controlar inventario y caja?",
-    answer:
-      "Sí. Posmovi permite controlar existencias, movimientos, entradas, salidas, cierres de caja y seguimiento de ventas desde una sola cuenta."
-  },
-  {
-    id: "home-faq-5",
-    question: "¿Posmovi permite emitir facturación electrónica?",
-    answer:
-      "Sí. Posmovi incluye facturación electrónica para negocios que necesitan emitir comprobantes, cobrar más rápido y mantener ventas, caja e inventario conectados."
-  },
-  {
-    id: "home-faq-6",
-    question: "¿Para qué tipos de negocio sirve Posmovi?",
-    answer:
-      "Posmovi se adapta a supermercados, tiendas de ropa, ferreterías, farmacias, librerías, jugueterías, ópticas, veterinarias, talleres y otros negocios que necesitan sistema POS, inventario y control comercial."
-  }
-];
+import { homeFaqItems } from "../../data/home-faq";
 
 interface Props {
+  items?: typeof homeFaqItems;
+  description?: string;
   tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
 }
 
-const { tone = "surface" } = Astro.props;
+const {
+  tone = "surface",
+  items = homeFaqItems,
+  description = "Resolvemos dudas sobre POSMOVI: facturación electrónica en Costa Rica, precios, inventario, caja, tipos de negocio y uso desde tablet, celular o computadora."
+} = Astro.props;
 ---
 
 <section class={`home-faq-section section-${tone}`} id="faq-posmovi" aria-labelledby="home-faq-title">
@@ -50,16 +19,15 @@ const { tone = "surface" } = Astro.props;
     <div class="home-faq-header">
       <span class="home-faq-kicker">Preguntas frecuentes</span>
       <h2 id="home-faq-title" class="section-heading">
-        Todo sobre <span class="title-accent">Software de Punto de Venta</span>
+        Todo sobre <span class="title-accent">POSMOVI</span>
       </h2>
       <p class="home-faq-description lead-text">
-        Resolvemos dudas frecuentes sobre <strong>sistema POS</strong>, <strong>software POS</strong>,
-        facturación electrónica, inventario, caja, reportes y uso desde tablet, celular o computadora.
+        {description}
       </p>
     </div>
 
     <div class="home-faq-grid" data-home-faq-root>
-      {faqItems.map((item) => (
+      {items.map((item) => (
         <article class="home-faq-item">
           <button
             class="home-faq-question-row"

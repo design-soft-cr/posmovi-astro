@@ -1,8 +1,9 @@
 ---
-title: "Cómo elegir un software de Recursos Humanos: 7 aspectos clave"
+title: "Cómo elegir un software de Recursos Humanos en Costa Rica"
 h1: "Cómo elegir un software de Recursos Humanos para tu empresa"
 description: "Descubre cómo elegir un software de Recursos Humanos y qué funciones debes comparar antes de implementar un sistema de RRHH en tu empresa."
 pubDate: 2026-08-25
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Recursos Humanos"
 tags:
@@ -121,6 +122,16 @@ Lleva estas preguntas a cada demostración y anota la respuesta con evidencia de
 
 Solicita que las respuestas se muestren con un caso realista. Una demostración preparada únicamente con pantallas ideales puede ocultar cómo se resuelven correcciones, excepciones o cierres mensuales.
 
+## Qué pedir en la demostración si tu empresa está en Costa Rica
+
+- Una planilla con la deducción vigente de la CCSS y la forma de actualizarla cuando cambie.
+- Horas extra con el recargo que corresponde y su aprobación.
+- El cálculo del aguinaldo con salarios ordinarios y extraordinarios.
+- El saldo de vacaciones y el cálculo de una liquidación.
+- El manejo de datos biométricos y consentimientos, conforme a la Ley 8968.
+
+La guía para [hacer una planilla en Costa Rica](/blog/como-hacer-planilla-nomina/) reúne las referencias para revisar los resultados.
+
 ## Señales de que conviene cambiar de sistema
 
 Puede ser momento de buscar una nueva herramienta cuando preparar reportes toma demasiado tiempo, existen errores frecuentes en marcaciones, las vacaciones se gestionan manualmente o la planilla depende de recopilar información de distintas fuentes.
@@ -129,4 +140,4 @@ También es una señal que el sistema actual funcione para una sucursal, pero ob
 
 ## ¿Cómo encaja POSMOVI en esta evaluación?
 
-El [software de Recursos Humanos de POSMOVI](/rrhh/) reúne gestión de empleados, asistencia, horarios, vacaciones, permisos, planillas y reportes dentro de una misma plataforma. La mejor forma de evaluarlo es utilizar esta lista con la operación real de tu empresa y solicitar que cada proceso importante se muestre durante la demostración.
+El [software de Recursos Humanos de POSMOVI](/rrhh/) reúne gestión de empleados, asistencia, horarios, vacaciones, permisos, planillas y reportes dentro de una misma plataforma. La mejor forma de evaluarlo es utilizar esta lista con la operación real de tu empresa y solicitar que cada proceso importante se muestre durante la demostración. En POSMOVI, Recursos Humanos tiene costo adicional en los planes Básico, Pro y Premium y viene incluido en el Empresarial; el módulo de marcadas forma parte del plan Empresarial. Revisa [planes y precios](/precios/).

@@ -3,6 +3,7 @@ import { Picture } from "astro:assets";
 import inventarioMovilImg from "@images/Inventario/Control-Inventario-BG-Movil-Posmovi.webp";
 import inventarioWebImg from "@images/Inventario/Inventario-web.png";
 import inventarioControlImg from "@images/Inventario/POSMOVI-Control-Inventario-BG-scaled.webp";
+import { adaptSlides, type SectionAdapt } from "../../utils/regionalCopy";
 
 const inventorySlides = [
   {
@@ -38,10 +39,14 @@ const inventorySlides = [
 ];
 
 interface Props {
+  adapt?: SectionAdapt;
+  intro?: string;
+  detailLink?: { href: string; label: string };
   tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
 }
 
-const { tone } = Astro.props;
+const { tone, detailLink, intro, adapt } = Astro.props;
+const view = adaptSlides(inventorySlides, adapt);
 const isLight = Boolean(tone);
 ---
 
@@ -57,9 +62,17 @@ const isLight = Boolean(tone);
   <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
     <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
       <h2 id="inventario-title" class={isLight ? "section-heading max-w-5xl" : "max-w-5xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.35rem] xl:text-[2.65rem]"}>
-        <span class="animate-text" style="--base-delay: 100ms;">Software de </span>
-        <span class={isLight ? "title-accent animate-block inline-block" : "inventory-title-accent animate-block inline-block"} style="--base-delay: 380ms;">Inventario</span>
+        <span class="animate-text" style="--base-delay: 100ms;">{adapt?.heading?.[0] ?? "Software de "}</span>
+        <span class={isLight ? "title-accent animate-block inline-block" : "inventory-title-accent animate-block inline-block"} style="--base-delay: 380ms;">{adapt?.heading?.[1] ?? "Inventario"}</span>
       </h2>
+      {intro && (
+        <p class="animate-block body-text mt-4 max-w-3xl" style="--base-delay: 420ms;">{intro}</p>
+      )}
+      {detailLink && (
+        <p class="animate-block mt-4" style="--base-delay: 450ms;">
+          <a href={detailLink.href} class="link-brand small-text inline-block py-1">{detailLink.label} <span aria-hidden="true">→</span></a>
+        </p>
+      )}
 
     </div>
   </div>
@@ -71,7 +84,7 @@ const isLight = Boolean(tone);
         data-manual-slider-track
         aria-label="Vistas del control de inventario Posmovi"
       >
-        {inventorySlides.map((slide) => (
+        {view.map((slide) => (
           <li
             class={isLight ? "relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]" : "relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]"}
             data-manual-slider-slide
@@ -105,7 +118,7 @@ const isLight = Boolean(tone);
 
     <div class="mt-6 flex items-center justify-center px-4 pb-1">
       <ul class={isLight ? "dotnav" : "flex h-12 list-none items-center justify-center gap-3 rounded-full bg-white/10 px-5 backdrop-blur-md"} aria-label="Navegación de inventario">
-        {inventorySlides.map((_, index) => (
+        {view.map((_, index) => (
           <li>
             <button
               type="button"

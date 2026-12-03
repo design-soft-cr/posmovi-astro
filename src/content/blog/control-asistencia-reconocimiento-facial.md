@@ -3,6 +3,7 @@ title: "Control de asistencia con reconocimiento facial"
 h1: "Control de asistencia con reconocimiento facial: cómo funciona y sus ventajas"
 description: "Descubre cómo funciona el control de asistencia con reconocimiento facial, cómo registra entradas y salidas y qué ventajas ofrece para gestionar empleados."
 pubDate: 2026-08-20
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Control de asistencia"
 tags:
@@ -142,6 +143,10 @@ El rostro utilizado para identificar a una persona es información sensible y de
 - Seguir la documentación de seguridad y privacidad del proveedor elegido.
 
 Esta guía no sustituye asesoría legal. La empresa es responsable de adaptar el proceso a su operación y a la normativa que le corresponda.
+
+## Reconocimiento facial y protección de datos en Costa Rica
+
+La [Ley 8968](https://www.micitt.go.cr/sites/default/files/marco_juridico_legal/08.%20Ley%20n.%C2%B0%208968%20Ley%20de%20Protecci%C3%B3n%20de%20la%20Persona%20frente%20al%20tratamiento%20de%20sus%20datos%20personales..pdf) regula el tratamiento de datos personales y exige consentimiento informado en su artículo 5. No menciona expresamente la biometría, pero resoluciones de la Prodhab la tratan como información sensible ([análisis de IAPP](https://iapp.org/news/a/datos-biom-tricos-y-autodeterminaci-n-informativa-en-la-resoluci-n-n-029-2026-rf-de-la-prodhab)). Antes de implementarlo, documenta la finalidad, el consentimiento, los accesos y el plazo de conservación, y valida el proceso con un asesor legal.
 
 ## Qué revisar antes de elegir un sistema
 

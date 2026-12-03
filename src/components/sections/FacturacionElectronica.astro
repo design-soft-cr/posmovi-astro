@@ -8,10 +8,15 @@ import facturaWebImg from "@images/FacturacionElectronica/FacturacionElectronica
 import facturaTabletImg from "@images/FacturacionElectronica/FacturacionElectronica-Tablet.png";
 import facturaTelefonoImg from "@images/FacturacionElectronica/FacturacionElectronica-Telefono.png";
 import facturaVideo from "@videos/Facturacion-Posmovi-1.mp4";
+import { adaptSlides, type SectionAdapt } from "../../utils/regionalCopy";
 
 interface Props {
+  adapt?: SectionAdapt;
+  intro?: string;
+  detailLink?: { href: string; label: string };
   headingPrefix?: string;
   headingAccent?: string;
+  emissionText?: string;
   linkToGeneralLanding?: boolean;
   tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
 }
@@ -20,7 +25,11 @@ const {
   headingPrefix = "Software de",
   headingAccent = "Facturación Electrónica",
   linkToGeneralLanding = false,
-  tone = "surface"
+  tone = "surface",
+  emissionText,
+  detailLink,
+  intro,
+  adapt
 } = Astro.props;
 
 type InvoiceSlide = {
@@ -45,7 +54,7 @@ const invoiceSlides: InvoiceSlide[] = [
     eyebrow: "Emisión de Comprobantes",
     title: "Facturación",
     titleAccent: "Electrónica",
-    text: "Genera facturas, tiquetes electrónicos y notas de crédito de forma intuitiva, con soporte para Argentina, Brasil, Ecuador, Chile, Colombia, Costa Rica, El Salvador, México, Panamá, Perú y España.",
+    text: "Genera facturas, tiquetes electrónicos y notas de crédito de forma intuitiva, con la configuración fiscal propia de cada país.",
     position: "object-top"
   },
   {
@@ -115,6 +124,8 @@ const invoiceSlides: InvoiceSlide[] = [
     position: "object-top"
   }
 ];
+
+const view = adaptSlides(invoiceSlides, adapt);
 ---
 
 <section class={`relative isolate w-full overflow-hidden py-12 sm:py-14 lg:py-16 section-${tone}`} id="software-facturacion-electronica" aria-labelledby="facturacion-electronica-title">
@@ -125,6 +136,14 @@ const invoiceSlides: InvoiceSlide[] = [
         <span class="animate-text" style="--base-delay: 100ms;">{headingPrefix}</span>{" "}
         <span class="title-accent animate-block inline-block" style="--base-delay: 380ms;">{headingAccent}</span>
       </h2>
+      {intro && (
+        <p class="animate-block body-text mt-4 max-w-3xl" style="--base-delay: 420ms;">{intro}</p>
+      )}
+      {detailLink && (
+        <p class="animate-block mt-4" style="--base-delay: 450ms;">
+          <a href={detailLink.href} class="link-brand small-text inline-block py-1">{detailLink.label} <span aria-hidden="true">→</span></a>
+        </p>
+      )}
       {linkToGeneralLanding && (
         <p class="body-text mt-4 max-w-3xl">
           Esta página cubre exclusivamente la emisión de DTE en El Salvador. Para una visión comercial más amplia, conoce el <a href="/software-facturacion-electronica/" class="link-brand">software de facturación electrónica para negocios</a> de POSMOVI.
@@ -138,9 +157,9 @@ const invoiceSlides: InvoiceSlide[] = [
       <ul
         class="invoice-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
         data-manual-slider-track
-        aria-label="Vistas del software de facturación electrónica Posmovi"
+        aria-label={`Vistas del software de ${adapt?.name ?? "facturación electrónica"} Posmovi`}
       >
-        {invoiceSlides.map((slide) => (
+        {view.map((slide, index) => (
           <li
             class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]"
             data-manual-slider-slide
@@ -177,7 +196,7 @@ const invoiceSlides: InvoiceSlide[] = [
               <h3 class="card-heading media-title">
                 {slide.title} <span class="title-accent-inverse">{slide.titleAccent}</span>
               </h3>
-              <p class="mt-3 max-w-3xl body-text media-text">{slide.text}</p>
+              <p class="mt-3 max-w-3xl body-text media-text">{index === 0 && emissionText ? emissionText : slide.text}</p>
             </div>
           </li>
         ))}
@@ -185,14 +204,14 @@ const invoiceSlides: InvoiceSlide[] = [
     </div>
 
     <div class="mt-6 flex items-center justify-center px-4 pb-1">
-      <ul class="dotnav" aria-label="Navegación de facturación electrónica">
-        {invoiceSlides.map((_, index) => (
+      <ul class="dotnav" aria-label={`Navegación de ${adapt?.name ?? "facturación electrónica"}`}>
+        {view.map((_, index) => (
           <li>
             <button
               type="button"
               class:list={["dotnav-button", index === 0 && "is-active"]}
               data-manual-slider-dot
-              aria-label={`Ver facturación electrónica ${index + 1}`}
+              aria-label={`Ver ${adapt?.name ?? "facturación electrónica"} ${index + 1}`}
               aria-current={index === 0 ? "true" : "false"}
             ></button>
           </li>

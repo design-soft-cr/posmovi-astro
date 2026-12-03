@@ -3,6 +3,7 @@ title: "Mejores sistemas de control de asistencia en 2026: 6 opciones"
 h1: "Mejores sistemas de control de asistencia en 2026: 6 opciones para comparar"
 description: "Compara 6 sistemas de control de asistencia en 2026, sus enfoques principales y los criterios que debes revisar antes de elegir una solución."
 pubDate: 2026-08-25
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Control de Asistencia"
 tags:
@@ -131,6 +132,10 @@ La asistencia puede alimentar otros procesos:
 **Entrada y salida → horas trabajadas → incidencias → revisión → planilla**
 
 Pregunta si esa conexión es nativa, una integración adicional o una exportación manual. La diferencia afecta el tiempo que Recursos Humanos necesitará en cada cierre.
+
+## Si tu empresa está en Costa Rica
+
+Además de comparar funciones, comprueba que el reporte permita revisar la jornada y las [horas extra según las reglas costarricenses](/blog/como-calcular-horas-extra-y-atrasos-empleados/), que la información llegue a la [planilla](/blog/como-hacer-planilla-nomina/), qué soporte hay en tu horario y cómo se tratan los datos biométricos conforme a la Ley 8968.
 
 ## Cómo hacer una prueba útil
 

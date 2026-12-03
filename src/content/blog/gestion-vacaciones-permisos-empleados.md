@@ -1,8 +1,9 @@
 ---
-title: "Cómo gestionar vacaciones y permisos de empleados"
-h1: "Cómo gestionar vacaciones, permisos e incapacidades de los empleados"
-description: "Aprende a organizar la gestión de vacaciones de empleados, permisos, incapacidades y ausencias con un proceso claro de Recursos Humanos."
+title: "Vacaciones y permisos de empleados en Costa Rica"
+h1: "Cómo gestionar vacaciones, permisos e incapacidades en Costa Rica"
+description: "Vacaciones en Costa Rica: mínimo legal, fraccionamiento y pago, y cómo organizar permisos, incapacidades y ausencias de tu equipo."
 pubDate: 2026-08-18
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Recursos Humanos"
 tags:
@@ -28,6 +29,13 @@ Un buen control de vacaciones registra el saldo disponible, las fechas solicitad
 
 También conviene definir con claridad quién puede solicitar, aprobar o modificar una ausencia. Esto mantiene el proceso ordenado sin convertirlo en más trámites para el equipo.
 
+## ¿Cuántos días de vacaciones corresponden en Costa Rica?
+
+El artículo 153 del [Código de Trabajo](https://www.tse.go.cr/pdf/normativa/codigodetrabajo.pdf) fija un mínimo de **dos semanas de vacaciones por cada cincuenta semanas** de labores continuas con el mismo patrono. Si el contrato termina antes de completar ese periodo, corresponde como mínimo un día por cada mes trabajado.
+
+- **Compensación (artículo 156):** las vacaciones no se cambian por dinero, salvo las excepciones que enumera la ley, como el cese de la relación laboral.
+- **Fraccionamiento (artículos 158 y 159):** la ley limita cuándo pueden dividirse o acumularse. Revisa el texto vigente o consulta al Ministerio de Trabajo antes de aprobarlo.
+
 ## Permisos e incapacidades: cómo ordenarlos
 
 Los permisos empleados pueden ser por horas, por un día o por períodos definidos. Las incapacidades empleados requieren, además, un registro que permita conocer su duración y mantener el historial actualizado según las políticas internas.
@@ -35,6 +43,8 @@ Los permisos empleados pueden ser por horas, por un día o por períodos definid
 En ambos casos, registrar el motivo, fecha, responsable y estado de la solicitud ayuda a que la información no quede solo en mensajes o correos.
 
 ## Gestión de ausencias sin afectar la operación
+
+El saldo y las fechas aprobadas deben llegar a la [planilla](/blog/como-hacer-planilla-nomina/) y al [registro de entrada y salida](/blog/registro-entrada-salida-empleados/).
 
 La gestión de ausencias tiene una parte administrativa y otra operativa. Cuando una solicitud se aprueba, el equipo responsable necesita ver cómo impacta turnos, asistencia y cobertura. Por eso es útil conectar vacaciones y permisos con los horarios del personal.
 

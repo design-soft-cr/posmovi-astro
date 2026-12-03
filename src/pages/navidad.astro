@@ -1,18 +1,5 @@
 ---
-import BlackFridayPricing from "@components/BlackFridayPricing.astro";
-import NavidadHero from "@components/NavidadHero.astro";
-import DescargaApp from "@components/sections/DescargaApp.astro";
-import MainLayout from "@layouts/MainLayout.astro";
+import NavidadView from "../views/NavidadView.astro";
 ---
 
-<MainLayout
-  theme="light"
-  title="Navidad Posmovi"
-  description="Promoción de Navidad de Posmovi para negocios que buscan software POS, facturación electrónica, inventario y reportes en una sola plataforma."
-  keywords="Navidad Posmovi, promoción navideña software POS, oferta sistema POS, descuento facturación electrónica, software para negocios"
-  canonical="/navidad/"
->
-  <NavidadHero />
-  <BlackFridayPricing campaign="navidad" />
-  <DescargaApp tone="sky-strong" />
-</MainLayout>
+<NavidadView />

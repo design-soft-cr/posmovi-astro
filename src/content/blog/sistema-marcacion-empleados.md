@@ -3,7 +3,7 @@ title: "Sistema de marcación de empleados: opciones"
 h1: "Sistema de marcación de empleados: biometría, app o reloj marcador"
 description: "Conoce las opciones de sistema de marcación de empleados: biometría, reconocimiento facial, app móvil, modo kiosco y reloj marcador."
 pubDate: 2026-08-18
-updatedDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Control de asistencia"
 tags:
@@ -59,9 +59,15 @@ La diferencia está en que el registro puede integrarse con horarios, reportes y
 
 Muchas empresas combinan métodos según el puesto y la ubicación. Lo importante es centralizar todos los registros en un mismo control de asistencia.
 
+## Antes de elegir en Costa Rica
+
+- Si el método usa rostro o huella, aplica la Ley 8968: informa la finalidad, obtén el consentimiento y limita los accesos. Consulta la sección sobre [reconocimiento facial y protección de datos](/blog/control-asistencia-reconocimiento-facial/).
+- Comprueba que el reporte permita revisar jornada y [horas extra](/blog/como-calcular-horas-extra-y-atrasos-empleados/).
+- Prueba qué ocurre en un local sin conexión estable y cómo se corrige una marcación faltante.
+
 ## POSMOVI para la marcación de personal
 
-POSMOVI ofrece herramientas de control de asistencia con reconocimiento facial, Face ID, modo kiosco y acceso desde dispositivos móviles. Así, la marcación puede conectarse con horarios, turnos, incidencias e historial de cada colaborador.
+POSMOVI ofrece herramientas de control de asistencia con reconocimiento facial, Face ID, modo kiosco y acceso desde dispositivos móviles. Así, la marcación puede conectarse con horarios, turnos, incidencias e historial de cada colaborador. El módulo de marcadas forma parte del plan Empresarial; revisa [planes y precios](/precios/).
 
 <div class="article-cta">
   <p>Centraliza la marcación y la asistencia de tu equipo en una sola plataforma.</p>

@@ -3,7 +3,7 @@ title: "Qué es un software de Recursos Humanos"
 h1: "¿Qué es un software de Recursos Humanos y cómo ayuda a una empresa?"
 description: "Conoce qué es un software de recursos humanos, qué procesos ayuda a organizar y cómo elegir una solución para gestionar personal, asistencia y planillas."
 pubDate: 2026-08-17
-updatedDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Recursos Humanos"
 tags: ["software de recursos humanos", "sistema de recursos humanos", "software RRHH", "programa de recursos humanos", "software de gestión de personal"]
@@ -56,6 +56,8 @@ Esto reduce tareas repetitivas y evita tener que reconstruir el mes a partir de 
 
 ![Administración de asistencia y horarios en POSMOVI](../../assets/images/blog/software-recursos-humanos-asistencia.png)
 
+En Costa Rica, esa base debe permitir revisar la deducción de la CCSS, las horas extra, las vacaciones y el aguinaldo. La guía para [hacer una planilla en Costa Rica](/blog/como-hacer-planilla-nomina/) detalla cada punto.
+
 ## Señales de que tu empresa necesita un sistema de RRHH
 
 Puede ser momento de implementar un sistema de recursos humanos si ocurre alguna de estas situaciones:
@@ -74,4 +76,4 @@ Antes de elegir, define qué procesos quieres ordenar primero. Para algunas empr
 
 También conviene revisar si se integra con el resto del negocio. Cuando personal, horarios y asistencia se conectan con una plataforma de gestión, administración puede trabajar con información más consistente y evitar duplicar registros.
 
-Si buscas automatizar estos procesos, conoce el [software de recursos humanos de POSMOVI](/rrhh/), con herramientas para gestionar personal, marcadas, turnos, asistencia y procesos administrativos desde una sola plataforma.
+Si buscas automatizar estos procesos, conoce el [software de recursos humanos de POSMOVI](/rrhh/) y sus [planes y precios](/precios/), con herramientas para gestionar personal, marcadas, turnos, asistencia y procesos administrativos desde una sola plataforma.

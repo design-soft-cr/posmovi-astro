@@ -4,6 +4,7 @@ import { ClientRouter } from "astro:transitions";
 import Navbar from "@components/layout/Navbar.astro";
 import { salesPhone, socialProfiles, supportEmail } from "../utils/siteLinks";
 import Footer from "@components/layout/Footer.astro";
+import { findHomeRegion, findPathRegion, findLocalizedPage, indexedPages, pageAlternates, homeAlternates, homeRegions } from "../data/homeRegions.mjs";
 import whatsappIcon from "@icons/whatsapp.svg?raw";
 
 interface Props {
@@ -32,6 +33,9 @@ const currentUrl = Astro.url;
 const site = Astro.site ?? new URL(currentUrl.origin);
 const hasSite = Boolean(Astro.site);
 const siteName = "POSMOVI";
+const homeRegion = findPathRegion(currentUrl.pathname);
+const localizedPage = findLocalizedPage(currentUrl.pathname);
+const regionalCountry = homeRegion?.slug ? homeRegion.name : undefined;
 const siteDescription =
   "POSMOVI es un software para negocios con sistema POS, facturación electrónica, inventario, caja, reportes y módulos administrativos.";
 const mobileThemeColor = "#000000";
@@ -41,8 +45,9 @@ const defaultOgImagePath = "/og/Thumnail-Posmovi.png";
 const googleTagId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID;
 const whatsappNumber = "50670243401";
-const whatsappFloatingMessage =
-  "Hola, vengo del sitio web de Posmovi y necesito información sobre su software.";
+const whatsappFloatingMessage = regionalCountry
+  ? `Hola, escribo desde ${regionalCountry}. Vengo del sitio web de Posmovi y necesito información sobre su software.`
+  : "Hola, vengo del sitio web de Posmovi y necesito información sobre su software.";
 const whatsappFloatingUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
   whatsappFloatingMessage
 )}`;
@@ -85,13 +90,17 @@ const robots = noindex
   ? "noindex, nofollow, noarchive, nosnippet, noimageindex"
   : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 const siteRootUrl = hasSite ? new URL("/", site).toString() : currentUrl.origin;
+// hreflang solo en las portadas por país indexables; el conjunto es idéntico en las cinco.
+const alternates = !noindex && ((localizedPage && indexedPages.includes(localizedPage)) || findHomeRegion(currentUrl.pathname))
+  ? (localizedPage ? pageAlternates(localizedPage) : homeAlternates()).map(({ hreflang, path }) => ({ hreflang, href: new URL(path, site).toString() }))
+  : [];
 const organizationId = `${siteRootUrl}#organization`;
 const effectiveBreadcrumbs =
   breadcrumbs.length > 0
     ? breadcrumbs
     : !noindex && currentUrl.pathname !== "/"
       ? [
-          { name: "Inicio", item: "/" },
+          { name: "Inicio", item: regionalCountry ? homeRegion!.path : "/" },
           { name: pageName, item: canonical }
         ]
       : [];
@@ -141,13 +150,20 @@ const siteStructuredData = [
     telephone: salesPhone,
     email: supportEmail,
     sameAs: socialProfiles.map((profile) => profile.href),
-    contactPoint: {
+    areaServed: [...homeRegions.map((region) => region.name), "El Salvador"].map((name) => ({ "@type": "Country", name })),
+    contactPoint: ["sales", "customer support"].map((contactType) => ({
       "@type": "ContactPoint",
-      contactType: "sales",
+      contactType,
       telephone: salesPhone,
       email: supportEmail,
-      availableLanguage: "es"
-    }
+      availableLanguage: "es",
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        opens: "08:00",
+        closes: "17:00"
+      }
+    }))
   },
   {
     "@context": "https://schema.org",
@@ -157,6 +173,7 @@ const siteStructuredData = [
     headline: pageTitle,
     url: canonicalUrl,
     inLanguage: lang,
+    ...(modifiedTime ? { dateModified: modifiedTime } : {}),
     primaryImageOfPage: ogImageUrl,
     about: {
       "@id": organizationId
@@ -255,6 +272,17 @@ const siteStructuredData = [
 
     <title>{pageTitle}</title>
     <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+    ))}
+    {homeRegion && !noindex && (
+      <>
+        <meta property="og:locale" content={homeRegion.lang.replace("-", "_")} />
+        {homeRegions.filter((region) => region !== homeRegion).map((region) => (
+          <meta property="og:locale:alternate" content={region.lang.replace("-", "_")} />
+        ))}
+      </>
+    )}
 
     <link rel="icon" href="/favicon.ico?v=20260818" sizes="any" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png?v=20260818" />
@@ -330,10 +358,12 @@ const siteStructuredData = [
     <script>
       import { initWhatsappFloatingBubble } from "../utils/whatsappFloating";
       import { initTrackedClicks } from "../utils/analytics";
+      import { initCountryMemory } from "../utils/countryMemory";
 
       const initLayoutUi = () => {
         initWhatsappFloatingBubble();
         initTrackedClicks();
+        initCountryMemory();
       };
 
       document.addEventListener("astro:page-load", initLayoutUi);
