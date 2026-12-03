@@ -27,8 +27,11 @@ pnpm-debug.log*
 
 # Local agent configuration and skills
 /.agents/
-/.claude/
-/.github/
+/.claude/*
+!/.claude/engineering-squad-astro.json
+!/.claude/engineering-squad-astro-harness/
+/.github/*
+!/.github/workflows/
 /CLAUDE.md
 /AGENTS.md
 /skills-lock.json
