@@ -1,8 +1,9 @@
 ---
 title: "Cómo organizar turnos de trabajo y evitar errores"
 h1: "Cómo organizar turnos de trabajo de forma fácil y evitar errores"
-description: "Aprende cómo organizar turnos de trabajo, considerar vacaciones y permisos, y relacionar horarios con la asistencia de tus empleados."
+description: "Cómo organizar turnos de trabajo: jornada diurna, mixta y nocturna en Costa Rica, descanso semanal, vacaciones, permisos y asistencia."
 pubDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Gestión de personal"
 tags:
@@ -39,6 +40,16 @@ El primer paso es establecer cuándo inicia y termina la jornada de cada emplead
 - Cambios de horario.
 
 Esto permite que tanto el empleado como la empresa conozcan claramente cuál es el horario esperado.
+
+### Límites a revisar en Costa Rica
+
+Antes de publicar un rol de turnos, compáralo con el [Código de Trabajo](https://www.tse.go.cr/pdf/normativa/codigodetrabajo.pdf):
+
+- **Jornada mixta (artículo 138):** como regla no excede siete horas, y se considera nocturna si incluye tres horas y media o más entre las 7:00 p. m. y las 5:00 a. m.
+- **Jornada diurna y nocturna (artículo 136):** como regla, ocho y seis horas diarias, respectivamente, con las excepciones que indica la ley.
+- **Descanso semanal (artículo 152):** corresponde un día de descanso después de cada semana o de cada seis días de trabajo continuo. El pago de ese día y las excepciones dependen del tipo de establecimiento y de lo pactado.
+
+Si un turno se extiende, revisa cómo [calcular las horas extra](/blog/como-calcular-horas-extra-y-atrasos-empleados/).
 
 ## 2. Evita tener diferentes versiones del horario
 

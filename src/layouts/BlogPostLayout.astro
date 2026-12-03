@@ -28,11 +28,11 @@ const articleSchema = {
   author: { "@type": "Organization", name: post.data.author, url: "https://posmovi.com/" },
   publisher: { "@id": "https://posmovi.com/#organization" },
   image: coverUrl, articleSection: post.data.category,
-  keywords: post.data.tags.join(", "), inLanguage: "es", timeRequired: `PT${readingTime}M`
+  keywords: post.data.tags.join(", "), inLanguage: "es-CR", timeRequired: `PT${readingTime}M`
 };
 ---
 
-<MainLayout theme="light" title={post.data.title} description={post.data.description} canonical={`/blog/${post.id}/`} ogImage={optimizedCover.src} ogImageAlt={post.data.imageAlt} ogType="article" publishedTime={datePublished} modifiedTime={dateModified} articleAuthor={post.data.author} breadcrumbs={[{ name: "Inicio", item: "/" }, { name: "Blog", item: "/blog/" }, { name: articleHeading, item: `/blog/${post.id}/` }]} structuredData={articleSchema}>
+<MainLayout theme="light" lang="es-CR" title={post.data.title} description={post.data.description} canonical={`/blog/${post.id}/`} ogImage={optimizedCover.src} ogImageAlt={post.data.imageAlt} ogType="article" publishedTime={datePublished} modifiedTime={dateModified} articleAuthor={post.data.author} breadcrumbs={[{ name: "Inicio", item: "/" }, { name: "Blog", item: "/blog/" }, { name: articleHeading, item: `/blog/${post.id}/` }]} structuredData={articleSchema}>
   <Fragment slot="head">
     <script is:inline>
       if (window.location.hash) document.documentElement.dataset.blogAnchorPending = "true";
@@ -47,7 +47,7 @@ const articleSchema = {
       <p class="eyebrow mt-8">{post.data.category}</p>
       <h1 class="sub-heading mt-4" transition:name={`blog-title-${post.id}`}>{articleHeading}</h1>
       <p class="lead-text mt-6">{post.data.description}</p>
-      <div class="caption-text tone-muted mt-8 flex flex-wrap items-center gap-x-5 gap-y-2"><span>Por {post.data.author}</span><time datetime={datePublished}>{formatter.format(post.data.pubDate)}</time><span>{readingTime} min de lectura</span></div>
+      <div class="caption-text tone-muted mt-8 flex flex-wrap items-center gap-x-5 gap-y-2"><span>Por {post.data.author}</span><time datetime={datePublished}>{formatter.format(post.data.pubDate)}</time>{post.data.updatedDate && <span>Actualizado el <time datetime={dateModified}>{formatter.format(post.data.updatedDate)}</time></span>}<span>{readingTime} min de lectura</span></div>
     </header>
     <figure class="mx-auto mt-10 max-w-5xl overflow-hidden rounded-(--corner-xl) border border-(--color-border-soft) bg-(--color-surface-alt)">
       <Image

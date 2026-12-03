@@ -1,610 +1,66 @@
 ---
 import { Picture } from "astro:assets";
-import facturacionImg from "@images/Hero/FacturacionElectronica-Posmovi-web.webp";
-import inventarioImg from "@images/Hero/POSMOVI-Control-Inventario-BG-scaled.webp";
-import ecommerceImg from "@images/Hero/TiendaLinea.png";
-import rutasImg from "@images/Hero/RuteoPM.png";
-
-const slides = [
-  {
-    image: facturacionImg,
-    alt: "Panel web de Posmovi para facturación y punto de venta",
-    eyebrow: "Punto de venta",
-    title: "¿Quieres cobrar rápido y evitar filas?",
-    text: "POS rápido para facturar, cobrar y atender sin fricción.",
-    position: "object-center"
-  },
-  {
-    image: inventarioImg,
-    alt: "Control de inventario en Posmovi",
-    eyebrow: "Inventario",
-    title: "¿Te quedas sin stock sin darte cuenta?",
-    text: "Productos, entradas, salidas y alertas en una misma operación.",
-    position: "object-center"
-  },
-  {
-    image: ecommerceImg,
-    alt: "Tienda en línea conectada con Posmovi",
-    eyebrow: "Ventas digitales",
-    title: "¿Vendes en línea y mostrador por separado?",
-    text: "Mostrador, tienda en línea y control comercial trabajando juntos.",
-    position: "object-center"
-  },
-  {
-    image: rutasImg,
-    alt: "Módulo de ruteo para operaciones comerciales en Posmovi",
-    eyebrow: "Ruteo",
-    title: "¿Necesitas optimizar tus rutas de entrega?",
-    text: "Seguimiento para visitas, entregas y procesos fuera del local.",
-    position: "object-center"
-  }
-];
+import whatsappImg from "@images/Hero/cotizacion-posmovi-whatsapp.png";
 
 interface Props {
+  heading?: string;
   tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
 }
 
-const { tone = "surface" } = Astro.props;
-
-const sliderItems = [0, 1, 2].flatMap((group) =>
-  slides.map((slide, index) => ({
-    ...slide,
-    id: group === 1 ? `hero-slide-${index + 1}` : undefined,
-    index,
-    group,
-    clone: group !== 1,
-    priority: group === 1 && index === 0
-  }))
-);
+const { tone = "surface", heading = "Software para negocios en Costa Rica" } = Astro.props;
 ---
 
 <section
   id="inicio"
-  class={`relative isolate flex w-full flex-col overflow-hidden pt-10 sm:pt-12 lg:pt-10 section-${tone}`}
+  data-whatsapp-quiet
+  class={`relative isolate w-full overflow-hidden py-8 sm:py-12 lg:py-4 section-${tone}`}
   aria-labelledby="home-hero-title"
 >
+  <div class="container mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="home-hero mx-auto w-full max-w-7xl">
+      <div class="home-hero__copy" data-hero-copy>
+        <h1 id="home-hero-title" class="hero-copy-item hero-label" data-hero-copy-item="label">{heading}</h1>
 
-  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
-    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center" data-hero-copy>
-      <h1 id="home-hero-title" class="hero-copy-item hero-label" data-hero-copy-item="label">Software POS para Negocios</h1>
+        <p class="hero-copy-item home-hero__title" data-hero-copy-item="message-one">
+          Ahora tu negocio también trabaja <span class="home-hero__accent">desde WhatsApp.</span>
+        </p>
 
-      <p class="hero-copy-item hero-title hero-copy-statement" data-hero-copy-item="message-one">
-        Tú te enfocas en crecer.
-      </p>
+        <p class="hero-copy-item home-hero__description" data-hero-copy-item="description">
+          Envía un mensaje: un agente de IA cotiza, factura y le responde a tu cliente.
+        </p>
 
-      <p class="hero-copy-item hero-title hero-copy-statement hero-copy-statement--emphasis" data-hero-copy-item="message-two">
-        <span class="title-accent hero-copy-emphasis-text">POSMOVI simplifica tu gestión.</span>
-      </p>
+        <div class="hero-copy-item home-hero__actions" data-hero-copy-item="actions">
+        <a href="https://demo.posmovi.com/" target="_blank" rel="noreferrer" class="button-primary" data-track-event="click_demo" data-track-category="conversion" data-track-location="hero" data-track-label="Probar demo gratis" data-track-text="Probar demo gratis">
+          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"></path></svg>
+          Probar demo gratis
+        </a>
+        <a href="/precios/" class="button-secondary" data-track-event="click_pricing" data-track-category="conversion" data-track-location="hero" data-track-label="Ver precios" data-track-text="Ver precios">
+          <svg class="h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.25" fill="currentColor"></circle></svg>
+          Ver precios
+        </a>
+        </div>
 
-      <p class="hero-copy-item subtitle-text mt-5 max-w-3xl" data-hero-copy-item="description">
-        <a href="/sistema-pos-para-negocios/" aria-label="Conocer el software POS de POSMOVI" class="link-brand">Vende</a>, <a href="/software-facturacion-electronica/" aria-label="Conocer el software de facturación electrónica de POSMOVI" class="link-brand">factura</a> y controla tu <a href="/control-de-inventario/" aria-label="Conocer el software de control de inventario de POSMOVI" class="link-brand">inventario</a>. Gestiona caja, contabilidad y recursos humanos desde una sola plataforma.
-      </p>
+      </div>
 
-    </div>
-  </div>
-
-  <div class="reveal-item relative z-10 mt-9 w-full pb-10 sm:mt-12 sm:pb-12 lg:pb-14" data-hero-slider>
-    <div class="overflow-hidden">
-      <ul
-        class="hero-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
-        aria-label="Vistas y módulos de Posmovi"
-        style="visibility: hidden;"
-      >
-        {sliderItems.map((slide) => (
-          <li
-            id={slide.id}
-            data-slide-index={slide.index}
-            data-loop-group={slide.group}
-            aria-hidden={slide.clone ? "true" : undefined}
-            class:list={[
-              "hero-slide relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]",
-              slide.clone ? "hero-slide-clone" : "hero-slide-real"
-            ]}
-          >
-            <span class="feature-badge">{slide.eyebrow}</span>
-            <Picture
-              src={slide.image}
-              alt={slide.alt}
-              formats={["avif", "webp"]}
-              fallbackFormat="webp"
-              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
-              loading="eager"
-              fetchpriority={slide.priority ? "high" : "auto"}
-              widths={[480, 640, 828, 1080, 1280, 1440]}
-              sizes="(min-width: 1024px) 76vw, 84vw"
-              quality={72}
-            />
-
-            <div class="pointer-events-none absolute inset-0 media-overlay"></div>
-            <div class="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8 md:p-10">
-              <div class="max-w-3xl text-left">
-                {slide.clone ? (
-                  <p class="card-heading media-title">{slide.title}</p>
-                ) : (
-                  <h2 aria-label={slide.title} class="card-heading media-title">{slide.title}</h2>
-                )}
-                <p class="body-text media-text mt-3 max-w-xl">{slide.text}</p>
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div class="mt-6 flex items-center justify-center gap-4 px-4">
-      <ul class="dotnav" aria-label="Navegación de imágenes del hero">
-        {slides.map((_, index) => (
-          <li>
-            <button
-              type="button"
-              class:list={["hero-slider-dot dotnav-button", index === 0 && "is-active"]}
-              data-target-index={index}
-              aria-label={`Ver imagen ${index + 1}`}
-              aria-current={index === 0 ? "true" : "false"}
-            ></button>
-          </li>
-        ))}
-      </ul>
-
-      <button
-        type="button"
-        class="hero-slider-toggle dotnav-toggle"
-        aria-label="Pausar carrusel"
-        aria-pressed="true"
-      >
-        <svg class="hero-icon-play absolute h-full w-full opacity-0 transition-opacity duration-200" fill="currentColor" viewBox="0 0 56 56" aria-hidden="true">
-          <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
-        </svg>
-        <svg class="hero-icon-pause absolute h-full w-full opacity-100 transition-opacity duration-200" fill="currentColor" viewBox="0 0 56 56" aria-hidden="true">
-          <path d="m21.7334 36.67h2.5342c1.1483 0 1.7324-.5796 1.7324-1.7193v-13.9015c0-1.12-.5841-1.6898-1.7324-1.7193h-2.5342c-1.1483 0-1.7324.5698-1.7324 1.7193v13.9015c-.0297 1.1396.5544 1.7193 1.7324 1.7193zm9.9992 0h2.5347c1.1485 0 1.7327-.5796 1.7327-1.7193v-13.9015c0-1.12-.5842-1.7193-1.7327-1.7193h-2.5347c-1.1485 0-1.7327.5698-1.7327 1.7193v13.9015c0 1.1396.5545 1.7193 1.7327 1.7193z"></path>
-        </svg>
-      </button>
+      <figure class="home-hero__media">
+        <Picture
+          src={whatsappImg}
+          alt="Mano con un celular: por WhatsApp se le pide al Agente POSMOVI una cotización de dos blusas para Daniela Arias, y el agente confirma que la envió con el PDF adjunto"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={[420, 560, 720, 900, 1122]}
+          sizes="(min-width: 1024px) 36rem, (min-width: 640px) 30rem, 94vw"
+          quality={82}
+          loading="eager"
+          fetchpriority="high"
+          class="home-hero__image"
+        />
+      </figure>
     </div>
   </div>
 </section>
 
 <script>
-  function initializeSimpleHeroSlider() {
-    const root = document.querySelector("[data-hero-slider]");
-    if (!root) return;
-
-    const globalState = globalThis as typeof globalThis & { __heroSliderCleanups?: WeakMap<Element, () => void> };
-    const cleanups = globalState.__heroSliderCleanups ??= new WeakMap();
-    if (cleanups.get(root)) return;
-
-    const track = root.querySelector<HTMLElement>(".hero-slider-track");
-    const toggle = root.querySelector<HTMLButtonElement>(".hero-slider-toggle");
-    const playIcon = root.querySelector<HTMLElement>(".hero-icon-play");
-    const pauseIcon = root.querySelector<HTMLElement>(".hero-icon-pause");
-    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>(".hero-slider-dot"));
-    if (!track || !toggle || !playIcon || !pauseIcon) return;
-
-    let orderedSlides = Array.from(track.querySelectorAll<HTMLElement>(".hero-slide"));
-    let currentSlide = orderedSlides.find((slide) => slide.dataset.slideIndex === "0") ?? orderedSlides[0];
-    if (!currentSlide || orderedSlides.length < 2) return;
-
-    const controller = new AbortController();
-    const { signal } = controller;
-    let autoPlayTimer: number | undefined;
-    let settleTimer: number | undefined;
-    let isVisible = false;
-    let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let userInteracting = false;
-
-    const scrollToSlide = (slide: HTMLElement, behavior: ScrollBehavior = "smooth") => {
-      const left = slide.offsetLeft - track.clientWidth / 2 + slide.clientWidth / 2;
-      track.scrollTo({ left, behavior });
-    };
-
-    const currentPosition = () => Math.max(0, orderedSlides.indexOf(currentSlide));
-
-    const updateNavigation = () => {
-      const activeIndex = Number(currentSlide.dataset.slideIndex) || 0;
-      dots.forEach((dot, index) => {
-        const active = index === activeIndex;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-current", active ? "true" : "false");
-      });
-    };
-
-    const updateToggle = () => {
-      playIcon.classList.toggle("opacity-100", !playing);
-      playIcon.classList.toggle("opacity-0", playing);
-      pauseIcon.classList.toggle("opacity-100", playing);
-      pauseIcon.classList.toggle("opacity-0", !playing);
-      toggle.setAttribute("aria-label", playing ? "Pausar carrusel" : "Reproducir carrusel");
-      toggle.setAttribute("aria-pressed", playing ? "true" : "false");
-    };
-
-    const keepCurrentCentered = () => {
-      track.style.scrollBehavior = "auto";
-      track.style.scrollSnapType = "none";
-      scrollToSlide(currentSlide, "auto");
-      requestAnimationFrame(() => {
-        track.style.scrollBehavior = "smooth";
-        track.style.scrollSnapType = "x mandatory";
-      });
-    };
-
-    const rotateForward = () => {
-      const first = orderedSlides.shift();
-      if (!first) return;
-      track.append(first);
-      orderedSlides.push(first);
-      keepCurrentCentered();
-    };
-
-    const rotateBackward = () => {
-      const last = orderedSlides.pop();
-      if (!last) return;
-      track.prepend(last);
-      orderedSlides.unshift(last);
-      keepCurrentCentered();
-    };
-
-    const normalizeAtEdge = () => {
-      const position = currentPosition();
-      if (position === orderedSlides.length - 1) rotateForward();
-      if (position === 0) rotateBackward();
-    };
-
-    const nextSlide = () => {
-      if (currentPosition() === orderedSlides.length - 1) rotateForward();
-      currentSlide = orderedSlides[currentPosition() + 1] ?? currentSlide;
-      updateNavigation();
-      scrollToSlide(currentSlide);
-    };
-
-    const startAutoPlay = () => {
-      clearInterval(autoPlayTimer);
-      if (playing && isVisible) autoPlayTimer = window.setInterval(nextSlide, 7000);
-    };
-
-    const stopAutoPlay = () => clearInterval(autoPlayTimer);
-
-    // Start with the last slide before the first one, so swipe works in both directions.
-    rotateBackward();
-    track.style.visibility = "visible";
-    updateNavigation();
-    updateToggle();
-
-    toggle.addEventListener("click", () => {
-      playing = !playing;
-      updateToggle();
-      if (playing) startAutoPlay(); else stopAutoPlay();
-    }, { signal });
-
-    dots.forEach((dot, index) => {
-      dot.addEventListener("click", () => {
-        const target = orderedSlides.find((slide) => Number(slide.dataset.slideIndex) === index);
-        if (!target) return;
-        currentSlide = target;
-        updateNavigation();
-        scrollToSlide(target);
-        startAutoPlay();
-      }, { signal });
-    });
-
-    track.addEventListener("scroll", () => {
-      const center = track.scrollLeft + track.clientWidth / 2;
-      currentSlide = orderedSlides.reduce((closest, slide) => {
-        const closestDistance = Math.abs((closest.offsetLeft + closest.clientWidth / 2) - center);
-        const slideDistance = Math.abs((slide.offsetLeft + slide.clientWidth / 2) - center);
-        return slideDistance < closestDistance ? slide : closest;
-      }, orderedSlides[0]);
-      updateNavigation();
-
-      if (userInteracting) {
-        clearTimeout(settleTimer);
-        settleTimer = window.setTimeout(() => {
-          userInteracting = false;
-          normalizeAtEdge();
-          startAutoPlay();
-        }, 180);
-      }
-    }, { passive: true, signal });
-
-    const handleInteraction = () => {
-      userInteracting = true;
-      stopAutoPlay();
-      clearTimeout(settleTimer);
-    };
-
-    track.addEventListener("pointerdown", handleInteraction, { passive: true, signal });
-    track.addEventListener("touchstart", handleInteraction, { passive: true, signal });
-    track.addEventListener("wheel", handleInteraction, { passive: true, signal });
-
-    const observer = new IntersectionObserver((entries) => {
-      isVisible = entries[0]?.isIntersecting ?? false;
-      if (isVisible) startAutoPlay(); else stopAutoPlay();
-    }, { threshold: 0.2 });
-    observer.observe(document.getElementById("inicio") || root);
-
-    const handleVisibilityChange = () => document.hidden ? stopAutoPlay() : startAutoPlay();
-    document.addEventListener("visibilitychange", handleVisibilityChange, { signal });
-
-    cleanups.set(root, () => {
-      stopAutoPlay();
-      clearTimeout(settleTimer);
-      observer.disconnect();
-      controller.abort();
-      cleanups.delete(root);
-    });
-  }
-
-  function initializeHeroSlider() {
-    const root = document.querySelector("[data-hero-slider]");
-    if (!root) return;
-
-    const globalState = globalThis as typeof globalThis & { __heroSliderCleanups?: WeakMap<Element, () => void> };
-    const cleanups = globalState.__heroSliderCleanups ??= new WeakMap();
-    if (cleanups.get(root)) return;
-
-    const heroSection = document.getElementById("inicio");
-    const trackElement = root.querySelector<HTMLElement>(".hero-slider-track");
-    const allSlides = Array.from(root.querySelectorAll(".hero-slide")) as HTMLElement[];
-    const slides = Array.from(root.querySelectorAll(".hero-slide-real")) as HTMLElement[];
-    const dots = Array.from(root.querySelectorAll(".hero-slider-dot")) as HTMLElement[];
-    const btnToggleElement = root.querySelector<HTMLElement>(".hero-slider-toggle");
-    const iconPlayElement = root.querySelector<HTMLElement>(".hero-icon-play");
-    const iconPauseElement = root.querySelector<HTMLElement>(".hero-icon-pause");
-
-    if (!trackElement || allSlides.length === 0 || slides.length === 0 || !btnToggleElement || !iconPlayElement || !iconPauseElement) return;
-
-    const track = trackElement;
-    const btnToggle = btnToggleElement;
-    const iconPlay = iconPlayElement;
-    const iconPause = iconPauseElement;
-    const middleStart = slides.length;
-    let currentIndex = 0;
-    let currentPosition = middleStart;
-    let autoPlayTimer: number | undefined;
-    let resumeTimer: number | undefined;
-    let loopResetTimer: number | undefined;
-    let loopResetFrame = 0;
-    let initTimer: number | undefined;
-    let jumping = false;
-    let isVisible = false;
-    let userInteracting = false;
-    let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    function scrollToSlide(target: HTMLElement | undefined, behavior: ScrollBehavior = "smooth") {
-      if (!target) return;
-      const left = target.offsetLeft - track.clientWidth / 2 + target.clientWidth / 2;
-      track.scrollTo({ left, behavior });
-    }
-
-    function updateNavigation() {
-      dots.forEach((dot, index) => {
-        const active = index === currentIndex;
-        dot.classList.toggle("is-active", active);
-        dot.setAttribute("aria-current", active ? "true" : "false");
-      });
-    }
-
-    function updateToggle() {
-      iconPlay.classList.toggle("opacity-100", !playing);
-      iconPlay.classList.toggle("opacity-0", playing);
-      iconPause.classList.toggle("opacity-100", playing);
-      iconPause.classList.toggle("opacity-0", !playing);
-      btnToggle.setAttribute("aria-label", playing ? "Pausar carrusel" : "Reproducir carrusel");
-      btnToggle.setAttribute("aria-pressed", playing ? "true" : "false");
-    }
-
-    function stopTimers() {
-      clearInterval(autoPlayTimer);
-      clearTimeout(resumeTimer);
-      clearTimeout(loopResetTimer);
-      cancelAnimationFrame(loopResetFrame);
-      clearTimeout(initTimer);
-    }
-
-    function resetToMiddlePosition(slideIndex: number) {
-      const realElement = slides[slideIndex];
-      if (!realElement) return;
-
-      jumping = true;
-      track.style.scrollBehavior = "auto";
-      track.style.scrollSnapType = "none";
-      currentIndex = slideIndex;
-      currentPosition = middleStart + slideIndex;
-      updateNavigation();
-      scrollToSlide(realElement, "auto");
-
-      requestAnimationFrame(() => {
-        track.style.scrollBehavior = "smooth";
-        track.style.scrollSnapType = "x mandatory";
-        requestAnimationFrame(() => {
-          jumping = false;
-        });
-      });
-    }
-
-    function normalizeWhenSettled(position: number) {
-      const cloneElement = allSlides[position];
-      if (!cloneElement) return;
-
-      const slideIndex = Number(cloneElement.dataset.slideIndex) || 0;
-      let previousLeft = track.scrollLeft;
-      let stableFrames = 0;
-      let checkedFrames = 0;
-
-      function checkPosition(): void {
-        if (jumping) return;
-
-        checkedFrames += 1;
-        if (Math.abs(track.scrollLeft - previousLeft) < 0.35) {
-          stableFrames += 1;
-        } else {
-          stableFrames = 0;
-        }
-        previousLeft = track.scrollLeft;
-
-        if (stableFrames >= 8 || checkedFrames >= 45) {
-          resetToMiddlePosition(slideIndex);
-          return;
-        }
-
-        loopResetFrame = window.requestAnimationFrame(checkPosition);
-      }
-
-      window.cancelAnimationFrame(loopResetFrame);
-      loopResetFrame = window.requestAnimationFrame(checkPosition);
-    }
-
-    function nextSlide() {
-      if (jumping) return;
-      if (currentPosition < middleStart || currentPosition >= middleStart + slides.length) {
-        resetToMiddlePosition(currentIndex);
-        window.requestAnimationFrame(() => {
-          scrollToSlide(allSlides[middleStart + currentIndex + 1] || allSlides[middleStart]);
-        });
-        return;
-      }
-      scrollToSlide(allSlides[currentPosition + 1] || allSlides[middleStart]);
-    }
-
-    function playSlider() {
-      clearInterval(autoPlayTimer);
-      if (playing && isVisible) autoPlayTimer = window.setInterval(nextSlide, 7000);
-    }
-
-    function handleInteraction() {
-      userInteracting = true;
-      clearInterval(autoPlayTimer);
-      clearTimeout(resumeTimer);
-      clearTimeout(loopResetTimer);
-      cancelAnimationFrame(loopResetFrame);
-      if (playing && isVisible) {
-        resumeTimer = window.setTimeout(() => {
-          userInteracting = false;
-          playSlider();
-        }, 3000);
-      }
-    }
-
-    track.style.scrollBehavior = "auto";
-    track.style.scrollSnapType = "none";
-    scrollToSlide(slides[0], "auto");
-    track.style.visibility = "visible";
-
-    initTimer = window.setTimeout(() => {
-      track.style.scrollBehavior = "smooth";
-      track.style.scrollSnapType = "x mandatory";
-    }, 150);
-
-    btnToggle.addEventListener("click", () => {
-      playing = !playing;
-      updateToggle();
-      if (playing) {
-        playSlider();
-      } else {
-        clearInterval(autoPlayTimer);
-        clearTimeout(resumeTimer);
-        clearTimeout(loopResetTimer);
-        cancelAnimationFrame(loopResetFrame);
-      }
-    }, { signal });
-
-    dots.forEach((dot, index) => {
-      dot.addEventListener("click", () => {
-        if (jumping) return;
-        handleInteraction();
-        currentIndex = index;
-        currentPosition = middleStart + index;
-        updateNavigation();
-        scrollToSlide(slides[index]);
-      }, { signal });
-    });
-
-    track.addEventListener("scroll", () => {
-      if (jumping || track.style.scrollBehavior === "auto") return;
-      if (userInteracting) handleInteraction();
-
-      const center = track.scrollLeft + track.clientWidth / 2;
-      let closestPosition = currentPosition;
-      let minPositionDistance = Infinity;
-
-      allSlides.forEach((slide, position) => {
-        const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
-        const distance = Math.abs(center - slideCenter);
-        if (distance < minPositionDistance) {
-          minPositionDistance = distance;
-          closestPosition = position;
-        }
-      });
-
-      currentPosition = closestPosition;
-      const closestIndex = Number(allSlides[currentPosition]?.dataset.slideIndex) || 0;
-      if (currentIndex !== closestIndex) {
-        currentIndex = closestIndex;
-        updateNavigation();
-      }
-
-      const group = allSlides[currentPosition]?.dataset.loopGroup;
-      if (group && group !== "1") {
-        clearTimeout(loopResetTimer);
-        cancelAnimationFrame(loopResetFrame);
-        loopResetTimer = window.setTimeout(() => normalizeWhenSettled(currentPosition), 80);
-      }
-    }, { passive: true, signal });
-
-    const visibilityObserver = new IntersectionObserver((entries) => {
-      isVisible = entries[0].isIntersecting;
-      if (isVisible) {
-        playSlider();
-      } else {
-        clearInterval(autoPlayTimer);
-        clearTimeout(resumeTimer);
-        clearTimeout(loopResetTimer);
-        cancelAnimationFrame(loopResetFrame);
-        userInteracting = false;
-      }
-    }, { threshold: 0.2 });
-
-    visibilityObserver.observe(heroSection || root);
-
-    function handleVisibilityChange() {
-      if (document.hidden) {
-        clearInterval(autoPlayTimer);
-        clearTimeout(resumeTimer);
-        clearTimeout(loopResetTimer);
-        cancelAnimationFrame(loopResetFrame);
-        userInteracting = false;
-      } else {
-        playSlider();
-      }
-    }
-
-    document.addEventListener("visibilitychange", handleVisibilityChange, { signal });
-    track.addEventListener("pointerdown", handleInteraction, { passive: true, signal });
-    track.addEventListener("touchstart", handleInteraction, { passive: true, signal });
-    track.addEventListener("wheel", handleInteraction, { passive: true, signal });
-
-    cleanups.set(root, () => {
-      stopTimers();
-      visibilityObserver.disconnect();
-      controller.abort();
-      cleanups.delete(root);
-    });
-
-    updateNavigation();
-    updateToggle();
-  }
-
-  document.addEventListener("astro:before-swap", () => {
-    const globalState = globalThis as typeof globalThis & { __heroSliderCleanups?: WeakMap<Element, () => void> };
-    const cleanups = globalState.__heroSliderCleanups;
-    if (!cleanups) return;
-    document.querySelectorAll("[data-hero-slider]").forEach((root) => {
-      cleanups.get(root)?.();
-    });
-  });
-
-  document.addEventListener("astro:page-load", initializeHeroSlider);
-
   function initializeHeroCopyAnimation() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -627,89 +83,163 @@ const sliderItems = [0, 1, 2].flatMap((group) =>
     });
   }
 
-  document.addEventListener("astro:page-load", initializeHeroCopyAnimation);
-
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializeHeroSlider, { once: true });
     document.addEventListener("DOMContentLoaded", initializeHeroCopyAnimation, { once: true });
   } else {
-    initializeHeroSlider();
     initializeHeroCopyAnimation();
   }
 </script>
 
 <style>
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+  .home-hero {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
   }
 
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .home-hero__copy {
+    text-align: left;
   }
 
-  .hero-slider-track {
-    scroll-snap-type: x mandatory;
-  }
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(20px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .reveal-item {
-    opacity: 0;
-    will-change: transform, opacity;
-    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-  }
-
-  .reveal-item:nth-child(1) { animation-delay: 0.1s; }
-  .reveal-item:nth-child(2) { animation-delay: 0.2s; }
-  .reveal-item:nth-child(3) { animation-delay: 0.3s; }
-  .reveal-item:nth-child(4) { animation-delay: 0.4s; }
-
-  .hero-copy-statement + .hero-copy-statement {
-    margin-top: 0.25rem;
-  }
-
-  .hero-copy-statement--emphasis {
+  .home-hero__title {
+    margin: 1rem 0 0;
+    max-width: 22ch;
+    color: var(--color-ink);
+    font-size: clamp(2rem, 1.2rem + 2.1vw, 3.25rem);
     font-weight: 600;
-    line-height: 1.14;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
   }
 
-  .hero-copy-statement--emphasis > .hero-copy-emphasis-text {
-    display: block;
-    overflow: visible;
-    padding-bottom: 0.16em;
-  }
-
-  .hero-copy-item.hero-label {
-    background: linear-gradient(100deg, var(--color-brand-500) 0%, var(--color-brand-300) 48%, var(--color-brand-600) 100%);
-    background-size: 200% 100%;
+  /* Degradado más oscuro que el global para mantener contraste AA sobre blanco. */
+  .home-hero__accent {
+    background: linear-gradient(90deg, var(--color-brand-700), var(--color-brand-600));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    -webkit-text-fill-color: transparent;
-    text-shadow: 0 2px 14px color-mix(in srgb, var(--color-brand-400) 24%, transparent);
-    animation: hero-copy-label-tone 2.8s var(--motion-ease) infinite;
+    padding-bottom: 0.08em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
   }
 
-  @keyframes hero-copy-label-tone {
-    0%,
-    100% {
-      background-position: 0% 50%;
+  .home-hero__description {
+    margin: 0.875rem 0 0;
+    max-width: 34rem;
+    color: var(--color-ink-soft);
+    font-size: var(--font-size-body);
+    line-height: 1.65;
+  }
+
+  .home-hero__actions {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .home-hero__actions :global(a) {
+    flex: 0 0 auto;
+    height: 44px;
+    padding: 0 0.875rem;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+    gap: 0.3rem;
+    touch-action: manipulation;
+  }
+
+  .home-hero__actions :global(.button-primary) {
+    box-shadow: none;
+  }
+
+  @media (hover: none) {
+    .home-hero__actions :global(.button-primary:hover) {
+      background: var(--gradient-cta);
+      box-shadow: none;
+      transform: none;
     }
 
-    50% {
-      background-position: 100% 50%;
+    .home-hero__actions :global(.button-secondary:hover) {
+      border-color: var(--color-border-strong);
+      background: var(--color-surface);
     }
+
+  }
+
+  @media (hover: hover) {
+    .home-hero__actions :global(.button-primary:hover) {
+      box-shadow: none;
+    }
+  }
+
+  .home-hero__actions :global(.button-primary:active),
+  .home-hero__actions :global(.button-secondary:active) {
+    transform: scale(0.97);
+  }
+
+  .home-hero__media {
+    justify-self: center;
+    width: 100%;
+    max-width: 30rem;
+    margin: 0;
+  }
+
+  .home-hero__media :global(picture),
+  .home-hero__media :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 639px) {
+    .home-hero__title { margin-top: 0.5rem; font-size: clamp(1.625rem, 7.4vw, 1.875rem); line-height: 1.15; letter-spacing: -0.03em; }
+    .home-hero__description { margin-top: 0.625rem; font-size: 0.9375rem; line-height: 1.5; }
+    .home-hero__actions { margin-top: 1rem; }
+    .home-hero__actions :global(svg) { width: 1rem; height: 1rem; }
+    .home-hero { gap: 1rem; }
+  }
+
+  @media (max-width: 359px) {
+    .home-hero__actions :global(svg) { display: none; }
+  }
+
+  @media (min-width: 640px) {
+    .home-hero__actions :global(a) {
+      padding-inline: 1.25rem;
+      font-size: 0.875rem;
+      gap: 0.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 3rem;
+    }
+
+    .home-hero__media {
+      justify-self: end;
+      max-width: min(36rem, max(28rem, calc((100svh - 10rem) * 0.8)));
+    }
+  }
+
+  .hero-copy-item.hero-label {
+    font-size: 0.9375rem;
+    letter-spacing: 0.04em;
+    text-wrap: balance;
+  }
+
+  @media (max-width: 639px) {
+    .hero-copy-item.hero-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  /* Azul sólido: contraste suficiente (WCAG AA) para el H1 sobre fondos claros. */
+  .hero-copy-item.hero-label {
+    color: var(--color-brand-700);
+    animation: none;
   }
 
   [data-hero-copy].is-hero-copy-ready .hero-copy-item {
@@ -730,39 +260,16 @@ const sliderItems = [0, 1, 2].flatMap((group) =>
     transition-delay: 0.06s;
   }
 
-  [data-hero-copy-item="message-two"] {
-    transition-delay: 0.14s;
-  }
-
   [data-hero-copy-item="description"] {
     transition-delay: 0.22s;
+  }
+
+  [data-hero-copy-item="actions"] {
+    transition-delay: 0.3s;
   }
 
   [data-hero-copy].is-hero-copy-complete .hero-copy-item {
     will-change: auto;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-copy-item.hero-label {
-      animation: none;
-      background-position: 50% 50%;
-    }
-
-    .reveal-item {
-      animation: none;
-      opacity: 1;
-      transform: none;
-    }
-
-    [data-hero-copy].is-hero-copy-ready .hero-copy-item {
-      opacity: 1;
-      transform: none;
-      transition: none;
-      will-change: auto;
-    }
-
-    .hero-slider-track {
-      scroll-behavior: auto;
-    }
-  }
 </style>

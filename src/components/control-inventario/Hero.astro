@@ -1,4 +1,7 @@
 ---
+import type { RegionHome } from "../../data/regions";
+interface Props { region?: RegionHome }
+const { region } = Astro.props;
 import { Picture } from "astro:assets";
 import desktopHeroImg from "@images/Inventario/POSMOVI-Control-Inventario-BG-scaled.webp";
 import mobileHeroImg from "@images/Inventario/Control-Inventario-BG-Movil-Posmovi.webp";
@@ -47,6 +50,7 @@ import mobileHeroImg from "@images/Inventario/Control-Inventario-BG-Movil-Posmov
       <h1 id="control-inventario-title" class="mt-4 max-w-4xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[3.3rem]" style="text-wrap: balance;">
         <span class="animate-text" style="--base-delay: 120ms;">Software de Control de </span>
         <span class="animate-block inline-block bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent" style="--base-delay: 260ms;">Inventario</span>
+        {region && <span class="animate-block inline-block" style="--base-delay: 340ms;">en {region.country}</span>}
       </h1>
       <div class="animate-block mt-6 h-px w-full max-w-3xl bg-gradient-to-r from-white/85 via-white/35 to-transparent" style="--base-delay: 420ms;"></div>
       <p class="animate-block mt-6 max-w-3xl text-base leading-7 text-slate-200 sm:text-lg" style="--base-delay: 520ms;">

@@ -3,7 +3,7 @@ title: "Cómo elegir un sistema POS en Costa Rica"
 h1: "Cómo elegir un sistema POS para tu negocio en Costa Rica"
 description: "Aprende cómo elegir un sistema POS en Costa Rica según facturación electrónica, inventario, caja, operación offline, soporte y crecimiento."
 pubDate: 2026-08-05
-updatedDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Guías para negocios"
 tags: ["sistema POS", "POS Costa Rica", "software para negocios", "facturación electrónica", "inventario", "POS offline"]
@@ -42,6 +42,14 @@ En Costa Rica, el POS debe integrarse con el proceso de comprobantes electrónic
 
 Un buen flujo evita registrar la venta en un sistema y elaborar la factura en otro. Puedes conocer más sobre este punto en nuestra página de [software de facturación electrónica](/software-facturacion-electronica/).
 
+Para Costa Rica, pide que en la demostración te muestren:
+
+1. Una factura y un tiquete electrónico con la versión 4.4.
+2. Un producto con su código CAByS e impuesto configurados.
+3. Un cobro registrado con SINPE Móvil.
+4. La consulta de la respuesta de Hacienda, incluido qué hacer ante un rechazo.
+5. Una nota de crédito sobre una venta ya emitida.
+
 ## 3. Revisa cómo controla el inventario
 
 Cada venta debería descontar existencias automáticamente. Además, el sistema debe permitir registrar compras, ajustes, devoluciones, bodegas y traslados cuando la operación lo requiera.
@@ -78,7 +86,7 @@ También confirma si el sistema permite agregar usuarios, cajas, módulos o sucu
 
 El precio mensual es solo una parte. Revisa si existen cargos por usuarios, cajas, comprobantes, soporte, instalación, migración, equipos o módulos adicionales.
 
-POSMOVI ofrece planes mensuales desde **$45** que pueden incluir POS, facturación electrónica e inventario según el plan. Consulta siempre los alcances vigentes en [nuestros planes](/precios/).
+POSMOVI publica planes mensuales desde **USD 45** (Básico, 1 usuario), USD 65 (Pro, 5 usuarios) y USD 80 (Premium, usuarios ilimitados). Contabilidad y Recursos Humanos tienen costo adicional fuera del plan Empresarial. Consulta siempre los alcances vigentes en [nuestros planes](/precios/).
 
 ## Lista final para comparar sistemas POS
 

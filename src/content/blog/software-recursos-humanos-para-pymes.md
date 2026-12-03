@@ -1,7 +1,8 @@
 ---
-title: "Software de Recursos Humanos para Pymes: qué debe tener"
+title: "Software de Recursos Humanos para pymes en Costa Rica"
 description: "Conoce qué debe incluir un software de recursos humanos para pymes: asistencia, horarios, vacaciones, permisos, expedientes, planilla y reportes."
 pubDate: 2026-08-18
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Recursos Humanos"
 tags:
@@ -76,9 +77,13 @@ Antes de elegir, conviene revisar si la herramienta se adapta a la forma en que 
 
 La mejor herramienta no es la que tiene más funciones aisladas, sino la que conecta los procesos que tu PYME utiliza cada día.
 
+## ¿Qué debe resolver para una PYME en Costa Rica?
+
+Aunque el equipo sea pequeño, hay obligaciones que se repiten: planilla con las [cargas de la CCSS](/blog/como-hacer-planilla-nomina/), [horas extra](/blog/como-calcular-horas-extra-y-atrasos-empleados/), [vacaciones](/blog/gestion-vacaciones-permisos-empleados/) y aguinaldo. Pide ver esos cuatro casos con datos de tu empresa y confirma quién actualiza los porcentajes cuando cambian.
+
 ## POSMOVI para la gestión de personal de tu PYME
 
-POSMOVI reúne la gestión de personal, asistencia, horarios, marcadas y reportes en una sola plataforma. Así puedes organizar la información de tu equipo y darle seguimiento a la operación sin depender de registros dispersos.
+POSMOVI reúne la gestión de personal, asistencia, horarios, marcadas y reportes en una sola plataforma. Así puedes organizar la información de tu equipo y darle seguimiento a la operación sin depender de registros dispersos. En POSMOVI, Recursos Humanos tiene costo adicional en los planes Básico, Pro y Premium y viene incluido en el Empresarial; el módulo de marcadas forma parte del plan Empresarial. Revisa [planes y precios](/precios/).
 
 <div class="article-cta">
   <p>Organiza la asistencia y la gestión de personal de tu empresa desde una misma plataforma.</p>

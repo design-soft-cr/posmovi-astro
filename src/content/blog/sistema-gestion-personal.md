@@ -3,7 +3,7 @@ title: "Sistema de Gestión de Personal: qué es y para qué sirve"
 h1: "¿Qué es un sistema de gestión de personal y para qué sirve?"
 description: "Descubre qué es un sistema de gestión de personal, qué procesos puedes automatizar y cómo ayuda a organizar empleados, asistencia, vacaciones y planillas."
 pubDate: 2026-08-19
-updatedDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Recursos Humanos"
 tags:
@@ -71,6 +71,17 @@ Las horas trabajadas, atrasos, ausencias y otros movimientos pueden servir como 
 ### Reportes más rápidos
 
 En lugar de construir reportes manualmente, la información registrada puede utilizarse para consultar asistencia, ausencias, horas extra y movimientos por colaborador, departamento o período.
+
+## Fechas y datos que conviene controlar en Costa Rica
+
+| Control | Qué revisar |
+| --- | --- |
+| Aguinaldo | Salarios del 1 de diciembre al 30 de noviembre; se paga en los primeros veinte días de diciembre |
+| Vacaciones | Fecha de ingreso y saldo: mínimo dos semanas por cada cincuenta semanas continuas |
+| Jornada | Horario asignado, horas extra aprobadas y descanso semanal |
+| Planilla | Porcentajes vigentes de la CCSS y deducciones autorizadas |
+
+Amplía estos puntos en [vacaciones y permisos en Costa Rica](/blog/gestion-vacaciones-permisos-empleados/) y en [cómo hacer una planilla](/blog/como-hacer-planilla-nomina/).
 
 ## ¿Quién debería utilizarlo?
 

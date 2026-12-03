@@ -1,5 +1,7 @@
 ---
 import { Image } from "astro:assets";
+import CountrySelector from "@components/layout/CountrySelector.astro";
+import { findPathRegion } from "../../data/homeRegions.mjs";
 import appStoreImg from "@images/download-on-the-apple-app-store.webp";
 import googlePlayImg from "@images/download-on-the-google-play-store.webp";
 import logoImg from "@images/Logo/posmovi_bg.png";
@@ -9,8 +11,11 @@ import youtubeIcon from "@icons/youtube.svg?raw";
 import { salesPhone, salesPhoneLabel, socialProfiles, supportEmail } from "../../utils/siteLinks";
 
 const currentYear = new Date().getFullYear();
+const homeRegion = findPathRegion(Astro.url.pathname);
+const homePath = homeRegion?.path ?? "/";
+const isRegional = Boolean(homeRegion?.slug);
 const whatsappNumber = "50670243401";
-const whatsappMessage = "Hola, me comunico desde la página web de POSMOVI. Quisiera solicitar información sobre sus planes.";
+const whatsappMessage = isRegional ? `Hola, escribo desde ${homeRegion!.name}. Me comunico desde la página web de POSMOVI. Quisiera solicitar información sobre sus planes.` : "Hola, me comunico desde la página web de POSMOVI. Quisiera solicitar información sobre sus planes.";
 const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 const demoUrl = "https://demo.posmovi.com/";
 const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.posmoviapprn&hl=es&gl=US";
@@ -39,7 +44,7 @@ const industryLinks = [
 ];
 
 const companyLinks = [
-  { href: "/", label: "Inicio" },
+  { href: homePath, label: "Inicio" },
   { href: "/precios/", label: "Precios" },
   { href: "/blog/", label: "Blog" },
   { href: "/contacto/", label: "Contacto" },
@@ -61,7 +66,7 @@ const legalLinks = [
   <div class="relative z-10 mx-auto max-w-[95rem] px-4 sm:px-6 lg:px-8 xl:px-12">
     <div class="grid grid-cols-2 gap-x-6 gap-y-10 pb-12 pt-14 md:grid-cols-3 lg:grid-cols-[1.25fr_0.9fr_0.8fr_0.8fr_1.35fr] lg:gap-x-10 lg:pb-14 lg:pt-16">
       <div class="col-span-2 space-y-6 md:col-span-3 lg:col-span-1">
-        <a href="/" class="group inline-flex items-center gap-3" aria-label="POSMOVI, ir al inicio">
+        <a href={homePath} data-home-link class="group inline-flex items-center gap-3" aria-label="POSMOVI, ir al inicio">
           <Image
             src={logoImg}
             alt="Logo de POSMOVI"
@@ -79,6 +84,8 @@ const legalLinks = [
         <p class="footer-text max-w-md">
           POSMOVI es un software POS para negocios que reúne punto de venta, facturación electrónica, control de inventario, caja y reportes en una sola plataforma, disponible en web, tablet y celular.
         </p>
+
+        <CountrySelector placement="footer" />
 
         <address class="footer-contact space-y-1">
           <a href={`mailto:${supportEmail}`} class="footer-link">{supportEmail}</a>
@@ -128,6 +135,7 @@ const legalLinks = [
             <li>
               <a
                 href={link.href}
+                data-home-link={link.href === homePath ? true : undefined}
                 class="footer-link"
                 target={link.external ? "_blank" : undefined}
                 rel={link.external ? "noreferrer noopener" : undefined}

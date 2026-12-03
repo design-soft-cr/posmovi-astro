@@ -96,9 +96,8 @@ export const navbarItems: NavbarItem[] = [
       }
     ]
   },
-  { label: "Blog", href: "/blog/", icon: "blog" },
-  { label: "Precios", href: "/precios", icon: "pricing" },
-  { label: "Contacto", href: "/contacto", icon: "contact" },
+  { label: "Precios", href: "/precios/", icon: "pricing" },
+  { label: "Contacto", href: "/contacto/", icon: "contact" },
   {
     label: "Consultas",
     href: "https://wa.me/50670243401?text=Hola%2C%20vengo%20del%20sitio%20web%20de%20Posmovi%20y%20necesito%20información%20sobre%20su%20software.",

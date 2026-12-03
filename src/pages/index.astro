@@ -17,100 +17,90 @@ import Reportes from "@components/sections/Reportes.astro";
 import SoftwarePuntoVenta from "@components/sections/SoftwarePuntoVenta.astro";
 import TiendaLinea from "@components/sections/TiendaLinea.astro";
 import MainLayout from "@layouts/MainLayout.astro";
+import { homeMeta, homeModuleIntros as intros, homePlans } from "../data/home-cr";
+import { homeFaqItems } from "../data/home-faq";
+
+const organizationReference = { "@id": "https://posmovi.com/#organization" };
 
 const homeSoftwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
+  "@id": "https://posmovi.com/#software",
   name: "POSMOVI",
   applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Software para negocios con sistema POS, facturación electrónica e inventario",
+  applicationSubCategory: "Punto de venta, facturación electrónica e inventario",
   operatingSystem: "Web, iOS, Android",
+  countriesSupported: "CR, SV, PA, MX, CO, PE",
+  inLanguage: homeMeta.lang,
   url: "https://posmovi.com/",
-  description:
-    "Software para negocios con sistema POS, facturación electrónica, inventario, caja y reportes para administrar ventas desde una sola plataforma.",
-  offers: {
-    "@type": "Offer",
-    url: "https://posmovi.com/precios/"
-  },
-  provider: {
-    "@type": "Organization",
-    name: "POSMOVI",
-    url: "https://posmovi.com/"
-  }
+  description: homeMeta.description,
+  featureList: [
+    "Punto de venta web y móvil",
+    "Factura electrónica 4.4 de Costa Rica",
+    "Control de inventario y bodegas",
+    "Cierres de caja y reportes",
+    "Facturación offline en la app móvil desde el plan Pro",
+    "Contabilidad y Recursos Humanos como módulos según el plan"
+  ],
+  offers: homePlans
+    .filter((plan) => plan.monthly.startsWith("$"))
+    .map((plan) => ({
+      "@type": "Offer",
+      name: `Plan ${plan.name}`,
+      url: "https://posmovi.com/precios/",
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: plan.monthly.replace("$", ""),
+        priceCurrency: "USD",
+        unitCode: "MON"
+      }
+    })),
+  provider: organizationReference,
+  publisher: organizationReference
 };
 
 const homeFaqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "¿Qué es un sistema POS?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Un sistema POS o punto de venta es un software que ayuda a cobrar, registrar ventas, controlar caja, gestionar productos y revisar reportes desde una sola plataforma."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "¿Qué incluye un software de punto de venta como Posmovi?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Posmovi integra sistema POS, facturación electrónica, inventario, caja, reportes, tienda en línea, CRM y otros módulos para administrar la operación comercial de un negocio."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "¿Posmovi funciona en tablet, celular y computadora?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sí. Posmovi está disponible desde web, tablet y celular para vender, consultar información y revisar la operación desde distintos dispositivos."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "¿Posmovi sirve para controlar inventario y caja?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sí. Posmovi permite controlar existencias, movimientos, entradas, salidas, cierres de caja y seguimiento de ventas desde una sola cuenta."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "¿Posmovi permite emitir facturación electrónica?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sí. Posmovi incluye facturación electrónica para negocios que necesitan emitir comprobantes, cobrar más rápido y mantener ventas, caja e inventario conectados."
-      }
+  "@id": "https://posmovi.com/#faq",
+  inLanguage: homeMeta.lang,
+  mainEntity: homeFaqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer
     }
-  ]
+  }))
 };
 ---
 
 <MainLayout
   theme="light"
-  title="Software para Negocios: POS, Facturación e Inventario | POSMOVI"
-  description="Software para negocios con POS, facturación electrónica, inventario, caja y gestión administrativa. Centraliza tu operación en Costa Rica con POSMOVI."
-  keywords="software para negocios, sistema POS, software POS, facturación electrónica, software de facturación electrónica, control de inventario, sistema de ventas e inventario, control de caja, software para comercios"
-  ogImageAlt="Software para negocios POSMOVI con sistema POS, facturación electrónica e inventario"
+  lang={homeMeta.lang}
+  title={homeMeta.title}
+  description={homeMeta.description}
+  modifiedTime={homeMeta.reviewedDate}
+  keywords="software para negocios Costa Rica, sistema POS Costa Rica, POS móvil, factura electrónica 4.4, facturación electrónica Costa Rica, control de inventario, control de caja"
+  ogImageAlt="Software POS POSMOVI con facturación electrónica e inventario para negocios en Costa Rica"
   structuredData={[homeSoftwareSchema, homeFaqSchema]}
 >
   <OfferBanner />
   <Hero />
   <GestionarNegocio tone="sky-muted" />
-  <SoftwarePuntoVenta tone="surface" />
-  <Inventario tone="sky-light" />
-  <TiendaLinea tone="gray" />
-  <CRM tone="sky" />
-  <Contabilidad tone="surface" />
-  <RRHH tone="ice" />
-  <Marcadas tone="sky-light" />
-  <DescargaApp tone="sky-strong" />
-  <Bodegas tone="surface" />
-  <FacturacionElectronica tone="sky-muted" />
-  <RuteoEntregas tone="gray" />
-  <Reportes tone="sky" />
-  <DashboardGeneral tone="dark" />
+  <SoftwarePuntoVenta tone="surface" intro={intros.pointOfSale} detailLink={{ href: "/sistema-pos-para-negocios/", label: "Conocer el sistema POS" }} />
+  <Inventario tone="sky-light" intro={intros.inventory} detailLink={{ href: "/control-de-inventario/", label: "Ver el control de inventario" }} />
+  <TiendaLinea tone="gray" intro={intros.onlineStore} detailLink={{ href: "/tienda-en-linea/", label: "Ver la tienda en línea" }} />
+  <CRM tone="sky" intro={intros.crm} />
+  <Contabilidad tone="surface" intro={intros.accounting} detailLink={{ href: "/contabilidad/", label: "Conocer el módulo contable" }} />
+  <RRHH tone="ice" intro={intros.hr} detailLink={{ href: "/rrhh/", label: "Ver el software de recursos humanos" }} />
+  <Marcadas tone="sky-light" intro={intros.attendance} detailLink={{ href: "/control-asistencia/", label: "Conocer el control de asistencia" }} />
+  <DescargaApp tone="sky-strong" intro={intros.apps} />
+  <Bodegas tone="surface" intro={intros.warehouses} detailLink={{ href: "/control-de-inventario/", label: "Ver el inventario entre bodegas" }} />
+  <FacturacionElectronica tone="sky-muted" intro={intros.invoicing} emissionText={intros.invoicingSlide} detailLink={{ href: "/software-facturacion-electronica/", label: "Ver el software de facturación electrónica" }} />
+  <RuteoEntregas tone="gray" intro={intros.routing} />
+  <Reportes tone="sky" intro={intros.reports} detailLink={{ href: "/reportes-y-utilidades/", label: "Ver reportes y utilidades" }} />
+  <DashboardGeneral tone="dark" description={intros.dashboard} pricingLink />
   <HomeFaq tone="sky-light" />
 </MainLayout>
 

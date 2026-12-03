@@ -1,8 +1,9 @@
 ---
-title: "¿Cuánto cuesta un sistema POS? Precios en Costa Rica"
+title: "¿Cuánto cuesta un sistema POS en Costa Rica? Precios"
 h1: "¿Cuánto cuesta un sistema POS en Costa Rica? Guía de precios"
-description: "Compara precios de sistemas POS en Costa Rica y consulta el equivalente diario en colones de los planes con facturación electrónica e inventario."
+description: "Cuánto cuesta un sistema POS en Costa Rica: planes de POSMOVI en dólares y colones, pago anual, módulos con costo adicional y qué comparar."
 pubDate: 2026-07-30
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Precios"
 tags: ["precio sistema POS", "software POS", "facturación electrónica", "Costa Rica"]
@@ -48,6 +49,25 @@ POSMOVI tiene planes escalonados para que cada negocio pague por las funciones q
 - **Empresarial — cotización a medida:** solución para operaciones con módulos, integraciones, configuración y soporte dedicado.
 
 El pago anual equivale a diez mensualidades, por lo que ahorras dos meses frente al pago mensual. Consulta los alcances y módulos incluidos en la [comparación de planes](/precios/).
+
+| Plan | Mensual | Anual | Usuarios |
+| --- | ---: | ---: | --- |
+| Básico | USD 45 | USD 450 | 1 |
+| Pro | USD 65 | USD 650 | 5 |
+| Premium | USD 80 | USD 800 | Ilimitados |
+| Empresarial | Cotización | Cotización | A la medida |
+
+Contabilidad y Recursos Humanos son módulos con costo adicional en Básico, Pro y Premium, y vienen incluidos en Empresarial. La tienda en línea también viene incluida en Empresarial, y el módulo de marcadas es parte de ese plan.
+
+## Qué preguntar antes de comparar precios en Costa Rica
+
+- ¿El precio incluye IVA?
+- ¿La facturación electrónica 4.4 está incluida o se cobra aparte?
+- ¿Hay límite de comprobantes, cajas o usuarios al mes?
+- ¿Cuánto cuestan la migración, la capacitación y los equipos?
+- ¿Se cobra en colones o en dólares, y con qué tipo de cambio?
+
+Para una comparación concreta, revisa [POSMOVI vs. Alegra en Costa Rica](/blog/posmovi-vs-alegra/).
 
 ## Cómo elegir sin pagar de más
 

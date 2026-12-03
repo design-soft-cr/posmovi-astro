@@ -3,7 +3,7 @@ title: "Registro de entrada y salida de empleados"
 h1: "Registro de entrada y salida de empleados: métodos y cuál elegir"
 description: "Conoce las formas de registrar la entrada y salida de empleados y descubre qué método conviene según el tamaño y la operación de tu empresa."
 pubDate: 2026-08-19
-updatedDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Control de asistencia"
 tags:
@@ -84,6 +84,10 @@ Esta guía se concentra en **cómo organizar el registro de la jornada**. Si nec
 POSMOVI permite conectar las marcaciones digitales con horarios, atrasos, horas trabajadas y otros procesos de Recursos Humanos.
 
 ![Administración del registro de asistencia de empleados desde la aplicación de POSMOVI](../../assets/images/blog/registro-asistencia-empleados-app-posmovi.png)
+
+## Qué considerar en Costa Rica
+
+El registro permite comprobar la jornada ordinaria y las horas extraordinarias que regula el [Código de Trabajo](https://www.tse.go.cr/pdf/normativa/codigodetrabajo.pdf) (artículos 136 a 140). Conserva los ajustes con su motivo y responsable. Si usas datos biométricos, aplica la [Ley 8968 de protección de datos](https://www.micitt.go.cr/sites/default/files/marco_juridico_legal/08.%20Ley%20n.%C2%B0%208968%20Ley%20de%20Protecci%C3%B3n%20de%20la%20Persona%20frente%20al%20tratamiento%20de%20sus%20datos%20personales..pdf) y revisa el caso con un asesor legal.
 
 ## ¿Cuándo pasar de un registro manual a uno digital?
 

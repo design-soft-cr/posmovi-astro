@@ -1,0 +1,12 @@
+---
+import ControlInventarioView from "../../views/ControlInventarioView.astro";
+import { regionHomes, type RegionHome } from "../../data/regions";
+
+export function getStaticPaths() {
+  return regionHomes.map((region) => ({ params: { region: region.slug }, props: { region } }));
+}
+interface Props { region: RegionHome }
+const { region } = Astro.props;
+---
+
+<ControlInventarioView region={region} />

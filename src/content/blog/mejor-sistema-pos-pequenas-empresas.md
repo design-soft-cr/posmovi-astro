@@ -3,7 +3,7 @@ title: "Mejor sistema POS para pequeñas empresas"
 h1: "Mejor sistema POS para pequeñas empresas: cómo elegir"
 description: "Descubre qué debe tener el mejor sistema POS para pequeñas empresas y cómo elegir una solución para ventas, inventario, facturación, caja y crecimiento."
 pubDate: 2026-08-07
-updatedDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Guías para negocios"
 tags: ["mejor sistema POS para pequeñas empresas", "sistema POS para pequeños negocios", "software POS", "punto de venta", "cómo elegir un sistema POS"]
@@ -42,7 +42,7 @@ Durante una demostración, pide realizar tareas comunes: vender, buscar un clien
 
 Emitir el comprobante desde el mismo POS evita duplicar información. Verifica los documentos disponibles, el manejo de impuestos, el historial de respuestas y la posibilidad de consultar o reenviar comprobantes.
 
-También confirma la disponibilidad fiscal en el país donde opera tu empresa. POSMOVI ofrece configuraciones según el mercado y las necesidades contratadas.
+En Costa Rica, confirma que emita comprobantes con la versión 4.4, maneje códigos CAByS, permita registrar SINPE Móvil y muestre la respuesta de Hacienda. La [guía de facturación electrónica en Costa Rica](/blog/facturacion-electronica/) explica cada punto.
 
 ## Inventario conectado al punto de venta
 

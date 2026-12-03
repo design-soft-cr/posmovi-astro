@@ -21,6 +21,7 @@ import abarrotesImg from "@images/GestionarNegocio/Tienda-Abarrotes-scaled.avif"
 import veterinariaImg from "@images/GestionarNegocio/VeterinariaPM.png";
 import zapateriaImg from "@images/GestionarNegocio/ZapateriaPM.png";
 import barberiaImg from "@images/Barberia/Posmovi-BG-Barberia.webp";
+import { adaptSlides, type SectionAdapt } from "../../utils/regionalCopy";
 
 const businessSlides = [
   {
@@ -194,10 +195,12 @@ const businessSlides = [
 ];
 
 interface Props {
+  adapt?: SectionAdapt;
   tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
 }
 
-const { tone = "surface" } = Astro.props;
+const { tone = "surface", adapt } = Astro.props;
+const view = adaptSlides(businessSlides, adapt);
 ---
 
 <section class={`relative isolate w-full overflow-hidden py-12 sm:py-14 lg:py-16 section-${tone}`} aria-labelledby="gestionar-title">
@@ -205,12 +208,14 @@ const { tone = "surface" } = Astro.props;
   <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
     <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
       <h2 id="gestionar-title" class="section-heading max-w-5xl">
-        <span class="animate-text" style="--base-delay: 100ms;">Software de gestión empresarial para </span>
-        <span class="title-accent animate-block ml-2 inline-block" style="--base-delay: 520ms;">administrar tu negocio</span>
+        <span class="animate-text" style="--base-delay: 100ms;">¿Qué es </span>
+        <span class="title-accent animate-block ml-2 inline-block" style="--base-delay: 520ms;">POSMOVI?</span>
       </h2>
 
       <p class="body-text mt-4 max-w-3xl">
-        POSMOVI conecta <a href="/sistema-pos-para-negocios/" class="link-brand">ventas y punto de venta</a>, <a href="/software-facturacion-electronica/" class="link-brand">facturación electrónica</a>, <a href="/control-de-inventario/" class="link-brand">inventario</a>, <a href="/contabilidad/" class="link-brand">contabilidad</a> y <a href="/rrhh/" class="link-brand">recursos humanos</a> en una sola plataforma para que tu operación trabaje con información conectada.
+        <slot name="definition">
+          ¿Ventas, facturas e inventario por separado? POSMOVI une tu <a href="/sistema-pos-para-negocios/" class="link-brand">punto de venta</a>, <a href="/software-facturacion-electronica/" class="link-brand">facturación electrónica</a> e <a href="/control-de-inventario/" class="link-brand">inventario</a> en un solo sistema, en web, tablet y celular.
+        </slot>
       </p>
 
     </div>
@@ -223,7 +228,7 @@ const { tone = "surface" } = Astro.props;
         data-manual-slider-track
         aria-label="Tipos de negocio que pueden gestionarse con Posmovi"
       >
-        {businessSlides.map((slide) => (
+        {view.map((slide) => (
           <li
             class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]"
             data-manual-slider-slide
@@ -254,7 +259,7 @@ const { tone = "surface" } = Astro.props;
 
     <div class="mt-6 flex items-center justify-center px-4 pb-1">
       <ul class="dotnav" aria-label="Navegación de negocios">
-        {businessSlides.map((_, index) => (
+        {view.map((_, index) => (
           <li>
             <button
               type="button"

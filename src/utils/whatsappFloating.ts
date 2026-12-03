@@ -23,7 +23,16 @@ export const initWhatsappFloatingBubble = (): void => {
       bubble.hidden = true;
     }, { signal: controller.signal });
 
+    // El globo se aparta mientras se ve contenido que taparía (Hero y flujo de IA).
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.isIntersecting ? inView.add(entry.target) : inView.delete(entry.target));
+      bubble.classList.toggle("!hidden", inView.size > 0);
+    }, { rootMargin: "0px 0px -25% 0px" });
+    document.querySelectorAll("[data-whatsapp-quiet]").forEach((element) => observer.observe(element));
+
     cleanupMap.set(root, () => {
+      observer.disconnect();
       controller.abort();
       cleanupMap.delete(root);
     });

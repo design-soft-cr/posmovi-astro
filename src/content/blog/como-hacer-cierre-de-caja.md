@@ -1,7 +1,8 @@
 ---
-title: "¿Cómo hacer un cierre de caja? Pasos y errores comunes"
-description: "Aprende cómo hacer un cierre de caja correctamente, qué datos revisar, cómo detectar diferencias y qué errores evitar al finalizar el día."
+title: "Cierre de caja: cómo hacerlo paso a paso, con fórmula"
+description: "Cómo hacer un cierre de caja: fórmula del efectivo esperado, ejemplo en colones, conciliación de tarjetas y SINPE Móvil, y checklist diario."
 pubDate: 2026-08-07
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Gestión de negocios"
 tags: ["cómo hacer un cierre de caja", "cierre de caja", "arqueo de caja", "diferencias de caja", "sistema POS"]
@@ -40,7 +41,7 @@ Antes de empezar, procura que el turno haya terminado o que no se registren nuev
 
 Anota con cuánto efectivo inició la caja. Este monto no corresponde a una venta; se utiliza para dar vuelto. Si el fondo inicial no está registrado, es fácil confundirlo con el dinero vendido durante el día.
 
-Por ejemplo, si la caja empezó con **$100** y al final tiene **$450** en efectivo, no significa necesariamente que se vendieron $450 en efectivo: primero debes restar el fondo inicial y considerar cualquier ingreso o retiro autorizado.
+Por ejemplo, si la caja empezó con **₡50.000** y al final tiene **₡230.000** en efectivo, no significa que se vendieron ₡230.000 en efectivo: primero debes restar el fondo inicial y considerar cualquier ingreso o retiro autorizado.
 
 ### 2. Consulta las ventas registradas
 
@@ -103,6 +104,29 @@ Al finalizar, guarda o imprime el reporte de cierre junto con los comprobantes r
 
 Conservar estos registros ayuda a comparar días, identificar patrones y responder rápido si aparece una consulta de contabilidad o administración.
 
+## Ejemplo de cierre de caja en colones
+
+| Concepto | Monto |
+| --- | ---: |
+| Fondo inicial | ₡50.000 |
+| Ventas en efectivo | + ₡215.000 |
+| Devoluciones en efectivo | − ₡5.000 |
+| Gasto menor con comprobante | − ₡8.000 |
+| Retiro parcial para resguardo | − ₡100.000 |
+| **Efectivo esperado** | **₡152.000** |
+| Efectivo contado | ₡150.000 |
+| **Diferencia** | **− ₡2.000 (faltante)** |
+
+Las ventas con tarjeta o SINPE Móvil no entran en esta suma: se concilian aparte contra el datáfono y los movimientos bancarios.
+
+## Cierre de caja en Costa Rica: SINPE Móvil, dólares y comprobantes
+
+En un negocio costarricense conviene revisar tres puntos adicionales:
+
+- **SINPE Móvil:** la versión 4.4 de los comprobantes electrónicos permite identificarlo como medio de pago. Si la venta quedó marcada como efectivo, aparecerá un faltante que en realidad es un error de registro.
+- **Colones y dólares:** cuenta cada moneda por separado y anota el tipo de cambio con el que se recibió cada pago.
+- **Comprobantes del turno:** revisa que las ventas tengan su factura o tiquete y que las anulaciones estén respaldadas con la nota de crédito correspondiente. La [guía de facturación electrónica en Costa Rica](/blog/facturacion-electronica/) explica cada documento.
+
 ## Errores comunes en el cierre de caja
 
 ### Cerrar con prisa al final del día
@@ -119,7 +143,7 @@ Un retiro de efectivo sin comprobante genera un faltante aparente. Una devoluci�
 
 ### Confiar solo en el total de ventas
 
-El total general es útil, pero no basta. Si se vendieron $1,000 entre efectivo, tarjeta y transferencias, cada método debe conciliarse por separado. El efectivo físico nunca tiene por qué coincidir con el total de ventas.
+El total general es útil, pero no basta. Si se vendieron ₡500.000 entre efectivo, tarjeta y transferencias, cada método debe conciliarse por separado. El efectivo físico nunca tiene por qué coincidir con el total de ventas.
 
 ### Corregir una diferencia sin investigar
 

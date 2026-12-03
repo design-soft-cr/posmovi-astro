@@ -1,7 +1,8 @@
 ---
 title: "¿Cómo controlar cuentas por cobrar?"
-description: "Aprende cómo controlar cuentas por cobrar, registrar abonos, identificar facturas vencidas y mantener un mejor control de los clientes a crédito."
+description: "Cómo controlar cuentas por cobrar: registrar abonos, detectar facturas vencidas y manejar ventas a crédito, SINPE Móvil y comprobantes en Costa Rica."
 pubDate: 2026-08-07
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Gestión de negocios"
 tags: ["cómo controlar cuentas por cobrar", "control de cuentas por cobrar", "cuentas por cobrar de un negocio", "clientes con crédito", "pagos pendientes"]
@@ -39,6 +40,14 @@ No es lo mismo que una venta pagada con tarjeta o efectivo: la venta ya ocurrió
 | Historial de pagos | Da contexto para decidir futuros créditos. |
 
 También es útil guardar los datos de contacto y la persona responsable del pago. Esto simplifica el seguimiento y evita que el equipo tenga que buscar información en conversaciones separadas.
+
+## Ventas a crédito en Costa Rica: comprobantes, SINPE y monedas
+
+- **Recibo electrónico de pago (REP):** la versión 4.4 lo contempla para escenarios definidos, como ciertas ventas a crédito y ventas al Estado. Confirma con tu contador si debes emitirlo al recibir cada pago.
+- **Abonos por SINPE Móvil:** verifica que el dinero haya ingresado y relaciona cada transferencia con su factura antes de rebajar el saldo.
+- **Colones y dólares:** conserva la moneda de la venta y el tipo de cambio usado en cada abono.
+
+La [guía de facturación electrónica en Costa Rica](/blog/facturacion-electronica/) explica los comprobantes, y la de [cierre de caja](/blog/como-hacer-cierre-de-caja/) cómo conciliar los cobros del día.
 
 ## Errores comunes al vender a crédito
 

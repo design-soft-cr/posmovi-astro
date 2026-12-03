@@ -1,6 +1,8 @@
 ---
 import { Image, Picture } from "astro:assets";
 import { navbarItems } from "../../utils/navbar";
+import CountrySelector from "@components/layout/CountrySelector.astro";
+import { findPathRegion } from "../../data/homeRegions.mjs";
 import whatsappIcon from "@icons/whatsapp.svg?raw";
 import posSystemIcon from "@icons/nav/pos-system.svg?raw";
 import electronicInvoicingIcon from "@icons/nav/electronic-invoicing.svg?raw";
@@ -58,12 +60,15 @@ interface Props {
 }
 
 const { tone = "dark" } = Astro.props;
+const homePath = findPathRegion(Astro.url.pathname)?.path ?? "/";
+// En una portada por país, «Inicio» vuelve a esa portada.
+const items = navbarItems.map((item) => (item.type !== "submenu" && item.href === "/" ? { ...item, href: homePath } : item));
 const isLight = tone === "light";
 ---
 
 <header class={isLight ? "sticky inset-x-0 top-0 z-[70] w-full pt-[env(safe-area-inset-top)] navbar-surface" : "sticky inset-x-0 top-0 z-[70] w-full border-b border-white/10 bg-black pt-[env(safe-area-inset-top)] shadow-lg shadow-black/20 lg:bg-black/80 lg:backdrop-blur-xl lg:supports-[backdrop-filter]:bg-black/55"}>
   <nav class="relative z-[80] mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8" aria-label="Principal">
-    <a class="flex shrink-0 items-center gap-3" href="/" data-astro-prefetch aria-label="Ir al inicio de POSMOVI">
+    <a class="flex shrink-0 items-center gap-3" href={homePath} data-home-link data-astro-prefetch aria-label="Ir al inicio de POSMOVI">
       <Image
         class="h-10 w-10 rounded-full object-contain"
         src={logoImg}
@@ -83,7 +88,7 @@ const isLight = tone === "light";
     </a>
 
     <ul class={isLight ? "hidden list-none items-center gap-1 text-sm font-medium text-(--color-ink-soft) xl:flex" : "hidden list-none items-center gap-2 text-sm font-medium text-slate-300 xl:flex"}>
-      {navbarItems.map((item) => (
+      {items.map((item) => (
         <li class="group relative flex h-[4.5rem] items-center">
           {item.type === "submenu" ? (
             <>
@@ -158,12 +163,13 @@ const isLight = tone === "light";
                     : (isLight ? "hover:bg-(--color-surface-alt) hover:text-(--color-ink)" : "hover:bg-white/10 hover:text-white")
               ]}
               href={item.href}
+              data-home-link={item.href === homePath ? true : undefined}
               aria-label={item.label}
-              data-track-event={item.type === "demo" ? "click_demo" : item.type === "whatsapp" ? "click_whatsapp" : item.href === "/precios" ? "click_pricing" : undefined}
-              data-track-category={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios" ? "navigation" : undefined}
-              data-track-location={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios" ? "navbar" : undefined}
-              data-track-label={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios" ? item.label : undefined}
-              data-track-text={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios" ? item.label : undefined}
+              data-track-event={item.type === "demo" ? "click_demo" : item.type === "whatsapp" ? "click_whatsapp" : item.href === "/precios/" ? "click_pricing" : undefined}
+              data-track-category={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios/" ? "navigation" : undefined}
+              data-track-location={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios/" ? "navbar" : undefined}
+              data-track-label={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios/" ? item.label : undefined}
+              data-track-text={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios/" ? item.label : undefined}
               data-track-meta-event={item.type === "whatsapp" ? "Contact" : undefined}
               data-astro-prefetch={item.href.startsWith("/") ? "" : undefined}
               target={item.type === "demo" || item.type === "whatsapp" ? "_blank" : undefined}
@@ -208,7 +214,7 @@ const isLight = tone === "light";
     data-mobile-nav-panel
   >
     <ul class={isLight ? "w-full list-none border-t border-(--color-border-soft) text-left text-sm font-medium text-(--color-ink-soft)" : "w-full list-none border-t border-white/10 text-left text-sm font-medium text-slate-200"}>
-      {navbarItems.map((item) => (
+      {items.map((item) => (
         <li class={isLight ? "w-full border-b border-(--color-border-soft) last:border-b-0" : "w-full border-b border-white/10 last:border-b-0"}>
           {item.type === "submenu" ? (
             <details class="group w-full">
@@ -259,12 +265,13 @@ const isLight = tone === "light";
                     : (isLight ? "hover:text-(--color-ink)" : "hover:text-white")
               ]}
               href={item.href}
+              data-home-link={item.href === homePath ? true : undefined}
               aria-label={item.label}
-              data-track-event={item.type === "demo" ? "click_demo" : item.type === "whatsapp" ? "click_whatsapp" : item.href === "/precios" ? "click_pricing" : undefined}
-              data-track-category={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios" ? "navigation" : undefined}
-              data-track-location={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios" ? "mobile_navbar" : undefined}
-              data-track-label={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios" ? item.label : undefined}
-              data-track-text={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios" ? item.label : undefined}
+              data-track-event={item.type === "demo" ? "click_demo" : item.type === "whatsapp" ? "click_whatsapp" : item.href === "/precios/" ? "click_pricing" : undefined}
+              data-track-category={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios/" ? "navigation" : undefined}
+              data-track-location={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios/" ? "mobile_navbar" : undefined}
+              data-track-label={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios/" ? item.label : undefined}
+              data-track-text={item.type === "demo" || item.type === "whatsapp" || item.href === "/precios/" ? item.label : undefined}
               data-track-meta-event={item.type === "whatsapp" ? "Contact" : undefined}
               data-astro-prefetch={item.href.startsWith("/") ? "" : undefined}
               target={item.type === "demo" || item.type === "whatsapp" ? "_blank" : undefined}
@@ -285,6 +292,7 @@ const isLight = tone === "light";
         </li>
       ))}
     </ul>
+    <CountrySelector placement="mobile" tone={isLight ? "light" : "dark"} />
   </div>
 </header>
 

@@ -1,7 +1,8 @@
 ---
 title: "Software de RRHH vs Excel: ¿cuándo necesitas cambiar?"
-description: "Descubre cuándo Excel deja de ser suficiente para gestionar RRHH y qué señales indican que tu empresa necesita un software de Recursos Humanos."
+description: "RRHH en Excel o en un software: señales de que conviene cambiar y qué revisar en planillas, vacaciones y asistencia en Costa Rica."
 pubDate: 2026-08-19
+updatedDate: 2026-12-03
 author: "Equipo POSMOVI"
 category: "Recursos Humanos"
 tags:
@@ -100,6 +101,10 @@ La diferencia principal no está solo en dónde se guardan los datos, sino en qu
 Una marcación puede ayudar a identificar una llegada tardía. El horario permite revisar qué jornada correspondía. Las horas trabajadas aportan información para preparar la planilla. Los permisos y vacaciones quedan vinculados al expediente del empleado. Esa conexión es la diferencia entre una hoja de cálculo y un sistema diseñado para gestionar personal.
 
 ![Vista de gestión de movimientos del personal desde el módulo de Recursos Humanos de POSMOVI](../../assets/images/blog/rrhh-excel-gestion-posmovi.png)
+
+## El caso de Costa Rica: reglas que cambian dentro de tu hoja
+
+Una planilla en Excel depende de que alguien actualice cada fórmula. En enero de 2026 cambió el aporte al régimen de Invalidez, Vejez y Muerte, y la deducción de la persona trabajadora pasó a 10,83 % ([EY](https://www.ey.com/es_ce/technical/tax/tax-alerts/costa-rica-aumento-en-cuotas-obrero-patronales-aplicable-desde-enero-20261)). Si una hoja conserva el porcentaje anterior, el error se repite en cada pago. Con un sistema también debes verificar la configuración, pero en un solo lugar. Revisa el [ejemplo de planilla en colones](/blog/como-hacer-planilla-nomina/).
 
 ## ¿Cuándo deberías dejar Excel?
 
