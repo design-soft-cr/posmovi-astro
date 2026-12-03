@@ -1,0 +1,417 @@
+---
+// Preguntas específicas de facturación DTE en El Salvador.
+const faqItems = [
+  {
+    id: "dte-faq-1",
+    question: "¿Es obligatoria la facturación electrónica DTE en El Salvador?",
+    answer:
+      "Sí. El Ministerio de Hacienda está implementando la facturación electrónica DTE por etapas. POSMOVI te ayuda a emitir documentos tributarios electrónicos y operar con más orden desde una sola plataforma."
+  },
+  {
+    id: "dte-faq-2",
+    question: "¿POSMOVI permite emitir DTE para El Salvador?",
+    answer:
+      "Sí. POSMOVI permite emitir DTE y además integrar ventas, inventario, clientes y reportes para que la operación no dependa de sistemas separados."
+  },
+  {
+    id: "dte-faq-3",
+    question: "¿Cuánto tarda implementar DTE en mi negocio?",
+    answer:
+      "La puesta en marcha puede ser rápida dependiendo de tu información y necesidades. Nuestro equipo te acompaña en configuración, pruebas y arranque para reducir fricción en la implementación."
+  },
+  {
+    id: "dte-faq-4",
+    question: "¿Puedo seguir vendiendo si se cae el internet?",
+    answer:
+      "POSMOVI cuenta con operación offline en escenarios compatibles. Así puedes continuar vendiendo y luego sincronizar la información cuando recuperes conexión."
+  },
+  {
+    id: "dte-faq-5",
+    question: "¿Las actualizaciones fiscales tienen costo adicional?",
+    answer:
+      "No. Las actualizaciones relacionadas con la operación del sistema se gestiónan dentro del servicio, para ayudarte a mantener la plataforma al día con la normativa aplicable."
+  }
+];
+---
+
+<section class="faq-section" id="faq-dte-el-salvador" aria-labelledby="faq-dte-title">
+  <div class="faq-bg-pattern"></div>
+  <div class="faq-particles-bg"></div>
+
+  <div class="faq-container">
+    <div class="faq-header">
+      <div class="faq-eyebrow">
+        <span class="faq-badge-style">
+          <span class="faq-badge-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v5"></path>
+              <circle cx="12" cy="7" r="0.8" fill="currentColor" stroke="none"></circle>
+            </svg>
+          </span>
+          Centro de ayuda
+        </span>
+      </div>
+      <h2 id="faq-dte-title" class="faq-title">
+        Todo sobre <span class="title-highlight">Facturación Electrónica DTE El Salvador</span>
+      </h2>
+      <p class="faq-description">
+        Resolvemos dudas frecuentes sobre implementación, operación y beneficios de <strong>facturación electrónica DTE en El Salvador</strong> con POSMOVI.
+      </p>
+    </div>
+
+    <div class="faq-grid" data-faq-root>
+      {faqItems.map((item) => (
+        <article class="faq-item">
+          <button
+            class="faq-question-row"
+            aria-expanded="false"
+            aria-controls={item.id}
+            data-faq-toggle={item.id}
+            type="button"
+          >
+            <div class="faq-question">{item.question}</div>
+            <div class="faq-toggle-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path class="faq-line-horizontal" stroke-linecap="round" d="M6 12h12"></path>
+                <path class="faq-line-vertical" stroke-linecap="round" d="M12 6v12"></path>
+              </svg>
+            </div>
+          </button>
+          <div class="faq-answer-content" id={item.id} hidden>
+            <p>{item.answer}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="faq-cta-wrapper">
+      <div class="cta-text-group">
+        <h3 class="cta-title">¿Listo para emitir DTE?</h3>
+        <p class="cta-subtitle">
+          Nuestro equipo te ayuda a configurar tu operación de <strong>facturación electrónica DTE en El Salvador</strong>.
+        </p>
+      </div>
+      <a
+        href="https://wa.me/50670243401?text=Hola%2C%20vengo%20de%20la%20página%20web%20de%20POSMOVI%20y%20necesito%20información%20sobre%20facturación%20electrónica%20para%20El%20Salvador."
+        class="cta-whatsapp-btn"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Asesoria gratuita
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initFacturacionElSalvadorFaq = () => {
+    const root = document.querySelector("[data-faq-root]");
+    if (!(root instanceof HTMLElement) || root.dataset.faqBound === "true") return;
+    root.dataset.faqBound = "true";
+
+    const controller = new AbortController();
+
+    root.querySelectorAll("[data-faq-toggle]").forEach((toggle) => {
+      toggle.addEventListener("click", () => {
+        if (!(toggle instanceof HTMLButtonElement)) return;
+
+        const currentId = toggle.dataset.faqToggle;
+        const currentAnswer = currentId ? document.getElementById(currentId) : null;
+        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+
+        root.querySelectorAll("[data-faq-toggle]").forEach((otherToggle) => {
+          if (!(otherToggle instanceof HTMLButtonElement)) return;
+          const otherId = otherToggle.dataset.faqToggle;
+          const otherAnswer = otherId ? document.getElementById(otherId) : null;
+          if (otherToggle !== toggle) {
+            otherToggle.setAttribute("aria-expanded", "false");
+            if (otherAnswer instanceof HTMLElement) otherAnswer.hidden = true;
+          }
+        });
+
+        toggle.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+        if (currentAnswer instanceof HTMLElement) {
+          currentAnswer.hidden = isExpanded;
+        }
+      }, { signal: controller.signal });
+    });
+
+    document.addEventListener("astro:before-swap", () => {
+      controller.abort();
+    }, { once: true });
+  };
+
+  document.addEventListener("astro:page-load", initFacturacionElSalvadorFaq);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFacturacionElSalvadorFaq, { once: true });
+  } else {
+    initFacturacionElSalvadorFaq();
+  }
+</script>
+
+<style>
+  .faq-section {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-top: 1px solid rgba(56, 189, 248, 0.1);
+    background-color: #0b0f19;
+    padding: 3.75rem 1.25rem 6rem;
+    color: #fff;
+  }
+
+  .faq-bg-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .faq-particles-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .faq-particles-bg::before,
+  .faq-particles-bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    animation: faqParticlesMove 18s linear infinite;
+  }
+
+  .faq-particles-bg::before {
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(56, 189, 248, 0.28) 2px, transparent 3px),
+      radial-gradient(circle at 80% 80%, rgba(56, 189, 248, 0.24) 2px, transparent 3px);
+    background-size: 180px 180px;
+  }
+
+  .faq-particles-bg::after {
+    background-image:
+      radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.18) 2px, transparent 3px),
+      radial-gradient(circle at 60% 60%, rgba(255, 255, 255, 0.16) 2px, transparent 3px);
+    background-size: 250px 250px;
+    animation-duration: 23s;
+    animation-direction: reverse;
+  }
+
+  .faq-container {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+    max-width: 1000px;
+  }
+
+  .faq-header {
+    max-width: 800px;
+    margin: 0 auto 3rem;
+    text-align: center;
+  }
+
+  .faq-eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.2rem;
+  }
+
+  .faq-badge-style {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+    padding: 0.4rem 1rem;
+    color: #7dd3fc;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .faq-badge-icon {
+    display: inline-flex;
+    width: 1rem;
+    height: 1rem;
+    color: #38bdf8;
+  }
+
+  .faq-title {
+    margin: 0 0 1rem;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .title-highlight {
+    background: linear-gradient(90deg, #7dd3fc 0%, #0284c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .faq-description {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  .faq-grid {
+    display: grid;
+    gap: 0.95rem;
+  }
+
+  .faq-item {
+    overflow: hidden;
+    border: 1px solid rgba(56, 189, 248, 0.15);
+    border-radius: 0.9rem;
+    background: linear-gradient(135deg, rgba(30, 41, 59, 0.7) 0%, rgba(15, 23, 42, 0.7) 100%);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  }
+
+  .faq-question-row {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 0;
+    background: transparent;
+    padding: 1.15rem 1.25rem;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faq-question {
+    flex-grow: 1;
+    padding-right: 0.4rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .faq-toggle-icon {
+    display: inline-flex;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex-shrink: 0;
+    color: #38bdf8;
+    transition: transform 0.3s ease, color 0.3s ease;
+  }
+
+  .faq-question-row[aria-expanded="true"] .faq-toggle-icon {
+    transform: rotate(45deg);
+    color: #7dd3fc;
+  }
+
+  .faq-answer-content {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 1.25rem;
+    transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+  }
+
+  .faq-question-row[aria-expanded="true"] + .faq-answer-content {
+    max-height: 500px;
+    padding: 0 1.25rem 1.25rem;
+  }
+
+  .faq-answer-content p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .faq-cta-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3.5rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 1rem;
+    background: rgba(14, 165, 233, 0.05);
+    padding: 2rem 1.25rem;
+    text-align: center;
+  }
+
+  .cta-text-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .cta-title {
+    margin: 0 0 0.65rem;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .cta-subtitle {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  .cta-whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    background-color: #25d366;
+    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+    padding: 0.9rem 1.8rem;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+
+  .cta-whatsapp-btn:hover {
+    transform: translateY(-2px);
+    background-color: #1b9a4b;
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+  }
+
+  @media (min-width: 768px) {
+    .faq-cta-wrapper {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .cta-text-group {
+      max-width: 70%;
+      margin-bottom: 0;
+    }
+  }
+
+  @keyframes faqParticlesMove {
+    0% {
+      transform: translateY(0) translateX(0);
+    }
+
+    50% {
+      transform: translateY(-40px) translateX(40px);
+    }
+
+    100% {
+      transform: translateY(0) translateX(0);
+    }
+  }
+</style>

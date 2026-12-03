@@ -1,0 +1,261 @@
+---
+import { Picture } from "astro:assets";
+import préstamosImg from "@images/RRHH/AdministracionPrestamos.png";
+import planillaImg from "@images/RRHH/Dashboard-Planilla.png";
+import dashboardImg from "@images/RRHH/Dashboard-RRHH.png";
+import marcadasImg from "@images/RRHH/GestionMarcadasWeb.png";
+import liquidacionImg from "@images/RRHH/LiquidacionEmpleado.png";
+import ausenciaImg from "@images/RRHH/ReporteAusencia.png";
+import reportePlanillaImg from "@images/RRHH/ReportePlanilla.png";
+
+const rrhhSlides = [
+  {
+    image: dashboardImg,
+    alt: "Software de recursos humanos Posmovi para control del equipo de trabajo",
+    badge: "Panel Principal",
+    eyebrow: "Gestión de Personal",
+    title: "Control total de tu",
+    titleAccent: "equipo de trabajo",
+    text: "Administra expedientes, permisos, vacaciones y el rendimiento de tus empleados desde un panel centralizado y fácil de usar.",
+    position: "object-top"
+  },
+  {
+    image: planillaImg,
+    alt: "Cálculo de planillas y nóminas en Posmovi",
+    badge: "Control de Pagos",
+    eyebrow: "Cálculo de Planillas",
+    title: "Automatiza el",
+    titleAccent: "pago de nóminas",
+    text: "Calcula salarios, horas extras, deducciones y comisiones sin errores, ahorrando horas de trabajo administrativo cada mes.",
+    position: "object-top"
+  },
+  {
+    image: reportePlanillaImg,
+    alt: "Reportes de planilla e historial de pagos a empleados en Posmovi",
+    badge: "Reporte de Planilla",
+    eyebrow: "Análisis y Control",
+    title: "Historial y",
+    titleAccent: "reportes exactos",
+    text: "Genera reportes detallados de todos los pagos realizados a tus empleados y mantén un historial transparente para tu contabilidad.",
+    position: "object-top"
+  },
+  {
+    image: ausenciaImg,
+    alt: "Reporte de ausencias faltas y llegadas tardías en Posmovi",
+    badge: "Reporte de Ausencias",
+    eyebrow: "Control de Asistencia",
+    title: "Monitorea faltas y",
+    titleAccent: "llegadas tardías",
+    text: "Visualiza rápidamente el registro de asistencia, permisos y ausencias de cada empleado para tomar decisiones de forma oportuna.",
+    position: "object-top"
+  },
+  {
+    image: liquidacionImg,
+    alt: "Cálculo de liquidaciones laborales de empleados en Posmovi",
+    badge: "Cálculo de Liquidación",
+    eyebrow: "Liquidaciones Laborales",
+    title: "Cálculo exacto de",
+    titleAccent: "liquidaciones",
+    text: "Genera el cálculo de cesantía, vacaciones, aguinaldo y preaviso automáticamente cumpliendo con la ley laboral.",
+    position: "object-top"
+  },
+  {
+    image: préstamosImg,
+    alt: "Administración de préstamos y adelantos a empleados en Posmovi",
+    badge: "Gestión de Préstamos",
+    eyebrow: "Préstamos y Adelantos",
+    title: "Administra préstamos y",
+    titleAccent: "adelantos",
+    text: "Lleva el control de los préstamos otorgados a tu personal y programa deducciones automáticas en su próxima planilla.",
+    position: "object-top"
+  },
+  {
+    image: marcadasImg,
+    alt: "Gestión de marcadas y control de horarios en Posmovi",
+    badge: "Gestión de Marcadas",
+    eyebrow: "Control de Horarios",
+    title: "Gestión de",
+    titleAccent: "marcadas en web",
+    text: "Supervisa los registros de entradas y salidas de todo tu personal de forma centralizada y accesible desde cualquier navegador.",
+    position: "object-top"
+  }
+];
+
+interface Props {
+  tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
+}
+
+const { tone } = Astro.props;
+const isLight = Boolean(tone);
+---
+
+<section class:list={["relative isolate w-full overflow-hidden py-12 sm:py-14 lg:py-16", isLight ? `section-${tone}` : "bg-black text-white"]} id="software-rrhh" aria-labelledby="rrhh-title">
+  {!isLight && (
+    <>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,#020617_48%,#000_100%)]"></div>
+    <div class="pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"></div>
+    <div class="pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+    </>
+  )}
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2 id="rrhh-title" class={isLight ? "section-heading max-w-5xl" : "max-w-5xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.35rem] xl:text-[2.65rem]"}>
+        <span class="animate-text" style="--base-delay: 100ms;">Software de </span>
+        <span class={isLight ? "title-accent animate-block inline-block" : "rrhh-title-accent animate-block inline-block"} style="--base-delay: 380ms;">Recursos Humanos</span>
+      </h2>
+
+    </div>
+  </div>
+
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 350ms;">
+    <div class="overflow-hidden">
+      <ul
+        class="rrhh-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        data-manual-slider-track
+        aria-label="Vistas del software de recursos humanos Posmovi"
+      >
+        {rrhhSlides.map((slide) => (
+          <li
+            class={isLight ? "relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]" : "relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]"}
+            data-manual-slider-slide
+          >
+            <span class={isLight ? "feature-badge" : "rrhh-feature-badge"}>{slide.badge}</span>
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+              loading="lazy"
+              fetchpriority="auto"
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={74}
+            />
+
+            <div class={isLight ? "pointer-events-none absolute inset-0 media-overlay" : "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"}></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class={isLight ? "media-eyebrow small-text" : "mb-3 text-sm font-bold uppercase tracking-[0.16em] text-cyan-300 sm:text-base"}>{slide.eyebrow}</p>
+              <h3 class={isLight ? "card-heading media-title" : "text-xl font-bold leading-tight text-white sm:text-2xl"}>
+                {slide.title} <span class={isLight ? "title-accent-inverse" : "rrhh-title-accent"}>{slide.titleAccent}</span>
+              </h3>
+              <p class={isLight ? "mt-3 max-w-2xl body-text media-text" : "mt-3 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base"}>{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class={isLight ? "dotnav" : "flex h-12 list-none items-center justify-center gap-3 rounded-full bg-white/10 px-5 backdrop-blur-md"} aria-label="Navegación de recursos humanos">
+        {rrhhSlides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={isLight ? ["dotnav-button", index === 0 && "is-active"] : [
+                "h-2 rounded-full transition-all duration-300",
+                index === 0 ? "w-6 bg-white" : "w-2 bg-white/45"
+              ]}
+              data-manual-slider-dot
+              aria-label={`Ver recursos humanos ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initRrhh = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initRrhh);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRrhh);
+  } else {
+    initRrhh();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .rrhh-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .rrhh-title-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .rrhh-feature-badge {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .rrhh-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #818cf8 100%);
+    animation: rotateRrhhBadge 3s linear infinite;
+  }
+
+  .rrhh-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(10px);
+  }
+
+  @keyframes rotateRrhhBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rrhh-slider-track {
+      scroll-behavior: auto;
+    }
+
+    .rrhh-feature-badge::before {
+      animation: none;
+    }
+  }
+</style>

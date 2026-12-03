@@ -1,0 +1,753 @@
+---
+import tooltipIcon from "@icons/tooltip.svg?raw";
+
+const defaultPeriod = "mensual";
+const whatsappNumber = "50670243401";
+const whatsappMessage =
+  "Hola, vengo de la página web de Posmovi y quiero información del plan Enterprise.";
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+const plans = [
+  {
+    id: "basico",
+    name: "Básico",
+    docs: "1 usuario",
+    priceCRC: "$45",
+    priceUSD: "USD / mes",
+    annualCRC: "$450",
+    annualUSD: "USD / año",
+    desc: "Para negocios que necesitan vender, facturar y ordenar su operación diaria sin complicarse.",
+    btnText: "Obtener Plan",
+    url: "/checkout?plan=basico",
+    isPopular: false,
+    topColor: "bg-sky-500"
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    docs: "5 usuarios",
+    priceCRC: "$65",
+    priceUSD: "USD / mes",
+    annualCRC: "$650",
+    annualUSD: "USD / año",
+    desc: "Para equipos que necesitan más control, bancos, gestión avanzada y mejores reportes.",
+    btnText: "Obtener Plan",
+    url: "/checkout?plan=pro",
+    isPopular: true,
+    topColor: "bg-cyan-500"
+  },
+  {
+    id: "premium",
+    name: "Premium",
+    docs: "Usuarios ilimitados",
+    priceCRC: "$80",
+    priceUSD: "USD / mes",
+    annualCRC: "$800",
+    annualUSD: "USD / año",
+    desc: "Para operaciones con alto volumen, bodegas, ruteo, marketing e integraciones más completas.",
+    btnText: "Obtener Plan",
+    url: "/checkout?plan=premium",
+    isPopular: false,
+    topColor: "bg-violet-500"
+  },
+  {
+    id: "empresarial",
+    name: "Empresarial",
+    docs: "A la medida",
+    priceCRC: "Cotizar",
+    priceUSD: "Requerimientos especiales",
+    annualCRC: "Cotizar",
+    annualUSD: "Requerimientos especiales",
+    desc: "Solución a medida para equipos exigentes, alto volumen, módulos incluidos, integraciones o soporte dedicado.",
+    btnText: "Contactar Ventas",
+    url: whatsappUrl,
+    isPopular: false,
+    topColor: "bg-emerald-500"
+  }
+];
+
+const planFeatureGroups = {
+  basico: [
+    {
+      title: "Facturación y Ventas",
+      items: [
+        { label: "POS de Facturación", tooltip: "Punto de venta ágil para tus ventas diarias." },
+        { label: "Facturación Electrónica", tooltip: "Cumple con las normativas de Hacienda." },
+        { label: "Cotizaciónes", tooltip: "Envía cotizaciones profesionales a tus clientes." }
+      ]
+    },
+    {
+      title: "Gestión de POSMOVI",
+      items: [
+        { label: "Módulo de Gestión de Posmovi", tooltip: "Administra órdenes de reparación y servicios." },
+        { label: "Control de Citas", tooltip: "Agenda y gestiona las citas de tus clientes." },
+        { label: "Seguimiento WhatsApp + Correo", tooltip: "Notifica a tus clientes sobre el estado de sus órdenes." }
+      ]
+    },
+    {
+      title: "Servicios Adicionales",
+      items: [
+        { label: "Módulo de compras", tooltip: "Controla tus órdenes de compra a proveedores." },
+        { label: "Módulo de Gastos", tooltip: "Registra y categoriza los gastos de tu negocio." },
+        { label: "Módulo de Contactos", tooltip: "Administra tu base de datos de clientes y proveedores." }
+      ]
+    },
+    {
+      title: "Reportes",
+      items: [{ label: "5 reportes por cada área", tooltip: "Reportes esenciales de ventas, inventario y más." }]
+    },
+    {
+      title: "Módulos Adicionales (Costo Extra)",
+      items: [
+        { label: "Módulo de Recursos Humanos", tooltip: "Módulo opcional para compra." },
+        { label: "Módulo de Contabilidad", tooltip: "Módulo opcional para compra." },
+        { label: "Módulo Tienda en Línea", tooltip: "Módulo opcional para compra." }
+      ]
+    }
+  ],
+  pro: [
+    {
+      title: "Incluye Plan Básico, más",
+      items: [{ label: "Facturación Offline en app móvil", tooltip: "Sigue facturando incluso sin conexión a internet.", highlight: true }]
+    },
+    {
+      title: "Módulo de Bancos",
+      items: [
+        { label: "Módulo de Bancos", tooltip: "Concilia tus cuentas bancarias fácilmente." },
+        { label: "Recordatorios de mantenimientos", tooltip: "Agenda notificaciones de mantenimiento." }
+      ]
+    },
+    {
+      title: "Gestión Avanzada",
+      items: [
+        { label: "Despacho de órdenes", tooltip: "Gestiona la entrega de tus pedidos." },
+        { label: "Control de comisiones al personal", tooltip: "Calcula y gestiona la mano de obra." }
+      ]
+    },
+    {
+      title: "Administración",
+      items: [
+        { label: "Módulo para importar CXC y CXP", tooltip: "Carga masiva de saldos pendientes." },
+        { label: "Administrador de encuestas", tooltip: "Mide la satisfacción de tus clientes." },
+        { label: "Módulo de Fidelidad de clientes", tooltip: "Crea programas de puntos y recompensas." }
+      ]
+    },
+    {
+      title: "Reportes",
+      items: [{ label: "15 reportes por cada área", tooltip: "Reportes detallados para una mejor toma de decisiones." }]
+    },
+    {
+      title: "Módulos Adicionales (Costo Extra)",
+      items: [
+        { label: "Módulo de Recursos Humanos", tooltip: "Módulo opcional para compra." },
+        { label: "Módulo de Contabilidad", tooltip: "Módulo opcional para compra." },
+        { label: "Módulo Tienda en Línea", tooltip: "Módulo opcional para compra." }
+      ]
+    }
+  ],
+  premium: [
+    {
+      title: "Incluye Plan Pro, más",
+      items: [
+        { label: "Facturación masiva por Excel", tooltip: "Crea múltiples facturas desde una plantilla.", highlight: true },
+        { label: "Despacho de bodega", tooltip: "Controla la salida de productos de tu bodega.", highlight: true },
+        { label: "Módulo de lista de cobros", tooltip: "Gestiona cobros recurrentes y pendientes.", highlight: true }
+      ]
+    },
+    {
+      title: "Módulos de Compras",
+      items: [
+        { label: "Módulo de compras externas", tooltip: "Gestiona compras de repuestos a terceros." },
+        { label: "Módulo de membresías", tooltip: "Crea y administra planes de membresía." },
+        { label: "Módulo de Ruteo", tooltip: "Optimiza las rutas de entrega o servicio." },
+        { label: "Módulo de Marketing", tooltip: "Herramientas para campañas y seguimiento." }
+      ]
+    },
+    {
+      title: "Integración",
+      items: [{ label: "Carga automática de Facturas XML", tooltip: "Importa gastos automáticamente desde XML." }]
+    },
+    {
+      title: "Reportes",
+      items: [{ label: "Más de 30 reportes por cada área", tooltip: "Acceso completo a todos los reportes avanzados." }]
+    },
+    {
+      title: "Módulos Adicionales (Costo Extra)",
+      items: [
+        { label: "Módulo de Recursos Humanos", tooltip: "Módulo opcional para compra." },
+        { label: "Módulo de Contabilidad", tooltip: "Módulo opcional para compra." }
+      ]
+    }
+  ],
+  empresarial: [
+    {
+      title: "Incluye Plan Premium, más",
+      items: [
+        { label: "Módulo de marcadas", tooltip: "Este módulo está incluido." },
+        { label: "Módulo de Recursos Humanos", tooltip: "Este módulo está incluido." },
+        { label: "Módulo de Contabilidad", tooltip: "Este módulo está incluido." },
+        { label: "Módulo Tienda en Línea", tooltip: "Este módulo está incluido." }
+      ]
+    },
+    {
+      title: "Acompañamiento",
+      items: [
+        { label: "Soporte dedicado", tooltip: "Atención personalizada para tu equipo." },
+        { label: "Configuración a medida", tooltip: "Ajustes según la operación de tu negocio." }
+      ]
+    }
+  ]
+};
+
+const getPlanFeatureGroups = (planId: string) =>
+  Object.entries(planFeatureGroups).find(([id]) => id === planId)?.[1] ?? [];
+
+const isHighlightedFeature = (item: { highlight?: boolean; label?: string; tooltip?: string }) => item.highlight === true;
+---
+
+<section
+  id="planes"
+  data-pricing-plans
+  data-pricing-theme="light"
+  data-billing-period={defaultPeriod}
+  class="section-sky-light relative isolate overflow-hidden px-4 py-12 sm:px-6 sm:py-14 lg:px-8 lg:py-16"
+>
+  <div class="mx-auto w-full max-w-[95rem]">
+    <div class="section-align mx-auto max-w-7xl">
+      <h1 class="animate-block section-heading max-w-4xl lg:mx-auto" style="--base-delay: 100ms;">
+        Planes que se <span class="title-accent">Adaptan</span> a tu Negocio
+      </h1>
+      <p class="animate-block subtitle-text mt-4 max-w-2xl lg:mx-auto" style="--base-delay: 180ms;">
+        Elige el plan que mejor se ajuste a las necesidades de tu negocio y comienza a optimizar tu operación hoy mismo.
+      </p>
+
+      <div
+        data-billing-switch
+        class="billing-toggle animate-block mt-7"
+        style="--base-delay: 260ms;"
+        role="group"
+        aria-label="Seleccionar período de pago"
+      >
+        <span data-billing-indicator class="billing-toggle-indicator"></span>
+        <button
+          type="button"
+          data-billing-option="mensual"
+          aria-pressed="true"
+          class="billing-toggle-option billing-toggle-active"
+        >
+          Mensual
+        </button>
+        <button
+          type="button"
+          data-billing-option="anual"
+          aria-pressed="false"
+          class="billing-toggle-option"
+        >
+          Anual <span class="billing-badge">AHORRA 2 MESES</span>
+        </button>
+      </div>
+
+      <div class="pricing-post-payment card animate-block mx-auto mt-6 hidden max-w-[750px] items-start gap-4 px-5 py-4 text-left lg:flex" style="--base-delay: 340ms;">
+        <span class="tone-brand mt-0.5 h-5 w-5 shrink-0 [&>svg]:h-full [&>svg]:w-full" set:html={tooltipIcon}></span>
+        <div>
+          <h2 class="small-heading">¿Qué pasa después de que pagas?</h2>
+          <p class="small-text mt-1">
+            Se enviará el comprobante a tu correo y serás redirigido automáticamente a nuestra plataforma para crear tu licencia y acceder al sistema de inmediato.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-desktop-grid mt-12 hidden gap-[30px] lg:grid">
+      {plans.map((plan, index) => {
+        const isCustomPlan = plan.id === "empresarial";
+        const featureGroups = getPlanFeatureGroups(plan.id);
+
+        return (
+          <article
+            data-plan-card
+            data-custom-plan={isCustomPlan ? "true" : undefined}
+            data-monthly-price={plan.priceCRC}
+            data-annual-price={plan.annualCRC}
+            data-monthly-period={plan.priceUSD}
+            data-annual-period={plan.annualUSD}
+            class:list={[
+              "pricing-plan-card card enter-up relative z-[1] flex h-full flex-col p-[30px_20px] hover:z-10",
+              plan.isPopular && "card-featured xl:scale-[1.05]"
+            ]}
+            style={`--base-delay: ${520 + index * 80}ms;`}
+          >
+            <div class="relative flex h-full flex-col">
+              <div class="text-left">
+                <div class="flex items-center gap-3">
+                  <img src="/logos/posmovi_bg.png" alt="" class="h-8 w-8 rounded-full object-contain" loading="lazy" decoding="async" />
+                  <h2 class="card-heading">{plan.name}</h2>
+                </div>
+
+                <div class="mt-4 flex items-baseline justify-start">
+                  <span data-plan-price class="pricing-amount ml-0">{plan.priceCRC}</span>
+                  <span data-plan-price-period class="pricing-period ml-2">{plan.priceUSD}</span>
+                </div>
+              </div>
+
+              <div class="mt-6">
+                <p class="pricing-feature-main">{plan.docs}</p>
+                <p class="pricing-feature-platform">App móvil + sistema web</p>
+                <p class="small-text mt-4">{plan.desc}</p>
+              </div>
+
+              <div class="my-5 h-px w-full bg-(--color-border-soft)"></div>
+
+              <div class="space-y-5">
+                {featureGroups.map((group) => (
+                  <div>
+                    <p class="small-text tone-ink weight-strong capitalize">{group.title}</p>
+                    <ul class="mt-3 space-y-2">
+                      {group.items.map((item) => (
+                        <li class:list={["small-text flex items-start gap-2 leading-5", isHighlightedFeature(item) && "pricing-shine-feature"]}>
+                          <span class="tone-brand mt-0.5 shrink-0 font-semibold">-</span>
+                          <span class="min-w-0">{item.label}</span>
+                          <span class="pricing-tooltip group/tooltip relative ml-auto inline-flex shrink-0">
+                            <button type="button" class="flex h-5 w-5 items-center justify-center text-(--color-ink-faint) transition-colors hover:text-(--color-brand-strong) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)" aria-label={`Ver detalle de ${item.label}`}>
+                              <span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full" set:html={tooltipIcon}></span>
+                            </button>
+                            <span role="tooltip" class="tooltip-bubble pointer-events-none invisible absolute bottom-[150%] left-1/2 z-30 w-max max-w-[15rem] -translate-x-1/2 rounded-md px-3 py-2 text-center text-xs font-medium leading-5 opacity-0 shadow-lg transition group-hover/tooltip:visible group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:opacity-100">
+                              {item.tooltip}
+                            </span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              <div class="mt-auto pt-7">
+                {isCustomPlan ? (
+                  <a
+                    href={plan.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track-event="click_pricing_plan"
+                    data-track-category="pricing"
+                    data-track-location="pricing_plans"
+                    data-track-label={plan.name}
+                    data-track-text={plan.btnText}
+                    data-track-plan={plan.id}
+                    class="button-whatsapp w-full"
+                  >
+                    {plan.btnText}
+                  </a>
+                ) : (
+                  <a
+                    href={plan.url}
+                    data-plan-cta
+                    data-checkout-base={plan.url}
+                    data-track-event="click_pricing_plan"
+                    data-track-category="pricing"
+                    data-track-location="pricing_plans"
+                    data-track-label={plan.name}
+                    data-track-text={plan.btnText}
+                    data-track-plan={plan.id}
+                    class="button-primary w-full"
+                    aria-label={`Comenzar checkout de ${plan.name}`}
+                  >
+                    {plan.btnText}
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <div class="pricing-mobile-wrapper enter-up mt-10 lg:hidden" style="--base-delay: 480ms;">
+      <div class="mp-header">Escoge tu plan</div>
+      <div class="mp-plan-list">
+        {plans.map((plan, index) => {
+          const isCustomPlan = plan.id === "empresarial";
+          const featureGroups = getPlanFeatureGroups(plan.id);
+
+          return (
+            <article
+              data-mobile-plan-row
+              data-plan-card
+              data-custom-plan={isCustomPlan ? "true" : undefined}
+              data-monthly-price={plan.priceCRC}
+              data-annual-price={plan.annualCRC}
+              data-monthly-period={plan.priceUSD}
+              data-annual-period={plan.annualUSD}
+              class="mp-plan-row"
+            >
+              <div class="mp-row-header">
+                <label class="mp-radio" aria-label={`Seleccionar ${plan.name}`}>
+                  <input
+                    type="radio"
+                    name="mp_plan_selection"
+                    value={plan.id}
+                    checked={index === 0}
+                    data-mobile-plan-option
+                    data-custom-plan={isCustomPlan ? "true" : undefined}
+                    data-checkout-base={plan.url}
+                    data-plan-url={plan.url}
+                    data-plan-label={plan.btnText}
+                    data-plan-name={plan.name}
+                  />
+                  <span class="mp-radio-dot"></span>
+                </label>
+
+                <div class="mp-title-col">
+                  <span class="mp-plan-name">{plan.name}</span>
+                  <button type="button" class="mp-plan-toggle" data-mobile-plan-toggle aria-expanded="false">
+                    Ver detalles
+                    <svg class="mp-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="mp-price-col">
+                  <span class="mp-price">
+                    <span data-plan-price>{plan.priceCRC}</span><span data-plan-price-period class="sr-only">{plan.priceUSD}</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="mp-plan-details" data-mobile-plan-details>
+                <ul class="mp-feature-list">
+                  <li><span aria-hidden="true">✓</span> {plan.docs}</li>
+                  <li><span aria-hidden="true">✓</span> App móvil + sistema web</li>
+                  {featureGroups.map((group) => (
+                    <>
+                      <li class:list={["mp-cat-title", group.items.some(isHighlightedFeature) && "mp-highlight-cat"]}>{group.title}</li>
+                      {group.items.map((item) => (
+                        <li>
+                          <span aria-hidden="true">✓</span> {item.label}
+                        </li>
+                      ))}
+                    </>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="mp-cta-wrapper">
+        <a
+          href={plans[0]?.url ?? "#"}
+          data-mobile-plan-submit
+          data-track-event="click_pricing_plan"
+          data-track-category="pricing"
+          data-track-location="pricing_plans_mobile"
+          data-track-label="Plan mobile"
+          data-track-text={plans[0]?.btnText ?? "Obtener Plan"}
+          class="button-primary w-full"
+        >
+          {plans[0]?.btnText ?? "Obtener Plan"}
+        </a>
+      </div>
+    </div>
+
+    <div class="pricing-post-payment pricing-post-payment-mobile card mx-auto mt-8 flex max-w-[750px] items-start gap-4 px-5 py-4 text-left lg:hidden">
+      <span class="tone-brand mt-0.5 h-5 w-5 shrink-0 [&>svg]:h-full [&>svg]:w-full" set:html={tooltipIcon}></span>
+      <div>
+        <h2 class="small-heading">¿Qué pasa después de que pagas?</h2>
+        <p class="small-text mt-1">
+          Se enviará el comprobante a tu correo y serás redirigido automáticamente a nuestra plataforma para crear tu licencia y acceder al sistema de inmediato.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initPricingToggle } from "../../utils/pricingToggle";
+
+  const initPricingPlans = () => {
+    initRevealAnimations();
+    initPricingToggle();
+  };
+
+  document.addEventListener("astro:page-load", initPricingPlans);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPricingPlans, { once: true });
+  } else {
+    initPricingPlans();
+  }
+</script>
+
+<style>
+  .pricing-desktop-grid {
+    grid-template-columns: repeat(auto-fit, minmax(315px, 1fr));
+    align-items: stretch;
+  }
+
+  .pricing-amount {
+    margin-inline: 0;
+    color: var(--color-ink);
+    font-size: var(--font-size-h2);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .pricing-period {
+    margin-left: 0.5rem;
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-small);
+    font-weight: 500;
+  }
+
+  .pricing-feature-main {
+    margin-bottom: 8px;
+    color: var(--color-ink-muted);
+    font-size: var(--font-size-body);
+    font-weight: 600;
+  }
+
+  .pricing-feature-platform {
+    margin-bottom: 15px;
+    color: var(--color-ink);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+  }
+
+  .pricing-shine-feature > span:nth-child(2) {
+    background: linear-gradient(90deg, var(--color-ink) 30%, var(--color-brand-400) 50%, var(--color-ink) 70%);
+    background-clip: text;
+    background-size: 300% 100%;
+    color: var(--color-ink);
+    font-weight: 600;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: pricingFeatureShine 3s infinite linear;
+  }
+
+  .pricing-mobile-wrapper {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 20px 0;
+    border: 1px solid var(--color-border-soft);
+    border-radius: var(--corner-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+
+  .mp-header {
+    margin-bottom: 20px;
+    color: var(--color-ink);
+    font-size: var(--font-size-h4);
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .mp-plan-row {
+    display: block;
+    position: relative;
+    padding: 20px;
+    border-bottom: 1px solid var(--color-border-soft);
+  }
+
+  .mp-plan-row:last-child {
+    border-bottom: 0;
+  }
+
+  .mp-row-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+  }
+
+  .mp-radio {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    margin-right: 15px;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  .mp-radio input {
+    display: none;
+  }
+
+  .mp-radio-dot {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-ink-faint);
+    border-radius: 50%;
+    background: transparent;
+    transition: border-color var(--motion-base) var(--motion-ease), background-color var(--motion-base) var(--motion-ease);
+  }
+
+  .mp-radio input:checked + .mp-radio-dot {
+    border-color: var(--color-brand);
+    background-color: var(--color-brand);
+    box-shadow: inset 0 0 0 4px var(--color-surface);
+  }
+
+  .mp-title-col {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    text-align: left;
+  }
+
+  .mp-plan-name {
+    color: var(--color-ink);
+    font-size: var(--font-size-body);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .mp-plan-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    border: 0;
+    background: transparent;
+    color: var(--color-brand-strong);
+    font-size: var(--font-size-small);
+    font-weight: 600;
+    line-height: 1.2;
+    padding: 0;
+    cursor: pointer;
+  }
+
+  .mp-chev {
+    width: 14px;
+    height: 14px;
+    transition: transform var(--motion-base) var(--motion-ease);
+  }
+
+  .mp-price-col {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 90px;
+    text-align: right;
+  }
+
+  .mp-price {
+    color: var(--color-ink);
+    font-size: var(--font-size-h4);
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .mp-plan-details {
+    display: none;
+    padding-top: 15px;
+    padding-left: 39px;
+    animation: pricingMobileFade var(--motion-base) ease;
+  }
+
+  .mp-plan-row.is-open .mp-plan-details {
+    display: block;
+  }
+
+  .mp-plan-row.is-open .mp-chev {
+    transform: rotate(180deg);
+  }
+
+  .mp-feature-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .mp-feature-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--color-ink-soft);
+    font-size: var(--font-size-small);
+    line-height: 1.4;
+  }
+
+  .mp-feature-list li > span[aria-hidden="true"] {
+    color: var(--color-brand);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 3px;
+  }
+
+  .mp-feature-list li.mp-cat-title {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: var(--color-ink);
+    font-size: var(--font-size-caption);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .mp-feature-list li.mp-highlight-cat {
+    color: var(--color-brand-strong);
+  }
+
+  .mp-cta-wrapper {
+    padding: 20px 20px 0;
+  }
+
+  @media (max-width: 480px) {
+    .billing-toggle-option {
+      padding-inline: 18px;
+      font-size: var(--font-size-small);
+    }
+
+    .billing-badge {
+      margin-left: 5px;
+      padding: 3px 7px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pricing-shine-feature > span:nth-child(2) {
+      animation: none;
+    }
+
+    .mp-chev,
+    .mp-radio-dot {
+      transition: none;
+    }
+
+    .mp-plan-details {
+      animation: none;
+    }
+  }
+
+  @keyframes pricingMobileFade {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes pricingFeatureShine {
+    0% {
+      background-position: 150% 0;
+    }
+
+    100% {
+      background-position: -150% 0;
+    }
+  }
+</style>

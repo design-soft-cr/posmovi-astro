@@ -1,0 +1,27 @@
+---
+import Hero from "@components/reportes-utilidades/Hero.astro";
+import Reportes from "@components/sections/Reportes.astro";
+import DetailedReports from "@components/reportes-utilidades/DetailedReports.astro";
+import CierreCajaFeature from "@components/reportes-utilidades/CierreCajaFeature.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software de Reportes y Utilidades | Posmovi";
+const description =
+  "Software de reportes y utilidades para revisar ventas, cierres de caja, movimientos, utilidades y resultados del negocio desde una sola plataforma.";
+const keywords =
+  "software de reportes, software de reportes de ventas, reportes de utilidades, cierre de caja, dashboard de negocio, reportes para negocios";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="/reportes-y-utilidades/"
+>
+  <Hero />
+  <Reportes />
+  <DetailedReports />
+  <CierreCajaFeature />
+  <DescargaApp />
+</MainLayout>

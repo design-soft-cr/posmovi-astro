@@ -1,0 +1,140 @@
+---
+const fallbackRate = 452.53;
+const plans = [
+  { name: "Básico", usd: 45 },
+  { name: "Pro", usd: 65 },
+  { name: "Premium", usd: 80 }
+];
+
+const crcFormatter = new Intl.NumberFormat("es-CR", {
+  style: "currency",
+  currency: "CRC",
+  maximumFractionDigits: 0
+});
+---
+
+<section class="card card-featured mx-auto mt-10 max-w-5xl p-6 sm:p-8" data-crc-pricing data-fallback-rate={fallbackRate} aria-labelledby="precios-colones-title">
+  <div class="max-w-3xl">
+    <p class="eyebrow">Precios para Costa Rica</p>
+    <h2 id="precios-colones-title" class="sub-heading mt-3">Planes de POSMOVI en colones</h2>
+    <p class="body-text mt-3">Equivalentes aproximados calculados con la tasa USD/CRC más reciente disponible.</p>
+  </div>
+
+  <div class="mt-7 grid gap-4 sm:grid-cols-3">
+    {plans.map((plan) => (
+      <article class="card p-5">
+        <p class="small-text weight-strong">Plan {plan.name}</p>
+        <p class="small-heading mt-2" data-crc-amount data-usd={plan.usd} aria-live="polite">
+          {crcFormatter.format(plan.usd * fallbackRate)}
+        </p>
+        <p class="small-text tone-brand mt-1 weight-strong">USD {plan.usd} al mes</p>
+      </article>
+    ))}
+  </div>
+
+  <p class="caption-text tone-muted mt-5" data-crc-rate-status aria-live="polite">
+    Conversión de referencia: ₡{fallbackRate.toLocaleString("es-CR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} por USD. El cobro base continúa expresado en dólares y el monto final en colones puede variar según la entidad de pago.
+  </p>
+</section>
+
+<script>
+  interface ExchangeRatePayload {
+    result?: string;
+    rates?: { CRC?: number };
+    time_last_update_unix?: number;
+  }
+
+  interface CachedRate {
+    rate: number;
+    updatedAt: number;
+    savedAt: number;
+  }
+
+  const RATE_ENDPOINT = "https://open.er-api.com/v6/latest/USD";
+  const RATE_CACHE_KEY = "posmovi-usd-crc-rate-v1";
+  const CACHE_DURATION = 12 * 60 * 60 * 1000;
+
+  const formatCrc = (value: number) =>
+    new Intl.NumberFormat("es-CR", {
+      style: "currency",
+      currency: "CRC",
+      maximumFractionDigits: 0
+    }).format(value);
+
+  const formatRate = (value: number) =>
+    value.toLocaleString("es-CR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  const formatDate = (timestamp: number) =>
+    new Intl.DateTimeFormat("es-CR", { dateStyle: "long" }).format(new Date(timestamp));
+
+  const readCachedRate = (): CachedRate | null => {
+    try {
+      const cached = localStorage.getItem(RATE_CACHE_KEY);
+      if (!cached) return null;
+      const parsed = JSON.parse(cached) as CachedRate;
+      if (!Number.isFinite(parsed.rate) || !Number.isFinite(parsed.savedAt)) return null;
+      return parsed;
+    } catch {
+      return null;
+    }
+  };
+
+  const saveCachedRate = (rate: CachedRate) => {
+    try {
+      localStorage.setItem(RATE_CACHE_KEY, JSON.stringify(rate));
+    } catch {
+      // La conversión continúa con el valor disponible aunque el navegador bloquee el almacenamiento.
+    }
+  };
+
+  const renderRate = (root: HTMLElement, rate: number, updatedAt?: number) => {
+    root.querySelectorAll<HTMLElement>("[data-crc-amount]").forEach((element) => {
+      const usd = Number(element.dataset.usd);
+      if (Number.isFinite(usd)) element.textContent = formatCrc(usd * rate);
+    });
+
+    const status = root.querySelector<HTMLElement>("[data-crc-rate-status]");
+    if (status) {
+      const dateText = updatedAt ? `, actualizada el ${formatDate(updatedAt)}` : "";
+      status.textContent = `Conversión aproximada con una tasa de ₡${formatRate(rate)} por USD${dateText}. El cobro base continúa expresado en dólares y el monto final en colones puede variar según la entidad de pago.`;
+    }
+  };
+
+  const initCrcPricing = async () => {
+    const roots = document.querySelectorAll<HTMLElement>("[data-crc-pricing]");
+    if (!roots.length) return;
+
+    const cached = readCachedRate();
+    if (cached) roots.forEach((root) => renderRate(root, cached.rate, cached.updatedAt));
+    if (cached && Date.now() - cached.savedAt < CACHE_DURATION) return;
+
+    try {
+      const response = await fetch(RATE_ENDPOINT, { headers: { Accept: "application/json" } });
+      if (!response.ok) throw new Error("No se pudo consultar el tipo de cambio");
+      const data = (await response.json()) as ExchangeRatePayload;
+      const rate = data.rates?.CRC;
+      if (!Number.isFinite(rate)) throw new Error("La respuesta no contiene una tasa CRC válida");
+
+      const updatedAt = data.time_last_update_unix
+        ? data.time_last_update_unix * 1000
+        : Date.now();
+      const freshRate = { rate: rate as number, updatedAt, savedAt: Date.now() };
+      saveCachedRate(freshRate);
+      roots.forEach((root) => renderRate(root, freshRate.rate, freshRate.updatedAt));
+    } catch {
+      if (!cached) {
+        roots.forEach((root) => {
+          const fallbackRate = Number(root.dataset.fallbackRate);
+          if (Number.isFinite(fallbackRate)) renderRate(root, fallbackRate);
+        });
+      }
+    }
+  };
+
+  document.addEventListener("astro:page-load", initCrcPricing);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCrcPricing, { once: true });
+  } else {
+    initCrcPricing();
+  }
+</script>

@@ -1,0 +1,33 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import PricingPlans from "../components/sections/PricingPlans.astro";
+import PricingComparison from "../components/sections/PricingComparison.astro";
+
+const pricingStructuredData = {
+  "@context": "https://schema.org",
+  "@type": "OfferCatalog",
+  name: "Planes de Posmovi",
+  url: "https://posmovi.com/precios/",
+  itemListElement: [
+    { "@type": "Offer", name: "Plan Básico Posmovi", url: "https://posmovi.com/checkout/?plan=basico" },
+    { "@type": "Offer", name: "Plan Pro Posmovi", url: "https://posmovi.com/checkout/?plan=pro" },
+    { "@type": "Offer", name: "Plan Premium Posmovi", url: "https://posmovi.com/checkout/?plan=premium" }
+  ]
+};
+---
+
+<MainLayout
+  theme="light"
+  title="Precios de software POS para negocios | Posmovi"
+  description="Consulta los precios de Posmovi y compara planes de software POS con ventas, inventario, facturación electrónica, reportes y gestión de negocios."
+  keywords="precios software POS, planes Posmovi, precio sistema POS, precio software punto de venta, planes software para negocios, precios software para negocios"
+  canonical="/precios/"
+  breadcrumbs={[
+    { name: "Inicio", item: "/" },
+    { name: "Precios", item: "/precios/" }
+  ]}
+  structuredData={pricingStructuredData}
+>
+  <PricingPlans />
+  <PricingComparison />
+</MainLayout>

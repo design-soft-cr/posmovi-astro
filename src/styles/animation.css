@@ -1,0 +1,56 @@
+.animate-block {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition:
+    opacity 0.8s cubic-bezier(0.2, 0.65, 0.3, 0.9),
+    transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 0.9);
+  transition-delay: var(--base-delay, 0ms);
+  will-change: transform, opacity;
+}
+
+.animate-block.is-visible {
+  opacity: 1;
+  transform: translateX(0);
+  will-change: auto;
+}
+
+.reveal-word {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition-delay: calc(var(--base-delay, 0ms) + (var(--word-index) * 25ms));
+  will-change: transform, opacity;
+}
+
+.animate-text.is-visible .reveal-word {
+  opacity: 1;
+  transform: translateY(0);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-block, .reveal-word {
+    transition: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .animate-block {
+    transform: translateY(18px);
+    transition:
+      opacity 0.55s cubic-bezier(0.2, 0.65, 0.3, 0.9),
+      transform 0.55s cubic-bezier(0.2, 0.65, 0.3, 0.9);
+  }
+
+  .reveal-word {
+    transform: translateY(14px);
+    transition:
+      opacity 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+      transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+}

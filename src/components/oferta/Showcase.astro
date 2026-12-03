@@ -1,0 +1,547 @@
+---
+import showcaseBannerImg from "@images/oferta/Banner-PM.webp";
+import showcaseCardImg from "@images/oferta/Posmovi-banner-e1755125953657.webp";
+import inventoryMainImg from "@images/oferta/Control-de-inventario-POSMOVI.webp";
+import inventoryAltImg from "@images/oferta/INENTARIO_POSMOVI.webp";
+import posTabletImg from "@images/oferta/Banner-Posmovi-Punto-venta-tablet.webp";
+import ruteoMainImg from "@images/oferta/Ruteo_POSMOVI.webp";
+import ruteoAltImg from "@images/oferta/Ruteo-Posmovi-scaled.webp";
+import posVideoMain from "@videos/POSMOVI-El-Mejor-Sistema-POS-para-Controlar-Ventas-e-Inventario.mp4";
+import posVideoSecondary from "@videos/Sistema-de-Facturacion-e-Inventario-Punto-de-Venta-POS-desde-tu-App-Movil-_-Posmovi.mp4";
+import feVideoMain from "@videos/FACTURA-ELECTRONICA-EN-COSTA-RICA-–-NUEVA-VERSION-4.4.mp4";
+import feVideoSecondary from "@videos/NUEVA-VERSION-FACTURA-ELECTRONICA-4.4-IMPLEMENTADA-EN-LAS-APPS.mp4";
+
+const sections = [
+  {
+    number: "01",
+    title: "Punto de Venta",
+    text: "Gestióna ventas, inventarios y clientes desde cualquier dispositivo con rapidez.",
+    items: [
+      { type: "video", src: posVideoMain, poster: showcaseBannerImg.src, alt: "Demo del sistema POS de Posmovi" },
+      { type: "video", src: posVideoSecondary, poster: posTabletImg.src, alt: "Demo móvil del sistema POS de Posmovi" },
+      { type: "image", src: posTabletImg.src, alt: "Punto de venta Posmovi en tablet" }
+    ]
+  },
+  {
+    number: "02",
+    title: "Facturación Electrónica",
+    text: "Emite facturas y tiquetes electrónicos autorizados por Hacienda automáticamente.",
+    items: [
+      { type: "video", src: feVideoMain, poster: showcaseBannerImg.src, alt: "Demo de facturación electrónica Posmovi versión 4.4" },
+      { type: "video", src: feVideoSecondary, poster: posTabletImg.src, alt: "Facturación electrónica Posmovi en apps" }
+    ]
+  },
+  {
+    number: "03",
+    title: "Inventario",
+    text: "Controla el stock en tiempo real, gestióna múltiples bodegas y optimiza la reposición.",
+    items: [
+      { type: "image", src: inventoryMainImg.src, alt: "Control de inventario Posmovi" },
+      { type: "image", src: inventoryAltImg.src, alt: "Gestión de inventario Posmovi" }
+    ]
+  },
+  {
+    number: "04",
+    title: "Sistema de Rutas y Logística",
+    text: "Maximiza la eficiencia de tus entregas con rutas inteligentes y mejor visibilidad operativa.",
+    items: [
+      { type: "image", src: ruteoMainImg.src, alt: "Sistema de ruteo Posmovi" },
+      { type: "image", src: ruteoAltImg.src, alt: "Logística y entregas con Posmovi" }
+    ]
+  }
+];
+---
+
+<section id="oferta-showcase" class="section-container">
+  <div class="main-layout">
+    <aside class="student-card-wrapper">
+      <div>
+        <div class="student-card">
+          <div class="card-image-container" style="cursor: default;">
+            <img
+              src={showcaseCardImg.src}
+              alt="Sistema POS Posmovi"
+              class="card-image"
+              loading="lazy"
+              decoding="async"
+            />
+            <div class="image-overlay"></div>
+          </div>
+          <div class="card-content">
+            <span class="card-career-span text-gradient-celeste">Soluciónes para tu Negocio</span>
+            <h2 class="card-title">Optimiza tu negocio y dispara tus ventas</h2>
+            <a href="https://demo.posmovi.com/demo/demoHome" target="_blank" rel="noopener noreferrer" class="cta-button">
+              Prúebalo ahora gratis
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="main-content-header">
+        <h2>
+          Mira nuestras <span class="text-gradient-celeste">funcionalidades clave</span> diseñadas para tu negocio
+        </h2>
+      </header>
+
+      {sections.map((section) => (
+        <section class="grid-wrapper">
+          <div class="grid-header">
+            <div class="grid-title-group">
+              <h3>
+                <span class="text-gradient-celeste">{section.number}</span> · {section.title}
+              </h3>
+              <p>{section.text}</p>
+            </div>
+          </div>
+
+          <div class="cards-grid">
+            {section.items.map((item) => (
+              <article class="course-card">
+                <button
+                  type="button"
+                  class="course-thumbnail-container js-modal-trigger"
+                  data-media-type={item.type}
+                  data-media-src={item.src}
+                  data-media-poster={item.type === "video" ? item.poster : undefined}
+                  data-media-alt={item.alt}
+                  aria-label={`Abrir ${item.alt}`}
+                >
+                  {item.type === "video" ? (
+                    <video class="lazy-video" src={item.src} poster={item.poster} loop muted playsinline preload="metadata"></video>
+                  ) : (
+                    <img src={item.src} alt={item.alt} loading="lazy" decoding="async" />
+                  )}
+                </button>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+    </main>
+  </div>
+
+  <div id="oferta-media-modal" class="oferta-media-modal">
+    <button class="oferta-close-btn" type="button" aria-label="Cerrar modal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <div class="oferta-modal-content" id="oferta-modal-media-container"></div>
+  </div>
+</section>
+
+<style>
+  .section-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 80px 16px;
+    box-sizing: border-box;
+    background-color: #050505;
+    color: #eff3f8;
+    isolation: isolate;
+  }
+
+  .section-container::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 45px 45px;
+    content: "";
+    pointer-events: none;
+    mask: radial-gradient(circle at center, black 40%, transparent 100%);
+    -webkit-mask: radial-gradient(circle at center, black 40%, transparent 100%);
+  }
+
+  .main-layout {
+    position: relative;
+    display: grid;
+    width: 100%;
+    max-width: 1200px;
+    grid-template-columns: 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .main-layout {
+      grid-template-columns: 340px 1fr;
+      gap: 48px;
+    }
+  }
+
+  .main-layout > main {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .student-card-wrapper {
+    position: relative;
+    height: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    .student-card-wrapper > div {
+      position: sticky;
+      top: 40px;
+      transition: all 0.3s ease;
+    }
+  }
+
+  .student-card {
+    overflow: hidden;
+    border: 1px solid #333333;
+    border-radius: 16px;
+    background-color: #1e1e1e;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-image-container {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .card-image-container {
+      height: 300px;
+    }
+  }
+
+  .card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(30, 30, 30, 0.6), transparent);
+  }
+
+  .card-content {
+    position: relative;
+    padding: 24px;
+  }
+
+  .text-gradient-celeste {
+    display: inline-block;
+    background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: #38bdf8;
+  }
+
+  .card-career-span {
+    display: block;
+    margin-bottom: 8px;
+    text-align: left;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    margin-bottom: 16px;
+    color: #ffffff !important;
+    text-align: left;
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .cta-button {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #38bdf8 0%, #0ea5e9 100%);
+    padding: 14px 20px;
+    color: #ffffff !important;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .cta-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+    box-shadow: 0 10px 15px -3px rgba(56, 189, 248, 0.4);
+  }
+
+  .main-content-header {
+    margin-bottom: 40px;
+  }
+
+  .main-content-header h2 {
+    color: #ffffff !important;
+    text-align: left;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  @media (min-width: 768px) {
+    .main-content-header h2 {
+      font-size: 2.25rem;
+    }
+  }
+
+  .grid-wrapper {
+    position: relative;
+    margin-bottom: 48px;
+  }
+
+  .grid-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+    padding: 0 4px;
+  }
+
+  .grid-title-group h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ffffff !important;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .grid-title-group span {
+    font-family: monospace;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .grid-title-group p {
+    margin-top: 4px;
+    color: #9ca3af;
+    text-align: left;
+    font-size: 0.875rem;
+  }
+
+  .cards-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 24px;
+    padding-bottom: 20px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cards-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .course-card {
+    width: 320px;
+    min-width: 280px;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    overflow: hidden;
+    border: 1px solid #333333;
+    border-radius: 12px;
+    background-color: #1e1e1e;
+    cursor: pointer;
+    transition: border-color 0.3s ease;
+  }
+
+  @media (min-width: 768px) {
+    .course-card {
+      width: 360px;
+    }
+  }
+
+  .course-card:hover {
+    border-color: #38bdf8;
+  }
+
+  .course-thumbnail-container {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    text-align: left;
+  }
+
+  .course-thumbnail-container img,
+  .course-thumbnail-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .course-card:hover .course-thumbnail-container img,
+  .course-card:hover .course-thumbnail-container video {
+    transform: scale(1.05);
+  }
+
+  .oferta-media-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s;
+  }
+
+  .oferta-media-modal.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .oferta-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 100001;
+    display: flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+  }
+
+  .oferta-close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .oferta-modal-content {
+    display: flex;
+    width: 90%;
+    max-width: 1000px;
+    height: auto;
+    max-height: 85vh;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .oferta-modal-content img,
+  .oferta-modal-content video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  }
+</style>
+
+<script>
+  const initOfertaShowcase = () => {
+    const section = document.getElementById("oferta-showcase");
+    if (!section || section.dataset.ofertaShowcaseBound === "true") return;
+    section.dataset.ofertaShowcaseBound = "true";
+
+    const lazyVideos = section.querySelectorAll<HTMLVideoElement>(".lazy-video");
+    const modal = document.getElementById("oferta-media-modal");
+    const modalContainer = document.getElementById("oferta-modal-media-container");
+    const closeBtn = modal?.querySelector(".oferta-close-btn");
+    const controller = new AbortController();
+    let videoObserver: IntersectionObserver | null = null;
+
+    if ("IntersectionObserver" in window) {
+      videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const video = entry.target;
+          if (!(video instanceof HTMLVideoElement)) return;
+          if (entry.isIntersecting) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      lazyVideos.forEach((video) => videoObserver?.observe(video));
+    }
+
+    const openModal = (type: string, source: string, poster = "", alt = "") => {
+      if (!modal || !modalContainer || !source) return;
+      modalContainer.innerHTML = "";
+
+      if (type === "video") {
+        modalContainer.innerHTML = `<video controls autoplay playsinline poster="${poster}" class="max-h-[85vh] w-full rounded-[12px]"><source src="${source}" type="video/mp4"></video>`;
+      } else {
+        modalContainer.innerHTML = `<img src="${source}" alt="${alt}" class="max-h-[85vh] w-full rounded-[12px]">`;
+      }
+
+      modal.classList.add("active");
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeModal = () => {
+      if (!modal || !modalContainer) return;
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+      window.setTimeout(() => {
+        modalContainer.innerHTML = "";
+      }, 300);
+    };
+
+    section.querySelectorAll(".js-modal-trigger").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        if (!(trigger instanceof HTMLElement)) return;
+        const type = trigger.dataset.mediaType ?? "image";
+        const src = trigger.dataset.mediaSrc ?? "";
+        const poster = trigger.dataset.mediaPoster ?? "";
+        const alt = trigger.dataset.mediaAlt ?? "";
+        openModal(type, src, poster, alt);
+      }, { signal: controller.signal });
+    });
+
+    closeBtn?.addEventListener("click", closeModal, { signal: controller.signal });
+    modal?.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    }, { signal: controller.signal });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal?.classList.contains("active")) {
+        closeModal();
+      }
+    }, { signal: controller.signal });
+
+    document.addEventListener("astro:before-swap", () => {
+      controller.abort();
+      videoObserver?.disconnect();
+    }, { once: true });
+  };
+
+  document.addEventListener("astro:page-load", initOfertaShowcase);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initOfertaShowcase, { once: true });
+  } else {
+    initOfertaShowcase();
+  }
+</script>

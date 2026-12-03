@@ -1,0 +1,32 @@
+---
+import { Picture } from "astro:assets";
+import inventarioImg from "@images/Barberia/Inventario-Barberia.webp";
+import tiendaImg from "@images/Barberia/TiendaLinea-Barberia.webp";
+---
+
+<section class="overflow-hidden bg-black px-4 py-16 text-white sm:px-6 lg:py-24" aria-labelledby="funciones-barberia-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[.18em] text-cyan-300">Productos bajo control</p>
+        <h2 id="funciones-barberia-title" class="mt-4 text-3xl font-black leading-tight sm:text-4xl">Inventario para productos de barbería</h2>
+        <p class="mt-5 text-lg leading-8 text-slate-300">Controla existencias y movimientos de los artículos que vendes o utilizas en el negocio. Cada venta registrada ayuda a mantener información más clara sobre el stock disponible.</p>
+        <ul class="mt-6 space-y-3 text-slate-200">
+          <li>• Consulta de productos y existencias.</li>
+          <li>• Registro de entradas, salidas y movimientos.</li>
+          <li>• Información conectada con ventas y reportes.</li>
+        </ul>
+      </div>
+      <Picture src={inventarioImg} alt="Inventario de productos para barberías en POSMOVI" formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 828, 1080, 1440]} sizes="(min-width:1024px) 50vw, 100vw" quality={78} class="w-full rounded-3xl border border-white/10 shadow-2xl shadow-black/40" />
+    </div>
+
+    <div class="mt-20 grid items-center gap-10 lg:grid-cols-2">
+      <Picture src={tiendaImg} alt="Tienda en línea para vender productos de barbería" formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 828, 1080, 1440]} sizes="(min-width:1024px) 50vw, 100vw" quality={78} class="w-full rounded-3xl border border-white/10 bg-white p-3 shadow-2xl shadow-black/40 lg:order-1" />
+      <div class="lg:order-2">
+        <p class="text-sm font-bold uppercase tracking-[.18em] text-cyan-300">Más canales de venta</p>
+        <h2 class="mt-4 text-3xl font-black leading-tight sm:text-4xl">Una tienda en línea conectada con tu catálogo</h2>
+        <p class="mt-5 text-lg leading-8 text-slate-300">Presenta productos en computadora, tablet y celular para complementar las ventas realizadas en la barbería. La tienda en línea forma parte del ecosistema comercial de POSMOVI.</p>
+      </div>
+    </div>
+  </div>
+</section>

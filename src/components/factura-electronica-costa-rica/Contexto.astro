@@ -1,0 +1,55 @@
+---
+import { Picture } from "astro:assets";
+import documentoImg from "@images/facturacion-electronica-4.4/comprobantes-02-documento.png";
+
+const solutions = [
+  "Una sola venta actualiza caja e inventario.",
+  "El producto conserva su información CAByS e impuestos.",
+  "El comprobante y su estado quedan disponibles para seguimiento."
+];
+---
+
+<section class="relative isolate overflow-hidden bg-black py-14 text-white sm:py-16 lg:py-20" aria-labelledby="factura-electronica-costa-rica-contexto-title">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_14%_18%,rgba(34,211,238,0.1),transparent_30%),linear-gradient(180deg,#000_0%,#020617_100%)]"></div>
+  <div class="container mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:gap-14">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-rose-300">El problema</p>
+        <h2 id="factura-electronica-costa-rica-contexto-title" class="mt-4 text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[3rem]">
+          Facturar no debería separar tu negocio
+        </h2>
+        <p class="mt-5 text-base leading-7 text-slate-300 sm:text-lg">
+          Registrar la venta, actualizar inventario y revisar Hacienda en herramientas distintas multiplica pasos y errores. POSMOVI conecta ese proceso en una sola operación.
+        </p>
+
+        <ul class="mt-7 grid list-none gap-3">
+          {solutions.map((solution) => (
+            <li class="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.045] px-4 py-3.5 text-sm leading-6 text-slate-200 sm:text-base">
+              <span class="mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-cyan-300/15 text-xs font-black text-cyan-200" aria-hidden="true">✓</span>
+              <span>{solution}</span>
+            </li>
+          ))}
+        </ul>
+
+        <a href="/software-facturacion-electronica/" class="mt-7 inline-flex font-bold text-cyan-300 underline decoration-cyan-300/60 underline-offset-4 transition hover:text-cyan-100">Conoce el software de facturación electrónica para negocios</a>
+      </div>
+
+      <figure class="relative overflow-hidden rounded-3xl border border-white/10 bg-slate-950 p-2 shadow-[0_28px_80px_rgba(0,0,0,0.45)] sm:p-3">
+        <Picture
+          src={documentoImg}
+          alt="Documento de venta en POSMOVI con productos, códigos CAByS e impuestos"
+          formats={["avif", "webp"]}
+          fallbackFormat="webp"
+          widths={[640, 828, 1080, 1280]}
+          sizes="(min-width: 1024px) 55vw, 100vw"
+          quality={78}
+          loading="lazy"
+          class="h-auto w-full rounded-2xl"
+        />
+        <figcaption class="absolute inset-x-5 bottom-5 rounded-xl border border-white/10 bg-black/75 px-4 py-3 text-sm font-semibold text-slate-100 backdrop-blur-md sm:inset-x-auto sm:left-6 sm:max-w-sm">
+          Productos, CAByS, impuestos y total dentro del mismo documento.
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

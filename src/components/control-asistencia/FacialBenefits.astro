@@ -1,0 +1,396 @@
+---
+const benefitItems = [
+  {
+    text: "Registro de asistencia instantaneo en menos de 1 segundo.",
+    colorClass: "ca-benefit-cyan",
+    icon: `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209 241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z"/></svg>`
+  },
+  {
+    text: "Registro agil: agrega personal con una sola foto.",
+    colorClass: "ca-benefit-sky",
+    icon: `<svg viewBox="0 0 640 512" aria-hidden="true"><path d="M96 128a128 128 0 1 1 256 0A128 128 0 1 1 96 128zM0 482.3C0 383.8 79.8 304 178.3 304h91.4C368.2 304 448 383.8 448 482.3c0 16.4-13.3 29.7-29.7 29.7H29.7C13.3 512 0 498.7 0 482.3zM609.3 512H471.4c5.4-9.4 8.6-20.3 8.6-32v-8c0-60.7-27.1-115.2-69.8-151.8c2.4-.1 4.7-.2 7.1-.2h61.4C567.8 320 640 392.2 640 481.3c0 17-13.8 30.7-30.7 30.7zM432 256c-31 0-59-12.6-79.3-32.9C372.4 196.5 384 163.6 384 128c0-26.8-6.6-52.1-18.3-74.3C384.3 40.1 407.2 32 432 32c61.9 0 112 50.1 112 112s-50.1 112-112 112z"/></svg>`
+  },
+  {
+    text: "Seguridad total ante fraudes por códigos o carnets.",
+    colorClass: "ca-benefit-blue",
+    icon: `<svg viewBox="0 0 576 512" aria-hidden="true"><path d="M0 64C0 28.7 28.7 0 64 0H224V128c0 17.7 14.3 32 32 32H384V299.6l-94.7 94.7c-8.2 8.2-14 18.5-16.8 29.7l-15 60.1c-2.3 9.4-1.8 19 1.4 27.8H64c-35.3 0-64-28.7-64-64V64zm384 64H256V0L384 64zM549.8 235.7l14.4 14.4c15.6 15.6 15.6 40.9 0 56.6l-29.4 29.4-71-71 29.4-29.4c15.6-15.6 40.9-15.6 56.6 0zM311.9 417 441.1 287.8l71 71L382.9 487.9c-4.1 4.1-8.9 7-14.2 8.5l-60.1 15c-5.9 1.5-11.9-1.5-13.4-7.4l-15-60.1c-1.5-5.9-4.2-11.1-7.3-15.8z"/></svg>`
+  },
+  {
+    text: "Infalible ante huellas desgastadas o ilegibles.",
+    colorClass: "ca-benefit-indigo",
+    icon: `<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M288 32c0-17.7-14.3-32-32-32s-32 14.3-32 32V240c0 8.8-7.2 16-16 16s-16-7.2-16-16V64c0-17.7-14.3-32-32-32s-32 14.3-32 32V336c0 1.5 0 3.1 .1 4.6L67.6 283c-16-15.2-41.3-14.6-56.6 1.4s-14.6 41.3 1.4 56.6L124.8 448c43.1 41.1 100.4 64 160 64H309.3c97.4 0 176.7-79.3 176.7-176.7V192c0-17.7-14.3-32-32-32s-32 14.3-32 32V240c0 8.8-7.2 16-16 16s-16-7.2-16-16V128c0-17.7-14.3-32-32-32s-32 14.3-32 32V240c0 8.8-7.2 16-16 16s-16-7.2-16-16V32z"/></svg>`
+  }
+];
+---
+
+<section id="ventajas-rf-section" class="ca-benefits-section" aria-labelledby="ventajas-rf-title">
+  <div class="ca-benefits-glow ca-benefits-glow-left"></div>
+  <div class="ca-benefits-glow ca-benefits-glow-right"></div>
+  <div class="ca-benefits-container">
+    <div class="ca-benefits-header">
+      <h2 id="ventajas-rf-title" class="ca-benefits-title">
+        Ventajas estrategicas del <span class="ca-benefits-gradient">reconocimiento facial</span>
+      </h2>
+    </div>
+
+    <div class="ca-benefits-desktop-view">
+      <div class="ca-benefits-line-bg">
+        <div class="ca-benefits-line-fill" data-benefits-line></div>
+      </div>
+
+      <div class="ca-benefits-grid">
+        {benefitItems.map((item) => (
+          <article class="ca-benefits-item">
+            <div class:list={["ca-benefits-icon-box", item.colorClass]} data-benefits-step>
+              <div class="ca-benefits-icon-svg [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={item.icon}></div>
+            </div>
+            <p class="ca-benefits-text">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="ca-benefits-mobile-view">
+      {benefitItems.map((item) => (
+        <article class="ca-benefits-mobile-card">
+          <div class:list={["ca-benefits-mobile-icon", item.colorClass, "[&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current"]} set:html={item.icon}></div>
+          <div class="ca-benefits-mobile-info">
+            <p>{item.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const initFacialBenefits = () => {
+    const section = document.getElementById("ventajas-rf-section");
+    if (!section || section.dataset.bound === "true") return;
+
+    const lineFill = section.querySelector<HTMLElement>("[data-benefits-line]");
+    const steps = Array.from(section.querySelectorAll<HTMLElement>("[data-benefits-step]"));
+    if (!lineFill || steps.length === 0) return;
+
+    section.dataset.bound = "true";
+
+    let animationInterval: number | undefined;
+    const duration = 6000;
+    const pauseDuration = 10000;
+
+    const resetAnimation = () => {
+      lineFill.style.transition = "none";
+      lineFill.style.width = "0%";
+      steps.forEach((step) => {
+        step.classList.remove("active");
+        step.style.transition = "none";
+      });
+
+      void lineFill.offsetWidth;
+
+      window.setTimeout(() => {
+        lineFill.style.transition = `width ${duration}ms linear`;
+        steps.forEach((step) => {
+          step.style.transition = "all 0.5s ease";
+        });
+        runSequence();
+      }, 50);
+    };
+
+    const runSequence = () => {
+      if (window.innerWidth >= 1024) {
+        lineFill.style.width = "100%";
+      }
+
+      steps.forEach((step, index) => {
+        const delay = (duration / (steps.length - 1)) * index;
+        window.setTimeout(() => {
+          step.classList.add("active");
+        }, delay);
+      });
+    };
+
+    const startLoop = () => {
+      runSequence();
+      animationInterval = window.setInterval(resetAnimation, pauseDuration);
+    };
+
+    const stopLoop = () => {
+      window.clearInterval(animationInterval);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          startLoop();
+        } else {
+          stopLoop();
+          lineFill.style.transition = "none";
+          lineFill.style.width = "0%";
+          steps.forEach((step) => step.classList.remove("active"));
+        }
+      });
+    }, { threshold: 0.2 });
+
+    observer.observe(section);
+    document.addEventListener("astro:before-swap", () => {
+      stopLoop();
+      observer.disconnect();
+      section.dataset.bound = "false";
+    }, { once: true });
+  };
+
+  document.addEventListener("astro:page-load", initFacialBenefits);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFacialBenefits);
+  } else {
+    initFacialBenefits();
+  }
+</script>
+
+<style>
+  .ca-benefits-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    background: #000;
+    color: #fff;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+
+  .ca-benefits-glow {
+    position: absolute;
+    z-index: 0;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+
+  .ca-benefits-glow-left {
+    left: 6%;
+    top: 42%;
+    width: 210px;
+    height: 210px;
+    transform: translateY(-50%);
+    background: rgba(34, 211, 238, 0.1);
+    filter: blur(90px);
+  }
+
+  .ca-benefits-glow-right {
+    right: 7%;
+    top: 58%;
+    width: 240px;
+    height: 240px;
+    transform: translateY(-50%);
+    background: rgba(14, 165, 233, 0.1);
+    filter: blur(95px);
+  }
+
+  .ca-benefits-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ca-benefits-header {
+    margin-top: 0;
+    margin-bottom: 2.5rem;
+    text-align: center;
+  }
+
+  .ca-benefits-title {
+    margin: 0;
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .ca-benefits-gradient {
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ca-benefits-desktop-view {
+    display: none;
+    position: relative;
+  }
+
+  .ca-benefits-line-bg {
+    position: absolute;
+    top: 24px;
+    left: 12.5%;
+    width: 75%;
+    height: 1px;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+  }
+
+  .ca-benefits-line-fill {
+    height: 100%;
+    width: 0%;
+    background: #38bdf8;
+    transition: width 6s linear;
+  }
+
+  .ca-benefits-grid {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .ca-benefits-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .ca-benefits-icon-box {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 15px;
+    padding: 0 15px;
+    background: transparent;
+    filter: grayscale(100%);
+    transform: scale(1);
+    transition: all 0.5s ease;
+  }
+
+  .ca-benefits-icon-box .ca-benefits-icon-svg {
+    opacity: 0.4;
+    transition: all 0.5s ease;
+  }
+
+  .ca-benefits-icon-box.active {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+  }
+
+  .ca-benefits-icon-box.active .ca-benefits-icon-svg {
+    opacity: 1;
+  }
+
+  .ca-benefits-icon-svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  .ca-benefit-cyan {
+    color: #22d3ee;
+  }
+
+  .ca-benefit-sky {
+    color: #38bdf8;
+  }
+
+  .ca-benefit-blue {
+    color: #60a5fa;
+  }
+
+  .ca-benefit-indigo {
+    color: #818cf8;
+  }
+
+  .ca-benefits-text {
+    max-width: 220px;
+    margin: 0;
+    color: #e5e7eb;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .ca-benefits-mobile-view {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 500px;
+    margin: 0 auto;
+  }
+
+  .ca-benefits-mobile-card {
+    display: flex;
+    align-items: center;
+    text-align: left;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.82);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+  }
+
+  .ca-benefits-mobile-card:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+    background-color: rgba(15, 23, 42, 0.94);
+  }
+
+  .ca-benefits-mobile-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    margin-right: 20px;
+  }
+
+  .ca-benefits-mobile-info p {
+    margin: 0;
+    color: #e5e7eb;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 1024px) {
+    .ca-benefits-header {
+      margin-bottom: 60px;
+    }
+
+    .ca-benefits-title {
+      font-size: 32px;
+    }
+
+    .ca-benefits-desktop-view {
+      display: block;
+    }
+
+    .ca-benefits-mobile-view {
+      display: none;
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .ca-benefits-container {
+      max-width: 1500px;
+    }
+
+    .ca-benefits-title {
+      font-size: 48px;
+    }
+
+    .ca-benefits-text {
+      max-width: 300px;
+      font-size: 18px;
+    }
+
+    .ca-benefits-icon-svg {
+      width: 64px;
+      height: 64px;
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+import { Picture } from "astro:assets";
+import reportesHeroImg from "@images/Reportes/Reportes-CierreCaja.webp";
+
+const heroFeatures = [
+  {
+    title: "Ventas y utilidades claras",
+    text: "Analiza ingresos, costos y cierres con datos listos para decidir mejor.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9m7 10V5m7 14v-7"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18"/></svg>`
+  },
+  {
+    title: "Cierres y control díario",
+    text: "Revisa caja, movimientos y comportamiento del negocio desde una sola vista.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7.75h16M6.5 4.75h11A1.75 1.75 0 0 1 19.25 6.5v11A1.75 1.75 0 0 1 17.5 19.25h-11A1.75 1.75 0 0 1 4.75 17.5v-11A1.75 1.75 0 0 1 6.5 4.75Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M8 14h3m5 0h.01"/></svg>`
+  },
+  {
+    title: "Reportes para crecer",
+    text: "Detecta productos, horarios y resultados que ayudan a mejorar la operación.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m4 16 4.5-4.5 3 3L20 6"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 6h5v5"/></svg>`
+  }
+];
+---
+
+<section class="relative isolate flex min-h-screen items-center overflow-hidden bg-black text-white" id="reportes-utilidades-hero" aria-labelledby="reportes-utilidades-title">
+  <Picture
+    src={reportesHeroImg}
+    alt="Dashboard de reportes y cierre de caja en Posmovi"
+    class="absolute inset-0 -z-30 h-full w-full object-cover"
+    formats={["avif", "webp"]}
+    fallbackFormat="webp"
+    loading="eager"
+    fetchpriority="high"
+    widths={[960, 1280, 1600, 1920]}
+    sizes="100vw"
+    quality={76}
+  />
+
+  <div class="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(0,0,0,0.46)_0%,rgba(0,0,0,0.64)_36%,rgba(0,0,0,0.82)_68%,rgba(0,0,0,0.94)_84%,#000_100%)]"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-28 bg-[linear-gradient(180deg,rgba(2,6,23,0)_0%,rgba(2,6,23,0.68)_52%,#020617_100%)] sm:h-36"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-[-1.75rem] -z-10 h-20 bg-[#000001] blur-[72px] sm:bottom-[-2.25rem] sm:h-24"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[22%] -z-10 h-40 w-40 rounded-full bg-cyan-400/10 blur-[95px] sm:h-56 sm:w-56"></div>
+  <div class="pointer-events-none absolute right-[8%] bottom-[14%] -z-10 h-48 w-48 rounded-full bg-sky-500/10 blur-[105px] sm:h-64 sm:w-64"></div>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl px-4 sm:px-6 md:px-12">
+    <div class="max-w-5xl text-left">
+      <p class="animate-block text-sm font-bold uppercase tracking-[0.18em] text-slate-200" style="--base-delay: 80ms;">Reportes para decisiones claras</p>
+      <h1 id="reportes-utilidades-title" class="animate-block mt-4 max-w-4xl text-2xl font-extrabold leading-tight text-white sm:text-[2.15rem] md:text-4xl lg:text-[3.3rem]" style="--base-delay: 120ms; text-wrap: balance;">
+        <span>Software de </span>
+        <span class="reportes-hero-accent inline-block">Reportes y Utilidades</span>
+      </h1>
+      <div class="animate-block mt-6 h-px w-full max-w-3xl bg-gradient-to-r from-white/85 via-white/35 to-transparent" style="--base-delay: 420ms;"></div>
+      <p class="animate-block mt-6 max-w-4xl text-base leading-7 text-slate-200 sm:text-lg" style="--base-delay: 520ms;">
+        Analiza ventas, cierres de caja, utilidades y comportamiento del negocio desde una vista más clara para tomar decisiones con menos intuicion y más datos.
+      </p>
+      <div class="mt-8 flex max-w-4xl flex-col items-start gap-3">
+        {heroFeatures.map((feature, index) => (
+          <article class="animate-block inline-flex max-w-full rounded-2xl border border-white/10 bg-black/28 px-4 py-4 backdrop-blur-sm sm:max-w-3xl" style={`--base-delay: ${620 + index * 80}ms;`}>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 h-5 w-5 shrink-0 text-cyan-300 [&>svg]:h-full [&>svg]:w-full" set:html={feature.icon}></span>
+              <div>
+                <p class="text-sm font-bold text-white sm:text-base">{feature.title}</p>
+                <p class="mt-1 text-sm leading-6 text-slate-200 sm:text-base">{feature.text}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+
+  const initReportesHero = () => {
+    initRevealAnimations();
+  };
+
+  document.addEventListener("astro:page-load", initReportesHero);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initReportesHero);
+  } else {
+    initReportesHero();
+  }
+</script>
+
+<style>
+  .reportes-hero-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 800;
+  }
+</style>

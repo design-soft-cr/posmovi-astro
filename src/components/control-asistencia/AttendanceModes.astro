@@ -1,0 +1,77 @@
+---
+import kioskVideo from "@videos/Posmovi-RRHH-Facial-.mp4";
+import faceIdVideo from "@videos/Posmovi-MarcadaRRHH-BiometricoFaceID.mp4";
+
+const attendanceModes = [
+  {
+    title: "Modo Kiosco",
+    text: "Ideal para personal operativo y estaciones fijas.",
+    video: kioskVideo,
+    icon: `<svg viewBox="0 0 81 81" aria-hidden="true"><path d="m49.5 50.6v-21.2c0-1.7-1.4-3.1-3.1-3.1H35.1c-1.7 0-3.1 1.4-3.1 3.1v21.2c0 1.7 1.4 3.1 3.1 3.1h11.2c1.8 0 3.2-1.4 3.2-3.1Zm-2.5.6H34.5V28.7h2l.9 1.8c.2.4.6.7 1.1.7h4.3c.5 0 .9-.3 1.1-.7l.9-1.8H47v22.5Z"></path></svg>`
+  },
+  {
+    title: "Registro Biometrico",
+    text: "Maxima seguridad con reconocimiento facial y Face ID.",
+    video: faceIdVideo,
+    icon: `<svg viewBox="0 0 81 81" aria-hidden="true"><path d="m49.5 50.6v-21.2c0-1.7-1.4-3.1-3.1-3.1H35.1c-1.7 0-3.1 1.4-3.1 3.1v21.2c0 1.7 1.4 3.1 3.1 3.1h11.2c1.8 0 3.2-1.4 3.2-3.1Zm-2.5.6H34.5V28.7h2l.9 1.8c.2.4.6.7 1.1.7h4.3c.5 0 .9-.3 1.1-.7l.9-1.8H47v22.5Z"></path></svg>`
+  }
+];
+---
+
+<section class="relative isolate overflow-hidden bg-black px-5 py-10 text-white sm:px-6 lg:px-10" id="gestion-asistencia-section" aria-labelledby="gestion-asistencia-title">
+  <div class="absolute inset-0 -z-20 bg-[linear-gradient(rgba(14,165,233,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(14,165,233,0.08)_1px,transparent_1px)] bg-[size:50px_50px] opacity-20"></div>
+
+  <div class="mx-auto w-full max-w-7xl">
+    <div class="mb-14 text-center">
+      <p class="animate-block text-sm font-bold uppercase tracking-[0.05em] text-cyan-300" style="--base-delay: 80ms;">Gestión de asistencia</p>
+      <h2 id="gestion-asistencia-title" class="mt-2 text-3xl font-black leading-tight text-white sm:text-[2.65rem]" style="text-wrap: balance;">
+        <span class="animate-text" style="--base-delay: 140ms;">2 maneras de </span>
+        <span class="inline-block bg-gradient-to-r from-cyan-300 to-sky-400 bg-clip-text text-transparent">registrar asistencia</span>
+      </h2>
+    </div>
+
+    <div class="grid gap-10 md:grid-cols-2">
+      {attendanceModes.map((mode, index) => (
+        <article class="animate-block flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-white/10 bg-[radial-gradient(circle_at_bottom_left,#1e293b_0%,#0f172a_40%,#020617_100%)] shadow-[0_20px_40px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.05)] transition duration-300 hover:-translate-y-1 hover:border-cyan-400/35 hover:shadow-[0_20px_40px_rgba(14,165,233,0.18)]" style={`--base-delay: ${220 + index * 90}ms;`}>
+          <div class="relative min-h-[18.75rem] flex-1 overflow-hidden border-b-2 border-cyan-500 bg-black lg:min-h-[25rem]">
+            <video
+              class="h-full w-full object-cover"
+              data-observed-video
+              data-src={mode.video}
+              muted
+              loop
+              playsinline
+              preload="none"
+            ></video>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+          </div>
+          <div class="flex items-center gap-6 p-7">
+            <div class="h-[3.2rem] w-[3.2rem] shrink-0 text-cyan-300 drop-shadow-[0_0_8px_rgba(56,189,248,0.3)] [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={mode.icon}></div>
+            <div>
+              <h3 class="text-[1.3rem] font-extrabold text-white">{mode.title}</h3>
+              <p class="mt-1 text-[0.95rem] leading-6 text-slate-300">{mode.text}</p>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initObservedMedia } from "../../utils/observedMedia";
+  import { initRevealAnimations } from "../../utils/animations";
+
+  const initAttendanceModes = () => {
+    initRevealAnimations();
+    initObservedMedia();
+  };
+
+  document.addEventListener("astro:page-load", initAttendanceModes);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAttendanceModes);
+  } else {
+    initAttendanceModes();
+  }
+</script>

@@ -1,0 +1,161 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const formatDate = new Intl.DateTimeFormat("es-CR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC"
+});
+const readingTime = (body?: string) =>
+  Math.max(1, Math.ceil((body ?? "").trim().split(/\s+/).filter(Boolean).length / 200));
+const searchableText = (post: (typeof posts)[number]) =>
+  [post.data.title, post.data.h1, post.data.category, post.data.description, post.data.tags.join(" "), post.body ?? ""]
+    .join(" ")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("es");
+const searchableTitle = (post: (typeof posts)[number]) =>
+  post.data.title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es");
+---
+
+<MainLayout
+  theme="light"
+  title="Blog de POSMOVI | Gestión, ventas e inventario"
+  description="Guías prácticas para mejorar las ventas, el inventario, la facturación electrónica y la gestión diaria de tu negocio."
+  canonical="/blog/"
+  breadcrumbs={[{ name: "Inicio", item: "/" }, { name: "Blog", item: "/blog/" }]}
+  structuredData={{ "@context": "https://schema.org", "@type": "Blog", name: "Blog de POSMOVI", url: "https://posmovi.com/blog/", description: "Guías de gestión, punto de venta, inventario y facturación electrónica para negocios.", inLanguage: "es" }}
+>
+  <section class="section-sky-light">
+    <div class="mx-auto w-full max-w-6xl px-4 pb-16 pt-14 sm:px-8 sm:pt-20">
+      <div class="section-align">
+        <p class="eyebrow">Recursos para negocios</p>
+        <h1 class="section-heading mt-3">Blog de <span class="title-accent">POSMOVI</span></h1>
+        <p class="subtitle-text mt-5 max-w-3xl lg:mx-auto">Ideas y guías prácticas para mejorar las ventas, el inventario y la operación de tu negocio con tecnología y datos.</p>
+      </div>
+
+      <form action="/blog/" method="get" class="search-bar mt-9 max-w-2xl lg:mx-auto" data-blog-search role="search">
+        <label for="blog-search" class="sr-only">Buscar artículos</label>
+        <svg class="tone-muted ml-3 h-5 w-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path stroke-linecap="round" d="m20 20-4-4"></path></svg>
+        <input id="blog-search" name="q" type="search" autocomplete="off" placeholder="Busca por tema, función o pregunta" />
+        <button type="submit" class="button-primary">Buscar</button>
+      </form>
+      <p class="small-text tone-brand mt-5 hidden weight-strong lg:text-center" aria-live="polite" data-search-status></p>
+    </div>
+  </section>
+
+  <section class="section-surface">
+    <div class="mx-auto w-full max-w-6xl px-4 pb-20 sm:px-8">
+      {posts.length > 0 ? (
+        <>
+          <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-post-grid>
+            {posts.map((post, index) => {
+              const href = `/blog/${post.id}/`;
+              return (
+                <article class="card card-interactive group relative flex flex-col overflow-hidden" data-blog-card data-search-text={searchableText(post)} data-search-title={searchableTitle(post)} data-original-position={index}>
+                  <a href={href} aria-label={`Ver artículo: ${post.data.title}`} class="relative block aspect-[16/10] overflow-hidden" data-astro-prefetch>
+                    <Image src={post.data.cover} alt={post.data.imageAlt} widths={[480, 640, 800, 1080]} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" priority={index < 3} quality={76} class="h-full w-full object-cover transition-transform duration-500 ease-out motion-safe:group-hover:scale-[1.03]" />
+                  </a>
+                  <div class="flex flex-1 flex-col p-5 sm:p-6">
+                    <p class="eyebrow">{post.data.category}</p>
+                    <h2 class="small-heading mt-2" transition:name={`blog-title-${post.id}`}><a href={href} class="outline-none transition-colors hover:text-(--color-brand-strong) focus-visible:underline" data-astro-prefetch>{post.data.title}</a></h2>
+                    <p class="card-description small-text mt-3">{post.data.description}</p>
+                    <div class="caption-text tone-muted mt-auto flex items-center justify-between gap-3 border-t border-(--color-border-soft) pt-4"><span><time datetime={post.data.pubDate.toISOString()}>{formatDate.format(post.data.pubDate)}</time> · {post.data.readTime ?? readingTime(post.body)} min</span><a href={href} class="tone-brand shrink-0 font-semibold transition-colors hover:text-(--color-brand-700)" data-astro-prefetch>Leer <span aria-hidden="true">→</span></a></div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <div class="card mt-8 hidden px-6 py-10 text-center" data-no-results>
+            <p class="small-heading">No encontramos artículos con esas palabras</p>
+            <p class="small-text mt-2">Prueba una frase más corta o usa términos como POS, inventario o facturación.</p>
+            <button type="button" class="button-secondary mt-5" data-clear-search>Limpiar búsqueda</button>
+          </div>
+        </>
+      ) : (
+        <div class="card px-6 py-14 text-center">
+          <p class="small-heading">Próximamente publicaremos nuevos recursos.</p>
+          <p class="body-text mx-auto mt-3 max-w-xl">Aquí encontrarás guías prácticas para gestionar ventas, inventario y facturación en tu negocio.</p>
+        </div>
+      )}
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const normalizeSearch = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("es").trim();
+  const relatedTerms: Record<string, string[]> = {
+    caja: ["cierre", "arqueo", "efectivo", "turno", "cuadre"],
+    pos: ["punto de venta", "sistema pos", "software pos"],
+    inventario: ["stock", "existencias", "bodegas", "productos"],
+    facturacion: ["factura", "comprobantes", "facturacion electronica"],
+    ventas: ["venta", "cobro", "punto de venta"],
+    rrhh: ["recursos humanos", "personal", "empleados"],
+    asistencia: ["marcacion", "entradas", "salidas", "atrasos"],
+    precio: ["precios", "costo", "planes", "presupuesto"],
+    sucursal: ["sucursales", "multisucursal", "bodegas", "traslados"],
+    credito: ["cuentas por cobrar", "abono", "saldo", "vencido"]
+  };
+  const matchesTerm = (text: string, term: string) => {
+    if (text.includes(term)) return true;
+    const variant = term.endsWith("s") ? term.slice(0, -1) : `${term}s`;
+    return text.includes(variant);
+  };
+  const initBlogSearch = () => {
+    const form = document.querySelector<HTMLFormElement>("[data-blog-search]");
+    const input = form?.querySelector<HTMLInputElement>("input[type='search']");
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-blog-card]"));
+    const emptyState = document.querySelector<HTMLElement>("[data-no-results]");
+    const status = document.querySelector<HTMLElement>("[data-search-status]");
+    const clearButton = document.querySelector<HTMLButtonElement>("[data-clear-search]");
+    if (!form || !input || !emptyState || !status || cards.length === 0 || form.dataset.ready === "true") return;
+    form.dataset.ready = "true";
+    const filterPosts = () => {
+      const terms = normalizeSearch(input.value).split(/\s+/).filter(Boolean);
+      const results = cards.map((card) => {
+        const text = card.dataset.searchText ?? "";
+        const title = card.dataset.searchTitle ?? "";
+        let score = 0;
+        const matches = terms.length === 0 || terms.every((term) => {
+          const variants = [term, ...(relatedTerms[term] ?? [])];
+          const matched = variants.some((variant) => matchesTerm(text, variant));
+          if (matched) score += variants.some((variant) => matchesTerm(title, variant)) ? 8 : 2;
+          return matched;
+        });
+        card.classList.toggle("hidden", !matches);
+        return { card, matches, score };
+      });
+      results
+        .filter(({ matches }) => matches)
+        .sort((a, b) => terms.length === 0 ? Number(a.card.dataset.originalPosition) - Number(b.card.dataset.originalPosition) : b.score - a.score || Number(a.card.dataset.originalPosition) - Number(b.card.dataset.originalPosition))
+        .forEach(({ card }) => card.parentElement?.append(card));
+      const visible = results.filter(({ matches }) => matches).length;
+      emptyState.classList.toggle("hidden", visible > 0);
+      status.classList.toggle("hidden", terms.length === 0);
+      status.textContent = terms.length ? `${visible} ${visible === 1 ? "resultado" : "resultados"} para “${input.value.trim()}”` : "";
+    };
+    const updateUrl = () => {
+      const url = new URL(window.location.href);
+      const value = input.value.trim();
+      if (value) url.searchParams.set("q", value); else url.searchParams.delete("q");
+      window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+    };
+    form.addEventListener("submit", (event) => { event.preventDefault(); filterPosts(); updateUrl(); });
+    input.addEventListener("input", filterPosts);
+    clearButton?.addEventListener("click", () => { input.value = ""; filterPosts(); updateUrl(); input.focus(); });
+    input.value = new URLSearchParams(window.location.search).get("q") ?? "";
+    filterPosts();
+  };
+  document.addEventListener("astro:page-load", initBlogSearch);
+  initBlogSearch();
+</script>
+
+<style>
+  .card-description { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+</style>

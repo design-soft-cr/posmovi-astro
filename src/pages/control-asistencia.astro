@@ -1,0 +1,44 @@
+---
+import AttendanceModes from "@components/control-asistencia/AttendanceModes.astro";
+import AttendanceSlides from "@components/control-asistencia/AttendanceSlides.astro";
+import FacialBenefits from "@components/control-asistencia/FacialBenefits.astro";
+import Overview from "@components/control-asistencia/Overview.astro";
+import VideoSection from "@components/control-asistencia/VideoSection.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import Hero from "@components/control-asistencia/Hero.astro";
+import RelatedGuides from "@components/shared/RelatedGuides.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software de Control de Asistencia | POSMOVI";
+const description =
+  "Software de control de asistencia para registrar marcadas, turnos, atrasos, permisos, horarios y asistencia del personal desde una sola plataforma.";
+const keywords =
+  "control de asistencia, software de control de asistencia, sistema de marcadas, control de horarios, registro de entradas y salidas, control de personal, software para asistencia de empleados";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="/control-asistencia/"
+>
+  <Hero />
+  <Overview />
+  <RelatedGuides
+    title="Guías sobre asistencia y marcación"
+    description="Compara métodos de registro y aprende a relacionar horarios, entradas, salidas, atrasos y horas trabajadas."
+    guides={[
+      { href: "/blog/control-asistencia-reconocimiento-facial/", title: "Asistencia con reconocimiento facial", description: "Cómo funciona la identificación facial y qué revisar antes de implementarla." },
+      { href: "/blog/como-llevar-control-asistencia-empleados/", title: "Control de asistencia de empleados", description: "Cómo organizar el registro de jornada y revisar incidencias." },
+      { href: "/blog/sistema-marcacion-empleados/", title: "Sistemas de marcación de empleados", description: "Biometría, aplicación, reconocimiento facial o reloj marcador." },
+      { href: "/blog/registro-entrada-salida-empleados/", title: "Registro de entrada y salida", description: "Qué datos conservar y cuándo pasar de un control manual a uno digital." },
+      { href: "/blog/como-calcular-horas-extra-y-atrasos-empleados/", title: "Horas extra y atrasos", description: "Cómo interpretar horas trabajadas a partir de horarios y marcaciones." },
+      { href: "/blog/como-organizar-turnos-de-trabajo/", title: "Cómo organizar turnos de trabajo", description: "Relaciona los horarios asignados con la asistencia real de cada empleado." }
+    ]}
+  />
+  <VideoSection />
+  <AttendanceModes />
+  <FacialBenefits />
+  <AttendanceSlides />
+  <DescargaApp />
+</MainLayout>

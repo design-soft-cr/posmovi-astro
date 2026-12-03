@@ -1,0 +1,32 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import privacyContent from "../content/legal/politicas-privacidad-taller-electronico.html?raw";
+
+const title = "Políticas de Privacidad de Taller Electrónico";
+const description =
+  "Políticas de privacidad para Taller Electrónico sobre tratamiento de datos personales, seguridad de la información, comunicaciones y almacenamiento de datos.";
+const keywords =
+  "políticas de privacidad taller electrónico, privacidad taller electrónico, tratamiento de datos taller electrónico";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="/politicas-privacidad-taller-electronico/"
+  noindex={true}
+  breadcrumbs={[
+    { name: "Inicio", item: "/" },
+    { name: "Políticas de Privacidad Taller Electrónico", item: "/politicas-privacidad-taller-electronico/" }
+  ]}
+>
+  <section class="sr-only" aria-labelledby="privacy-taller-title">
+    <h1 id="privacy-taller-title">Políticas de Privacidad de Taller Electrónico</h1>
+    <p>
+      Documento legal sobre privacidad, protección de datos personales, seguridad y uso de la
+      información dentro de la plataforma Taller Electrónico.
+    </p>
+  </section>
+
+  <div set:html={privacyContent}></div>
+</MainLayout>

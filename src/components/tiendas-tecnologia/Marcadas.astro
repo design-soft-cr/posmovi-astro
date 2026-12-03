@@ -1,0 +1,97 @@
+---
+import { Picture } from "astro:assets";
+import facialImg from "@images/Marcadas/Control-Facial-App.png";
+import portalImg from "@images/Marcadas/PortalColaborador-App.png";
+import tableroImg from "@images/Marcadas/TableroAsistencia.png";
+
+const slides = [
+  {
+    image: facialImg,
+    alt: "Marcadas con reconocimiento facial para tiendas de tecnología",
+    badge: "Control facial",
+    eyebrow: "Asistencia biometrica",
+    title: "Registra marcadas con",
+    titleAccent: "más seguridad",
+    text: "Controla entradas y salidas del personal de la tienda de tecnología con reconocimiento facial.",
+    position: "object-top"
+  },
+  {
+    image: portalImg,
+    alt: "Portal del colaborador para tiendas de tecnología",
+    badge: "Portal colaborador",
+    eyebrow: "Autogestión",
+    title: "Tu equipo consulta horarios y",
+    titleAccent: "solicitudes",
+    text: "Permite revisar historial y datos del colaborador desde la app.",
+    position: "object-top"
+  },
+  {
+    image: tableroImg,
+    alt: "Tablero de asistencia para tiendas de tecnología",
+    badge: "Tablero en vivo",
+    eyebrow: "Monitoreo en tiempo real",
+    title: "Supervisa asistencia de todas las áreas",
+    titleAccent: "al instante",
+    text: "Visualiza presencia, ausencias y llegadas tardías del equipo de la tienda de tecnología.",
+    position: "object-top"
+  }
+];
+---
+
+<section class="relative isolate w-full overflow-hidden bg-black py-12 text-white sm:py-14 lg:py-16" id="tiendas-tecnologia-marcadas" aria-labelledby="tiendas-tecnologia-marcadas-title">
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,#020617_48%,#000_100%)]"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"></div>
+  <div class="pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2 id="tiendas-tecnologia-marcadas-title" class="max-w-5xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.35rem] xl:text-[2.65rem]">
+        <span class="animate-text" style="--base-delay: 100ms;">Marcadas para </span>
+        <span class="supermarket-marcadas-title-accent animate-block inline-block" style="--base-delay: 380ms;">Tiendas de Tecnología</span>
+      </h2>
+    </div>
+  </div>
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 350ms;">
+    <div class="overflow-hidden">
+      <ul class="supermarket-marcadas-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]" data-manual-slider-track aria-label="Marcadas para tiendas de tecnología">
+        {slides.map((slide) => (
+          <li class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]" data-manual-slider-slide>
+            <span class="supermarket-marcadas-badge">{slide.badge}</span>
+            <Picture src={slide.image} alt={slide.alt} formats={["avif", "webp"]} fallbackFormat="webp" class:list={["h-full w-full object-cover pointer-events-none", slide.position]} loading="lazy" fetchpriority="auto" widths={[480, 640, 828, 1080, 1280, 1440]} sizes="(min-width: 1024px) 76vw, 84vw" quality={74} />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-cyan-300 sm:text-base">{slide.eyebrow}</p>
+              <h3 class="text-xl font-bold leading-tight text-white sm:text-2xl">{slide.title} <span class="supermarket-marcadas-title-accent">{slide.titleAccent}</span></h3>
+              <p class="mt-3 max-w-2xl text-sm leading-6 text-slate-200 sm:text-base">{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class="flex h-12 list-none items-center justify-center gap-3 rounded-full bg-white/10 px-5 backdrop-blur-md" aria-label="Navegacion de marcadas para tiendas de tecnología">
+        {slides.map((_, index) => (
+          <li><button type="button" class:list={["h-2 rounded-full transition-all duration-300", index === 0 ? "w-6 bg-white" : "w-2 bg-white/45"]} data-manual-slider-dot aria-label={`Ver marcadas ${index + 1}`} aria-current={index === 0 ? "true" : "false"}></button></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+  const initSupermercadoMarcadas = () => { initRevealAnimations(); initManualScrollSliders(); };
+  document.addEventListener("astro:page-load", initSupermercadoMarcadas);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initSupermercadoMarcadas); else initSupermercadoMarcadas();
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .supermarket-marcadas-slider-track { scroll-snap-type: x mandatory; }
+  .supermarket-marcadas-title-accent { background-image: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 800; }
+  .supermarket-marcadas-badge { position: absolute; left: 1rem; top: 1rem; z-index: 10; overflow: hidden; border-radius: 9999px; padding: 0.45rem 0.95rem; font-size: 0.7rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: white; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
+  .supermarket-marcadas-badge::before { content: ""; position: absolute; inset: -120%; z-index: -2; background: conic-gradient(transparent 70%, #38bdf8 90%, #818cf8 100%); animation: rotateSupermarketMarcadasBadge 3s linear infinite; }
+  .supermarket-marcadas-badge::after { content: ""; position: absolute; inset: 1.5px; z-index: -1; border-radius: 9999px; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(10px); }
+  @keyframes rotateSupermarketMarcadasBadge { to { transform: rotate(360deg); } }
+</style>

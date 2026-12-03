@@ -1,0 +1,344 @@
+---
+const attendanceItems = [
+  {
+    title: "Control facial de asistencia",
+    text: "Supervisa entradas, pausas y finalizacion de jornada.",
+    colorClass: "ca-attendance-icon-cyan",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 4.75h-1.5A1.75 1.75 0 0 0 4.75 6.5V8m14.5 0V6.5A1.75 1.75 0 0 0 17.5 4.75H16M16 19.25h1.5a1.75 1.75 0 0 0 1.75-1.75V16M8 19.25H6.5a1.75 1.75 0 0 1-1.75-1.75V16"/><path stroke-linecap="round" stroke-linejoin="round" d="M9.5 10a2.5 2.5 0 1 1 5 0c0 1.1-.72 1.78-1.48 2.32-.63.45-1.02 1.02-1.02 1.68"/><circle cx="12" cy="17.25" r=".75" fill="currentColor" stroke="none"/></svg>`
+  },
+  {
+    title: "Gestión de turnos",
+    text: "Organiza jornadas diurnas, nocturnas y rotativas.",
+    colorClass: "ca-attendance-icon-sky",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8.25"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l2.75 1.75"/><path stroke-linecap="round" stroke-linejoin="round" d="M7.75 3.75 6.25 5.5m10-1.75 1.5 1.75"/></svg>`
+  },
+  {
+    title: "Vacaciones y permisos",
+    text: "Administra licencias, incapacidades y balances.",
+    colorClass: "ca-attendance-icon-blue",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8 3.75V7m8-3.25V7M4.75 9.25h14.5M6.5 5.5h11A1.75 1.75 0 0 1 19.25 7v10.5A1.75 1.75 0 0 1 17.5 19.25h-11A1.75 1.75 0 0 1 4.75 17.5V7A1.75 1.75 0 0 1 6.5 5.5Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9 13 1.5 1.5L15 10"/></svg>`
+  },
+  {
+    title: "Deteccion de novedades",
+    text: "Identifica faltas, retardos y horas extra automáticamente.",
+    colorClass: "ca-attendance-icon-indigo",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.29 4.88 2.98 17.1a1.2 1.2 0 0 0 1.03 1.82h14a1.2 1.2 0 0 0 1.03-1.82L11.73 4.88a.83.83 0 0 0-1.44 0Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 9.25v3.9"/><circle cx="12" cy="16.4" r=".8" fill="currentColor" stroke="none"/></svg>`
+  },
+  {
+    title: "Reportes e integraciones",
+    text: "Centraliza la información con reportes precisos.",
+    colorClass: "ca-attendance-icon-cyan",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 18.25V10m7 8.25V5.75m7 12.5v-5.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 20.25h16.5"/><path stroke-linecap="round" stroke-linejoin="round" d="m5 10 4-3 3 2 4-3 3 1.75"/></svg>`
+  }
+];
+---
+
+<section class="ca-attendance-section" id="control-asistencia-overview" aria-labelledby="control-asistencia-overview-title">
+  <div class="ca-attendance-bg-pattern"></div>
+
+  <div class="ca-attendance-container">
+    <div class="ca-attendance-header">
+      <p class="animate-block ca-attendance-subtitle" style="--base-delay: 80ms;">Con un solo software</p>
+      <h2 id="control-asistencia-overview-title" class="ca-attendance-title">
+        <span class="animate-text" style="--base-delay: 140ms;">Controla la gestión de </span>
+        <span class="ca-attendance-gradient">asistencia.</span>
+      </h2>
+    </div>
+
+    <div class="ca-attendance-desktop-view">
+      <div class="ca-attendance-line"></div>
+
+      <div class="ca-attendance-grid">
+        {attendanceItems.map((item, index) => (
+          <article
+            class:list={[
+              "animate-block ca-attendance-item",
+              index === 0 && "ca-attendance-item-first",
+              index === attendanceItems.length - 1 && "ca-attendance-item-last"
+            ]}
+            style={`--base-delay: ${220 + index * 80}ms;`}
+          >
+            <div class="ca-attendance-icon-wrapper">
+              <span class:list={["ca-attendance-icon", item.colorClass]} set:html={item.icon}></span>
+            </div>
+            <h3 class="ca-attendance-item-title">{item.title}</h3>
+            <p class="ca-attendance-item-desc">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+
+    <div class="ca-attendance-mobile-view">
+      {attendanceItems.map((item, index) => (
+        <article class="animate-block ca-attendance-mobile-card" style={`--base-delay: ${220 + index * 80}ms;`}>
+          <div class:list={["ca-attendance-mobile-icon", item.colorClass]}>
+            <span class="[&>svg]:h-full [&>svg]:w-full" set:html={item.icon}></span>
+          </div>
+          <div class="ca-attendance-mobile-content">
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+
+  const initControlAttendanceOverview = () => {
+    initRevealAnimations();
+  };
+
+  document.addEventListener("astro:page-load", initControlAttendanceOverview);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initControlAttendanceOverview);
+  } else {
+    initControlAttendanceOverview();
+  }
+</script>
+
+<style>
+  .ca-attendance-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    box-sizing: border-box;
+    background: #000;
+    color: #fff;
+    padding: 3.75rem 1.25rem;
+  }
+
+  .ca-attendance-bg-pattern {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.3;
+    background-image: radial-gradient(rgba(14, 165, 233, 0.15) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+
+  .ca-attendance-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .ca-attendance-header {
+    margin-bottom: 3.75rem;
+    text-align: left;
+  }
+
+  .ca-attendance-subtitle {
+    margin: 0 0 0.5rem;
+    color: #38bdf8;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .ca-attendance-title {
+    margin: 0;
+    color: #fff;
+    font-size: 2.25rem;
+    font-weight: 800;
+    line-height: 1.2;
+  }
+
+  .ca-attendance-gradient {
+    background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .ca-attendance-desktop-view {
+    display: block;
+    position: relative;
+  }
+
+  .ca-attendance-line {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 0;
+  }
+
+  .ca-attendance-grid {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .ca-attendance-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 10px;
+  }
+
+  .ca-attendance-item-first {
+    align-items: flex-start;
+    text-align: left;
+    padding-left: 0;
+  }
+
+  .ca-attendance-item-last {
+    align-items: flex-end;
+    text-align: right;
+    padding-right: 0;
+  }
+
+  .ca-attendance-icon-wrapper {
+    position: relative;
+    z-index: 5;
+    display: inline-block;
+    margin-bottom: 15px;
+    padding: 0 15px;
+    background: #000;
+  }
+
+  .ca-attendance-icon {
+    display: inline-block;
+    width: 48px;
+    height: 48px;
+  }
+
+  .ca-attendance-icon-cyan {
+    color: #22d3ee;
+  }
+
+  .ca-attendance-icon-sky {
+    color: #38bdf8;
+  }
+
+  .ca-attendance-icon-blue {
+    color: #60a5fa;
+  }
+
+  .ca-attendance-icon-indigo {
+    color: #818cf8;
+  }
+
+  .ca-attendance-item-title {
+    margin: 0 0 8px;
+    color: #fff;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  .ca-attendance-item-desc {
+    margin: 0;
+    color: #9ca3af;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .ca-attendance-mobile-view {
+    display: none;
+  }
+
+  @media (min-width: 1600px) {
+    .ca-attendance-container {
+      max-width: 1600px;
+    }
+
+    .ca-attendance-title {
+      font-size: 3rem;
+    }
+
+    .ca-attendance-item-title {
+      font-size: 1.375rem;
+    }
+
+    .ca-attendance-item-desc {
+      font-size: 0.9375rem;
+    }
+
+    .ca-attendance-icon {
+      width: 60px;
+      height: 60px;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .ca-attendance-header {
+      margin-bottom: 2.5rem;
+      text-align: center;
+    }
+
+    .ca-attendance-desktop-view {
+      display: none;
+    }
+
+    .ca-attendance-mobile-view {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .ca-attendance-mobile-card {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      width: 100%;
+      padding: 20px 25px;
+      text-align: left;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      background: #0a0a0c;
+      transition: all 0.3s ease;
+    }
+
+    .ca-attendance-mobile-card:hover {
+      background: #0f0f12;
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    .ca-attendance-mobile-icon {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      min-width: 40px;
+      height: 40px;
+      margin-right: 20px;
+    }
+
+    .ca-attendance-mobile-content h3 {
+      margin: 0 0 4px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .ca-attendance-mobile-content p {
+      margin: 0;
+      color: #9ca3af;
+      font-size: 0.8125rem;
+      line-height: 1.3;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .ca-attendance-title {
+      font-size: 1.75rem;
+    }
+  }
+</style>

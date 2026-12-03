@@ -1,0 +1,66 @@
+---
+const faqItems = [
+  {
+    question: "¿POSMOVI es compatible con la factura electrónica 4.4 de Costa Rica?",
+    answer: "Sí. POSMOVI permite emitir comprobantes electrónicos dentro del contexto vigente de la versión 4.4 en Costa Rica. La configuración final debe ajustarse a los datos y obligaciones tributarias de cada contribuyente."
+  },
+  {
+    question: "¿POSMOVI permite emitir tiquetes electrónicos?",
+    answer: "Sí. POSMOVI permite emitir facturas, tiquetes y notas electrónicas desde el mismo flujo que conecta clientes, productos, caja e inventario."
+  },
+  {
+    question: "¿Cómo se manejan los códigos CAByS?",
+    answer: "El catálogo del negocio debe configurarse con el código CAByS, la unidad de medida y los impuestos correspondientes. POSMOVI utiliza la información configurada al preparar la venta, pero la selección correcta del código debe validarse según la actividad del contribuyente."
+  },
+  {
+    question: "¿El PDF sustituye el XML del comprobante?",
+    answer: "No. El XML contiene la estructura electrónica que participa en el intercambio con Hacienda y su firma técnica. El PDF es una representación gráfica para facilitar la lectura del comprobante."
+  },
+  {
+    question: "¿Puedo registrar un pago realizado por SINPE Móvil?",
+    answer: "La versión 4.4 contempla un código específico para identificar SINPE Móvil como medio de pago. POSMOVI puede registrar el medio utilizado en la venta, pero no procesa ni sustituye la transferencia bancaria."
+  },
+  {
+    question: "¿POSMOVI permite facturar sin internet?",
+    answer: "Sí. Desde el plan Pro, la aplicación móvil incluye facturación offline para continuar registrando ventas en escenarios compatibles y sincronizar la información cuando regresa la conexión. El sistema web requiere conexión."
+  },
+  {
+    question: "¿Qué ocurre si Hacienda rechaza un comprobante?",
+    answer: "POSMOVI permite consultar la respuesta tributaria para identificar el estado del documento. La información que originó el rechazo debe revisarse y corregirse antes de continuar con el procedimiento que corresponda."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer }
+  }))
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<section class="relative overflow-hidden bg-black px-4 py-14 text-white sm:px-6 sm:py-16 lg:py-20" id="preguntas-factura-electronica-4-4" aria-labelledby="faq-factura-electronica-4-4-title">
+  <div class="mx-auto max-w-5xl">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Centro de ayuda</p>
+      <h2 id="faq-factura-electronica-4-4-title" class="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">Preguntas frecuentes sobre facturación electrónica</h2>
+      <p class="mt-5 text-base leading-7 text-slate-300 sm:text-lg">Información clara antes de configurar y comenzar a emitir con POSMOVI.</p>
+    </div>
+
+    <div class="mt-10 grid items-start gap-3 md:grid-cols-2">
+      {faqItems.map((item) => (
+        <details class="group rounded-2xl border border-white/10 bg-white/[0.045] px-5 py-1 open:border-cyan-300/25 open:bg-slate-900/90">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left font-bold text-white marker:content-none">
+            <span>{item.question}</span>
+            <span class="text-2xl font-light text-cyan-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="border-t border-white/10 pb-5 pt-4 leading-7 text-slate-300">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

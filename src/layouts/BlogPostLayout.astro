@@ -1,0 +1,143 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image, getImage } from "astro:assets";
+import MainLayout from "@layouts/MainLayout.astro";
+import PrecioColonesCostaRica from "@components/blog/PrecioColonesCostaRica.astro";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+
+interface Heading { depth: number; slug: string; text: string; }
+interface Props {
+  post: CollectionEntry<"blog">;
+  headings: Heading[];
+}
+
+const { post, headings } = Astro.props;
+const articleHeading = post.data.h1 ?? post.data.title;
+const formatter = new Intl.DateTimeFormat("es-CR", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const url = `https://posmovi.com/blog/${post.id}/`;
+const datePublished = post.data.pubDate.toISOString();
+const dateModified = (post.data.updatedDate ?? post.data.pubDate).toISOString();
+const readingTime = post.data.readTime ?? Math.max(1, Math.ceil((post.body ?? "").trim().split(/\s+/).filter(Boolean).length / 200));
+const guideToc = headings.filter((heading) => heading.depth === 2);
+const whatsappDemoUrl = "https://wa.me/50670243401?text=Hola%2C%20vengo%20del%20blog%20de%20POSMOVI%20y%20quiero%20solicitar%20una%20demostraci%C3%B3n%20del%20software.";
+const optimizedCover = await getImage({ src: post.data.cover, width: 1200, height: 630, fit: "cover", format: "webp" });
+const coverUrl = new URL(optimizedCover.src, "https://posmovi.com").toString();
+const articleSchema = {
+  "@context": "https://schema.org", "@type": "BlogPosting", headline: articleHeading, description: post.data.description,
+  datePublished, dateModified, mainEntityOfPage: { "@type": "WebPage", "@id": url },
+  author: { "@type": "Organization", name: post.data.author, url: "https://posmovi.com/" },
+  publisher: { "@id": "https://posmovi.com/#organization" },
+  image: coverUrl, articleSection: post.data.category,
+  keywords: post.data.tags.join(", "), inLanguage: "es", timeRequired: `PT${readingTime}M`
+};
+---
+
+<MainLayout theme="light" title={post.data.title} description={post.data.description} canonical={`/blog/${post.id}/`} ogImage={optimizedCover.src} ogImageAlt={post.data.imageAlt} ogType="article" publishedTime={datePublished} modifiedTime={dateModified} articleAuthor={post.data.author} breadcrumbs={[{ name: "Inicio", item: "/" }, { name: "Blog", item: "/blog/" }, { name: articleHeading, item: `/blog/${post.id}/` }]} structuredData={articleSchema}>
+  <Fragment slot="head">
+    <script is:inline>
+      if (window.location.hash) document.documentElement.dataset.blogAnchorPending = "true";
+    </script>
+    <style>
+      html[data-blog-anchor-pending="true"] [data-blog-article] { visibility: hidden; }
+    </style>
+  </Fragment>
+  <article class="section-surface px-5 pb-16 pt-14 sm:px-8 lg:pb-24 lg:pt-20" data-blog-article>
+    <header class="mx-auto max-w-5xl border-b border-(--color-border-soft) pb-10">
+      <a href="/blog/" class="small-text tone-brand weight-strong transition-colors hover:text-(--color-brand-700)">← Volver al blog</a>
+      <p class="eyebrow mt-8">{post.data.category}</p>
+      <h1 class="sub-heading mt-4" transition:name={`blog-title-${post.id}`}>{articleHeading}</h1>
+      <p class="lead-text mt-6">{post.data.description}</p>
+      <div class="caption-text tone-muted mt-8 flex flex-wrap items-center gap-x-5 gap-y-2"><span>Por {post.data.author}</span><time datetime={datePublished}>{formatter.format(post.data.pubDate)}</time><span>{readingTime} min de lectura</span></div>
+    </header>
+    <figure class="mx-auto mt-10 max-w-5xl overflow-hidden rounded-(--corner-xl) border border-(--color-border-soft) bg-(--color-surface-alt)">
+      <Image
+        src={post.data.cover}
+        alt={post.data.imageAlt}
+        widths={[640, 828, 1080, 1200]}
+        sizes="(min-width: 1024px) 64rem, calc(100vw - 2.5rem)"
+        quality={78}
+        priority
+        class="h-auto w-full object-cover"
+      />
+    </figure>
+    {post.id === "cuanto-cuesta-un-sistema-pos" && <PrecioColonesCostaRica />}
+    <div class={guideToc.length ? "guide-layout mx-auto max-w-5xl gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_15rem]" : undefined}>
+      <div class="blog-content prose-article mx-auto max-w-3xl pt-10"><slot /></div>
+      {guideToc.length > 0 && <aside class="guide-toc mt-10 lg:mt-10" aria-label="Contenido del artículo"><div class="lg:sticky lg:top-28"><p class="eyebrow">En esta guía</p><nav class="mt-4"><ol class="space-y-3 border-l border-(--color-border-soft) pl-4">{guideToc.map((heading) => <li><a href={`#${heading.slug}`} class="small-text tone-muted block font-medium leading-5 transition-colors hover:text-(--color-ink)" data-toc-link>{heading.text}</a></li>)}</ol></nav></div></aside>}
+    </div>
+    <section class="card card-featured mx-auto mt-16 max-w-5xl p-7 sm:mt-20 sm:p-10" aria-labelledby="article-cta-title">
+      <div class="grid items-center gap-8 lg:grid-cols-[1fr_auto] lg:gap-12">
+        <div>
+          <div class="pill pill-success"><span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>Atención por WhatsApp</div>
+          <h2 id="article-cta-title" class="sub-heading mt-5 max-w-2xl">Mira POSMOVI funcionando con el flujo real de tu negocio</h2>
+          <p class="body-text mt-4 max-w-2xl">Conversemos sobre tu operación y revisa cómo conectar ventas, inventario, caja y facturación desde una sola plataforma.</p>
+        </div>
+        <div class="flex flex-col items-stretch lg:min-w-[15rem]">
+          <a href={whatsappDemoUrl} target="_blank" rel="noreferrer noopener" class="button-primary"><span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>Solicitar demostración</a>
+          <p class="caption-text tone-muted mt-3 text-center">Sin compromiso · Atención personalizada</p>
+        </div>
+      </div>
+    </section>
+    <div class="mx-auto mt-14 max-w-3xl border-t border-(--color-border-soft) pt-8"><a href="/blog/" class="link-brand inline-flex items-center no-underline"><span aria-hidden="true" class="mr-2">←</span> Volver al Blog</a></div>
+  </article>
+</MainLayout>
+
+<script>
+  const revealAnchorArticle = () => {
+    if (!document.documentElement.dataset.blogAnchorPending) return;
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      delete document.documentElement.dataset.blogAnchorPending;
+    }));
+  };
+  const initArticleToc = () => {
+    const article = document.querySelector<HTMLElement>("[data-blog-article]");
+    if (!article || article.dataset.tocReady === "true") return;
+    article.dataset.tocReady = "true";
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    for (const link of article.querySelectorAll<HTMLAnchorElement>("[data-toc-link]")) {
+      link.addEventListener("click", (event) => {
+        const url = new URL(link.href, window.location.href);
+        const target = url.hash ? document.getElementById(decodeURIComponent(url.hash.slice(1))) : null;
+        if (!target || url.pathname !== window.location.pathname) return;
+        event.preventDefault(); window.history.pushState(window.history.state, "", url.hash);
+        const elements: HTMLElement[] = [target]; let sibling = target.nextElementSibling;
+        while (sibling && sibling.tagName !== "H2") { if (sibling instanceof HTMLElement) elements.push(sibling); sibling = sibling.nextElementSibling; }
+        article.querySelectorAll<HTMLElement>(".toc-section-preparing, .toc-section-reveal").forEach((element) => { element.classList.remove("toc-section-preparing", "toc-section-reveal"); element.style.removeProperty("--toc-reveal-delay"); });
+        const revealSection = () => {
+          if (reducedMotion) return;
+          elements.forEach((element, index) => { element.classList.add("toc-section-preparing"); element.style.setProperty("--toc-reveal-delay", `${Math.min(index * 32, 192)}ms`); });
+          window.requestAnimationFrame(() => window.requestAnimationFrame(() => elements.forEach((element) => { element.classList.remove("toc-section-preparing"); element.classList.add("toc-section-reveal"); element.addEventListener("animationend", () => { element.classList.remove("toc-section-reveal"); element.style.removeProperty("--toc-reveal-delay"); }, { once: true }); })));
+        };
+        const navigateToSection = () => {
+          target.scrollIntoView({ behavior: "auto", block: "start" });
+          revealSection();
+        };
+        if (!reducedMotion && "startViewTransition" in document) {
+          document.startViewTransition(navigateToSection);
+        } else {
+          navigateToSection();
+        }
+      });
+    }
+  };
+  document.addEventListener("astro:page-load", initArticleToc);
+  document.addEventListener("astro:page-load", revealAnchorArticle);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initArticleToc, { once: true });
+    document.addEventListener("DOMContentLoaded", revealAnchorArticle, { once: true });
+  } else {
+    initArticleToc();
+    revealAnchorArticle();
+  }
+</script>
+
+<style>
+  .guide-toc { order: -1; }
+  .guide-toc a { text-decoration: none; }
+  .guide-toc li::marker { color: var(--color-brand); }
+  @media (min-width: 1024px) { .guide-toc { order: initial; } }
+  [data-blog-article] .toc-section-preparing { opacity: 0; }
+  [data-blog-article] .toc-section-reveal { animation: tocSectionReveal 620ms var(--toc-reveal-delay, 0ms) var(--motion-ease) both; }
+  @keyframes tocSectionReveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) { [data-blog-article] .toc-section-reveal { animation: none; } }
+</style>

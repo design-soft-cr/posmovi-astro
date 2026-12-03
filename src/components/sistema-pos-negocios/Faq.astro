@@ -1,0 +1,62 @@
+---
+const faqItems = [
+  {
+    question: "¿Qué incluye el sistema POS de POSMOVI?",
+    answer: "POSMOVI conecta punto de venta, caja, inventario, facturación electrónica, clientes y reportes. También permite incorporar módulos adicionales según las necesidades del negocio."
+  },
+  {
+    question: "¿POSMOVI funciona sin internet?",
+    answer: "La aplicación móvil incluye facturación offline desde el plan Pro para continuar registrando ventas en escenarios compatibles y sincronizar la información al recuperar conexión. El sistema web requiere internet."
+  },
+  {
+    question: "¿Puedo utilizar POSMOVI en computadora, tablet y celular?",
+    answer: "Sí. POSMOVI ofrece acceso mediante sistema web y aplicación móvil para vender, consultar información y administrar la operación desde distintos dispositivos."
+  },
+  {
+    question: "¿El sistema POS descuenta el inventario al vender?",
+    answer: "Sí. Cuando los productos y existencias están configurados, las ventas generan los movimientos correspondientes para mantener conectado el control de inventario."
+  },
+  {
+    question: "¿POSMOVI sirve para varias cajas o sucursales?",
+    answer: "POSMOVI puede adaptarse a operaciones con más usuarios, cajas o ubicaciones. El alcance depende del plan y de la configuración requerida por cada negocio."
+  },
+  {
+    question: "¿POSMOVI incluye facturación electrónica?",
+    answer: "Sí. POSMOVI integra la facturación electrónica con el proceso de venta. Los documentos y requisitos disponibles dependen del país donde opere el negocio."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer }
+  }))
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<section class="relative overflow-hidden bg-black px-4 py-14 text-white sm:px-6 sm:py-16 lg:py-20" id="preguntas-sistema-pos" aria-labelledby="faq-sistema-pos-title">
+  <div class="mx-auto max-w-5xl">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Preguntas frecuentes</p>
+      <h2 id="faq-sistema-pos-title" class="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">Dudas frecuentes antes de elegir tu sistema POS</h2>
+      <p class="mt-5 text-base leading-7 text-slate-300 sm:text-lg">Respuestas sobre ventas, inventario, cajas, dispositivos y operación offline con POSMOVI.</p>
+    </div>
+
+    <div class="mt-10 grid gap-3">
+      {faqItems.map((item) => (
+        <details class="group rounded-2xl border border-white/10 bg-white/[0.045] px-5 py-1 open:border-cyan-300/25 open:bg-slate-900/90">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left font-bold text-white marker:content-none">
+            <span>{item.question}</span>
+            <span class="text-2xl font-light text-cyan-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="border-t border-white/10 pb-5 pt-4 leading-7 text-slate-300">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

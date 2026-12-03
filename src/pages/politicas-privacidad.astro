@@ -1,0 +1,91 @@
+---
+import LegalPageFrame from "@components/legal/LegalPageFrame.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+import privacyContent from "../content/legal/politicas-privacidad.html?raw";
+
+const title = "Políticas de Privacidad";
+const description =
+  "Políticas de privacidad de Posmovi sobre el tratamiento de datos personales, uso de la plataforma, seguridad de la información y canales de contacto.";
+const keywords =
+  "políticas de privacidad Posmovi, privacidad Posmovi, tratamiento de datos Posmovi, protección de datos Posmovi";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="/politicas-privacidad/"
+  breadcrumbs={[
+    { name: "Inicio", item: "/" },
+    { name: "Políticas de Privacidad", item: "/politicas-privacidad/" }
+  ]}
+>
+  <LegalPageFrame
+    eyebrow="Legal"
+    title="Políticas de Privacidad"
+    intro="Consulta cómo Posmovi recopila, utiliza, protege y administra la información relacionada con el uso de la plataforma."
+  >
+    <div class="legal-document legal-document--privacy" set:html={privacyContent}></div>
+  </LegalPageFrame>
+</MainLayout>
+
+<style is:global>
+  .legal-document {
+    color: #d8e2f0;
+  }
+
+  .legal-document h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    line-height: 1.15;
+    color: #fff;
+  }
+
+  .legal-document hr {
+    margin: 1.5rem 0 2rem;
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.9), transparent);
+  }
+
+  .legal-document p,
+  .legal-document li {
+    color: #d8e2f0;
+    font-size: 0.975rem;
+    line-height: 1.8;
+  }
+
+  .legal-document p {
+    margin: 0 0 1rem;
+  }
+
+  .legal-document ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .legal-document li {
+    margin-bottom: 0.65rem;
+  }
+
+  .legal-document strong {
+    color: #fff;
+  }
+
+  .legal-document a {
+    color: #67e8f9;
+  }
+
+  .legal-document--privacy > div {
+    display: block;
+  }
+
+  .legal-document--privacy h2,
+  .legal-document--privacy hr {
+    display: none;
+  }
+
+  .legal-document--privacy .first-paragraph {
+    margin-top: 0.5rem;
+  }
+</style>

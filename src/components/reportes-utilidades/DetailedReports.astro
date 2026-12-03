@@ -1,0 +1,245 @@
+---
+import { Picture } from "astro:assets";
+import abonosImg from "@images/Reportes/Reporte-Abonos-Posmovi.webp";
+import cobroImg from "@images/Reportes/Reporte-Cobro-Posmovi.webp";
+import facturacionImg from "@images/Reportes/Reporte-Facturacion-Electronica-Posmovi.webp";
+import utilidadImg from "@images/Reportes/Reporte-Utilidad-Posmovi.webp";
+import ventasImg from "@images/Reportes/Reporte-Ventas-Posmovi.webp";
+import ventasProductoImg from "@images/Reportes/Ventas-X-Producto-Posmovi.webp";
+
+const reportSlides = [
+  {
+    image: ventasImg,
+    alt: "Reporte general de ventas en Posmovi",
+    badge: "Historial de facturación",
+    title: "Reporte General de",
+    titleAccent: "Ventas",
+    text: "Visualiza facturas, tiquetes y notas de crédito con un historial claro para revisar clientes, moneda, montos gravados y exentos."
+  },
+  {
+    image: ventasProductoImg,
+    alt: "Reporte de ventas por producto en Posmovi",
+    badge: "Rendimiento de catálogo",
+    title: "Ventas por",
+    titleAccent: "Producto",
+    text: "Identifica los productos con mejor salida, su utilidad y el comportamiento de los metodos de pago para decidir mejor."
+  },
+  {
+    image: abonosImg,
+    alt: "Reporte de abonos en Posmovi",
+    badge: "Control de pagos parciales",
+    title: "Reporte de",
+    titleAccent: "Abonos",
+    text: "Revisa adelantos, facturas relacionadas y montos recibidos con más orden para mantener seguimiento financiero."
+  },
+  {
+    image: utilidadImg,
+    alt: "Reporte de utilidad en Posmovi",
+    badge: "Análisis de rentabilidad",
+    title: "Reporte de",
+    titleAccent: "Utilidad",
+    text: "Conoce el margen real de tu negocio comparando costos, descuentos e impuestos en cada periodo de análisis."
+  },
+  {
+    image: cobroImg,
+    alt: "Reporte de cuentas por cobrar en Posmovi",
+    badge: "Gestión de cartera",
+    title: "Cuentas por",
+    titleAccent: "Cobrar",
+    text: "Consulta saldos pendientes, plazos y estados de cobro para detectar clientes morosos y ordenar mejor la cartera."
+  },
+  {
+    image: facturacionImg,
+    alt: "Estado de facturación electrónica en Posmovi",
+    badge: "Validacion fiscal",
+    title: "Estado de Facturación",
+    titleAccent: "Electrónica",
+    text: "Verifica la respuesta fiscal de cada documento y revisa el estado de confirmacion sin salir del sistema."
+  }
+];
+---
+
+<section class="relative isolate w-full overflow-hidden bg-black py-12 text-white sm:py-14 lg:py-16" id="reportes-detallados-ventas" aria-labelledby="reportes-detallados-title">
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,#020617_48%,#000_100%)]"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[42%] -z-10 h-[180px] w-[180px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[250px] sm:w-[250px]"></div>
+  <div class="pointer-events-none absolute right-[7%] top-[58%] -z-10 h-[220px] w-[220px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[95px] sm:h-[290px] sm:w-[290px]"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <div class="reports-detail-badge animate-block" style="--base-delay: 80ms;">
+        Análisis comercial
+      </div>
+      <h2 id="reportes-detallados-title" class="mt-4 max-w-5xl text-2xl font-extrabold leading-tight tracking-normal text-white sm:text-3xl md:text-[2rem] lg:text-[2.35rem] xl:text-[2.65rem]">
+        <span class="animate-text" style="--base-delay: 140ms;">Reportes Detallados de </span>
+        <span class="reports-detail-accent animate-block inline-block" style="--base-delay: 380ms;">Ventas y Finanzas</span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 320ms;">
+    <div class="overflow-hidden">
+      <ul
+        class="reports-detail-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        data-manual-slider-track
+        aria-label="Reportes detallados de ventas y finanzas en Posmovi"
+      >
+        {reportSlides.map((slide) => (
+          <li
+            class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]"
+            data-manual-slider-slide
+          >
+            <span class="reports-detail-slide-badge">{slide.badge}</span>
+
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class="pointer-events-none h-full w-full object-cover object-top"
+              loading="lazy"
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={74}
+            />
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent"></div>
+
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <h3 class="text-xl font-bold leading-tight text-white sm:text-2xl">
+                {slide.title} <span class="reports-detail-accent">{slide.titleAccent}</span>
+              </h3>
+              <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-200 sm:text-base">{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class="flex h-12 list-none items-center justify-center gap-3 rounded-full bg-white/10 px-5 backdrop-blur-md" aria-label="Navegacion de reportes detallados">
+        {reportSlides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={[
+                "h-2 rounded-full transition-all duration-300",
+                index === 0 ? "w-6 bg-white" : "w-2 bg-white/45"
+              ]}
+              data-manual-slider-dot
+              aria-label={`Ver reporte detallado ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initDetailedReports = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initDetailedReports);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initDetailedReports);
+  } else {
+    initDetailedReports();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .reports-detail-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .reports-detail-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .reports-detail-badge {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(56, 189, 248, 0.18);
+    background: rgba(15, 23, 42, 0.55);
+    padding: 0.55rem 1rem;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    backdrop-filter: blur(10px);
+  }
+
+  .reports-detail-slide-badge {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .reports-detail-slide-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #818cf8 100%);
+    animation: rotateReportsDetailBadge 3s linear infinite;
+  }
+
+  .reports-detail-slide-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(10px);
+  }
+
+  @keyframes rotateReportsDetailBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reports-detail-track {
+      scroll-behavior: auto;
+    }
+
+    .reports-detail-slide-badge::before {
+      animation: none;
+    }
+  }
+</style>

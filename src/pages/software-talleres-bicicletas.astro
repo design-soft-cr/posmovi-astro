@@ -1,0 +1,42 @@
+---
+import Bodegas from "@components/talleres-bicicletas/Bodegas.astro";
+import CRM from "@components/talleres-bicicletas/CRM.astro";
+import Contabilidad from "@components/talleres-bicicletas/Contabilidad.astro";
+import DashboardGeneral from "@components/talleres-bicicletas/DashboardGeneral.astro";
+import DescargaApp from "@components/talleres-bicicletas/DescargaApp.astro";
+import FacturacionElectronica from "@components/talleres-bicicletas/FacturacionElectronica.astro";
+import FlujoFacturacionPorNegocio from "@components/FlujoFacturacionPorNegocio.astro";
+import GestionarNegocio from "@components/talleres-bicicletas/GestionarNegocio.astro";
+import Hero from "@components/talleres-bicicletas/Hero.astro";
+import Inventario from "@components/talleres-bicicletas/Inventario.astro";
+import Marcadas from "@components/talleres-bicicletas/Marcadas.astro";
+import RRHH from "@components/talleres-bicicletas/RRHH.astro";
+import Reportes from "@components/talleres-bicicletas/Reportes.astro";
+import RuteoEntregas from "@components/talleres-bicicletas/RuteoEntregas.astro";
+import SoftwarePuntoVenta from "@components/talleres-bicicletas/SoftwarePuntoVenta.astro";
+import TiendaLinea from "@components/talleres-bicicletas/TiendaLinea.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software POS para Taller de Bicicletas | Posmovi";
+const description = "Software POS para taller de bicicletas con ventas, inventario, caja, facturación electrónica, reportes y control operativo para talleres y tiendas de bicicletas.";
+const keywords = "software POS para taller de bicicletas, sistema para taller de bicicletas, punto de venta para bicicletas, inventario para taller de bicicletas, software para tiendas de bicicletas, facturación electrónica taller de bicicletas";
+---
+
+<MainLayout title={title} description={description} keywords={keywords} canonical="/software-talleres-bicicletas/">
+  <Hero />
+  <GestionarNegocio />
+  <SoftwarePuntoVenta />
+  <FlujoFacturacionPorNegocio variant="talleresBicicletas" />
+  <Inventario />
+  <TiendaLinea />
+  <CRM />
+  <Contabilidad />
+  <RRHH />
+  <Marcadas />
+  <DescargaApp />
+  <Bodegas />
+  <FacturacionElectronica />
+  <RuteoEntregas />
+  <Reportes />
+  <DashboardGeneral />
+</MainLayout>

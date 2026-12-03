@@ -1,0 +1,342 @@
+---
+import { Picture, Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import appStoreImg from "@images/download-on-the-apple-app-store.webp";
+import googlePlayImg from "@images/download-on-the-google-play-store.webp";
+import posAppImg from "@images/SoftwarePuntoVenta/SistemaPos-App.png";
+import posTabletImg from "@images/SoftwarePuntoVenta/SistemaPos-Tablet.png";
+import posWebImg from "@images/SoftwarePuntoVenta/SistemaPos.png";
+import posVideo from "@videos/SoftwarePuntoVenta/Posmovi-Facturacion.mp4";
+
+type PosSlide = {
+  alt: string;
+  badge: string;
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  text: string;
+  position: string;
+  showStores?: boolean;
+} & (
+  | { type: "image"; image: ImageMetadata }
+  | { type: "video"; video: string }
+);
+
+const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.posmoviapprn&hl=es&gl=US";
+const appStoreUrl = "https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB";
+
+const posSlides: PosSlide[] = [
+  {
+    type: "image",
+    image: posAppImg,
+    alt: "App móvil Posmovi para vender y facturar desde el teléfono celular",
+    badge: "Punto de venta móvil",
+    eyebrow: "Aplicación móvil POS",
+    title: "Tu negocio",
+    titleAccent: "en tu bolsillo",
+    text: "Vende desde tu teléfono celular en pasillos, eventos o entregas, con información sincronizada en tiempo real.",
+    position: "object-center",
+    showStores: true
+  },
+  {
+    type: "image",
+    image: posTabletImg,
+    alt: "Software de punto de venta Posmovi adaptable para tablets",
+    badge: "Experiencia táctil",
+    eyebrow: "Punto de venta en tablets",
+    title: "Mostrador",
+    titleAccent: "lento y saturado?",
+    text: "Ahorra espacio y agiliza la atención con un sistema fluido, moderno y adaptable a pantallas táctiles.",
+    position: "object-center",
+    showStores: true
+  },
+  {
+    type: "image",
+    image: posWebImg,
+    alt: "Módulo principal del sistema POS Posmovi para control de ventas y facturación",
+    badge: "Módulo de punto de venta",
+    eyebrow: "Ventas de mostrador",
+    title: "Cobros rápidos y",
+    titleAccent: "facturación sin errores",
+    text: "Acelera tus ventas y gestiona tu negocio con seguridad, rapidez y respaldo automático en la nube.",
+    position: "object-center"
+  },
+  {
+    type: "video",
+    video: posVideo,
+    alt: "Video del proceso de facturación y venta en Posmovi",
+    badge: "Proceso de compra",
+    eyebrow: "Facturación en segundos",
+    title: "Completa ventas en",
+    titleAccent: "tiempo récord",
+    text: "Emite comprobantes en segundos, evita filas largas y mantiene tu operación siempre conectada.",
+    position: "object-center"
+  }
+];
+
+interface Props {
+  tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
+}
+
+const { tone } = Astro.props;
+const isLight = Boolean(tone);
+---
+
+<section class:list={["relative isolate w-full overflow-hidden py-12 sm:py-14 lg:py-16", isLight ? `section-${tone}` : "bg-black text-white"]} id="software-punto-venta" aria-labelledby="software-pos-title">
+  {!isLight && (
+    <>
+    <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,#020617_48%,#000_100%)]"></div>
+    <div class="pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"></div>
+    <div class="pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+    </>
+  )}
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2 id="software-pos-title" class={isLight ? "section-heading max-w-5xl" : "max-w-5xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.35rem] xl:text-[2.65rem]"}>
+        <span class="animate-text" style="--base-delay: 100ms;">Software de </span>
+        <span class={isLight ? "title-accent animate-block inline-block" : "software-pos-title-accent animate-block inline-block"} style="--base-delay: 380ms;">Punto de Venta</span>
+      </h2>
+
+    </div>
+  </div>
+
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 350ms;">
+    <div class="overflow-hidden">
+      <ul
+        class="software-pos-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        data-manual-slider-track
+        aria-label="Vistas del software punto de venta Posmovi"
+      >
+        {posSlides.map((slide) => (
+          <li
+            class={isLight ? "relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]" : "relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]"}
+            data-manual-slider-slide
+          >
+            <span class={isLight ? "feature-badge" : "software-pos-badge"}>{slide.badge}</span>
+
+            {slide.type === "video" ? (
+              <video
+                data-src={slide.video}
+                loop
+                muted
+                playsinline
+                preload="none"
+                aria-label={slide.alt}
+                class:list={["js-software-pos-video h-full w-full object-cover pointer-events-none", slide.position]}
+              ></video>
+            ) : (
+              <Picture
+                src={slide.image}
+                alt={slide.alt}
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+                loading="lazy"
+                fetchpriority="auto"
+                widths={[480, 640, 828, 1080, 1280, 1440]}
+                sizes="(min-width: 1024px) 76vw, 84vw"
+                quality={74}
+              />
+            )}
+
+            <div class={isLight ? "pointer-events-none absolute inset-0 media-overlay" : "pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"}></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class={isLight ? "media-eyebrow small-text" : "mb-3 text-sm font-bold uppercase tracking-[0.16em] text-cyan-300 sm:text-base"}>{slide.eyebrow}</p>
+              <h3 class={isLight ? "card-heading media-title" : "text-xl font-bold leading-tight text-white sm:text-2xl"}>
+                {slide.title} <span class={isLight ? "title-accent-inverse" : "software-pos-title-accent"}>{slide.titleAccent}</span>
+              </h3>
+              <div class="mt-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <p class={isLight ? "max-w-2xl body-text media-text" : "max-w-2xl text-sm leading-6 text-slate-200 sm:text-base"}>{slide.text}</p>
+                {slide.showStores && (
+                  <div class="flex shrink-0 flex-wrap gap-3">
+                    <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" class="transition-transform hover:-translate-y-1">
+                      <Image
+                        src={googlePlayImg}
+                        alt="Descargar Posmovi en Google Play"
+                        class="h-10 w-auto sm:h-11"
+                        loading="lazy"
+                        widths={[120, 160, 200, 240]}
+                        sizes="(min-width: 640px) 10rem, 8rem"
+                        quality={88}
+                      />
+                    </a>
+                    <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" class="transition-transform hover:-translate-y-1">
+                      <Image
+                        src={appStoreImg}
+                        alt="Descargar Posmovi en App Store"
+                        class="h-10 w-auto sm:h-11"
+                        loading="lazy"
+                        widths={[120, 160, 200, 240]}
+                        sizes="(min-width: 640px) 10rem, 8rem"
+                        quality={88}
+                      />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class={isLight ? "dotnav" : "flex h-12 list-none items-center justify-center gap-3 rounded-full bg-white/10 px-5 backdrop-blur-md"} aria-label="Navegación de vistas del software punto de venta">
+        {posSlides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={isLight ? ["dotnav-button", index === 0 && "is-active"] : [
+                "h-2 rounded-full transition-all duration-300",
+                index === 0 ? "w-6 bg-white" : "w-2 bg-white/45"
+              ]}
+              data-manual-slider-dot
+              aria-label={`Ver vista ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const cleanupSoftwarePosVideos = () => {
+    const globalState = globalThis as typeof globalThis & { __softwarePosVideoCleanups?: WeakMap<HTMLVideoElement, () => void> };
+    const cleanups = globalState.__softwarePosVideoCleanups;
+    if (!cleanups) return;
+
+    document.querySelectorAll<HTMLVideoElement>(".js-software-pos-video").forEach((video) => {
+      cleanups.get(video)?.();
+    });
+  };
+
+  const initSoftwarePosVideos = () => {
+    const globalState = globalThis as typeof globalThis & { __softwarePosVideoCleanups?: WeakMap<HTMLVideoElement, () => void> };
+    const cleanups = globalState.__softwarePosVideoCleanups ??= new WeakMap();
+
+    document.querySelectorAll<HTMLVideoElement>(".js-software-pos-video").forEach((video) => {
+      if (cleanups.has(video)) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const target = entry.target as HTMLVideoElement;
+
+          if (entry.isIntersecting) {
+            if (target.dataset.src && !target.src) {
+              target.src = target.dataset.src;
+              target.removeAttribute("data-src");
+              target.load();
+            }
+
+            target.play().catch(() => {});
+          } else {
+            target.pause();
+          }
+        });
+      }, { threshold: 0.35 });
+
+      observer.observe(video);
+
+      cleanups.set(video, () => {
+        observer.disconnect();
+        video.pause();
+        cleanups.delete(video);
+      });
+    });
+  };
+
+  const initSoftwarePosSection = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+    initSoftwarePosVideos();
+  };
+
+  document.addEventListener("astro:before-swap", cleanupSoftwarePosVideos);
+  document.addEventListener("astro:page-load", initSoftwarePosSection);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSoftwarePosSection);
+  } else {
+    initSoftwarePosSection();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .software-pos-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .software-pos-title-accent {
+    background: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .software-pos-badge {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .software-pos-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #818cf8 100%);
+    animation: rotateSoftwarePosBadge 3s linear infinite;
+  }
+
+  .software-pos-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(10px);
+  }
+
+  @keyframes rotateSoftwarePosBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .software-pos-slider-track {
+      scroll-behavior: auto;
+    }
+
+    .software-pos-badge::before {
+      animation: none;
+    }
+  }
+</style>

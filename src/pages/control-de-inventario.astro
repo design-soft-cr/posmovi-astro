@@ -1,0 +1,31 @@
+---
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import Hero from "@components/control-inventario/Hero.astro";
+import Overview from "@components/control-inventario/Overview.astro";
+import PerfilProducto from "@components/control-inventario/PerfilProducto.astro";
+import RuteoEntregas from "@components/control-inventario/RuteoEntregas.astro";
+import SoftwareInventario from "@components/control-inventario/SoftwareInventario.astro";
+import TrasladoBodegas from "@components/control-inventario/TrasladoBodegas.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software de Control de Inventario para Negocios | Posmovi";
+const description =
+  "Software de control de inventario para administrar stock, bodegas, conteos, costos y ventas sincronizadas desde una sola plataforma.";
+const keywords =
+  "software de control de inventario, sistema de inventario, software de inventario para negocios, control de stock, inventario en tiempo real, control de bodegas, sistema de ventas e inventario, facturación e inventario";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="/control-de-inventario/"
+>
+  <Hero />
+  <Overview />
+  <SoftwareInventario />
+  <TrasladoBodegas />
+  <RuteoEntregas />
+  <PerfilProducto />
+  <DescargaApp />
+</MainLayout>

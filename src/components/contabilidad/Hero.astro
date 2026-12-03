@@ -1,0 +1,532 @@
+---
+import { Picture } from "astro:assets";
+import electronicaImg from "@images/GestionarNegocio/Sistema-Pos-Negocio-BG.webp";
+import inventarioImg from "@images/Hero/POSMOVI-Control-Inventario-BG-scaled.webp";
+import ecommerceImg from "@images/Hero/TiendaLinea.png";
+import rutasImg from "@images/Hero/RuteoPM.png";
+
+const slides = [
+  {
+    image: electronicaImg,
+    alt: "Sistema POS para despachos contables en Posmovi",
+    eyebrow: "Contabilidad",
+    title: "Cobros rápidos para cajas con alto movimiento",
+    text: "Agiliza filas, controla precios y vende con una interfaz pensada para despachos contables.",
+    position: "object-center"
+  },
+  {
+    image: inventarioImg,
+    alt: "Control de inventario para despachos contables con Posmovi",
+    eyebrow: "Inventario",
+    title: "Controla stock, rotacion y productos en tiempo real",
+    text: "Consulta existencias y movimientos de tu despacho contable desde una sola plataforma.",
+    position: "object-center"
+  },
+  {
+    image: ecommerceImg,
+    alt: "Canales de venta para despachos contables con Posmovi",
+    eyebrow: "Ventas digitales",
+    title: "Conecta mostrador, pedidos y catálogo online",
+    text: "Centraliza ventas presenciales y pedidos digitales sin duplicar trabajo.",
+    position: "object-center"
+  },
+  {
+    image: rutasImg,
+    alt: "Ruteo y entregas para despachos contables con Posmovi",
+    eyebrow: "Entregas",
+    title: "Organiza entregas y pedidos fuera del local",
+    text: "Da seguimiento a rutas y entregas de tu despacho contable con mejor control operativo.",
+    position: "object-center"
+  }
+];
+
+const sliderItems = [0, 1, 2].flatMap((group) =>
+  slides.map((slide, index) => ({
+    ...slide,
+    id: group === 1 ? `contabilidad-hero-slide-${index + 1}` : undefined,
+    index,
+    group,
+    clone: group !== 1,
+    priority: group === 1 && index === 0
+  }))
+);
+---
+
+<section
+  id="contabilidad-inicio"
+  class="relative isolate flex w-full flex-col overflow-hidden bg-black pt-10 text-white sm:pt-12 lg:pt-10"
+  aria-label="Sistema POS para despachos contables"
+>
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,rgba(0,87,217,0.28),transparent_34%),linear-gradient(180deg,#000_0%,#020617_54%,#000_100%)]"></div>
+  <div class="absolute bottom-24 right-0 -z-10 h-80 w-80 translate-x-1/3 rounded-full bg-cyan-400/20 blur-3xl md:bottom-28 md:h-[28rem] md:w-[28rem]"></div>
+  <div class="absolute inset-x-0 top-0 -z-10 h-24 bg-gradient-to-b from-black to-transparent"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h1 class="reveal-item max-w-5xl text-3xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-4xl md:text-[2.6rem] lg:text-[3rem]">
+        Sistema POS para <span class="hero-title-accent">Contabilidad</span>
+      </h1>
+
+    </div>
+  </div>
+
+  <div class="reveal-item relative z-10 mt-9 w-full pb-10 sm:mt-12 sm:pb-12 lg:pb-14" data-hero-slider>
+    <div class="overflow-hidden">
+      <ul
+        class="hero-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        aria-label="Vistas del sistema POS para despachos contables"
+        style="visibility: hidden;"
+      >
+        {sliderItems.map((slide) => (
+          <li
+            id={slide.id}
+            data-slide-index={slide.index}
+            data-loop-group={slide.group}
+            aria-hidden={slide.clone ? "true" : undefined}
+            class:list={[
+              "hero-slide relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]",
+              slide.clone ? "hero-slide-clone" : "hero-slide-real"
+            ]}
+          >
+            <span class="hero-feature-badge">{slide.eyebrow}</span>
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+              loading={slide.priority ? "eager" : "lazy"}
+              fetchpriority={slide.priority ? "high" : "auto"}
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={72}
+            />
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-8 md:p-10">
+              <div class="max-w-3xl text-left">
+                <h2 class="text-xl font-bold leading-tight text-white sm:text-2xl">{slide.title}</h2>
+                <p class="mt-3 max-w-xl text-sm leading-6 text-slate-200 sm:text-base">{slide.text}</p>
+              </div>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center gap-4 px-4">
+      <ul class="flex h-12 list-none items-center justify-center gap-3 rounded-full bg-white/10 px-5 backdrop-blur-md" aria-label="Navegacion del hero de despachos contables">
+        {slides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={[
+                "hero-slider-dot h-2 rounded-full transition-all duration-300",
+                index === 0 ? "w-6 bg-white" : "w-2 bg-white/45"
+              ]}
+              data-target-index={index}
+              aria-label={`Ver imagen ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+
+      <button
+        type="button"
+        class="hero-slider-toggle relative flex h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white/85 backdrop-blur-md transition-colors hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-300"
+        aria-label="Pausar carrusel"
+        aria-pressed="true"
+      >
+        <svg class="hero-icon-play absolute h-full w-full opacity-0 transition-opacity duration-200" fill="currentColor" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="m23.7555 36.6237c.4478 0 .8598-.1343 1.4241-.4568l10.9178-6.3322c.8598-.5016 1.3614-1.021 1.3614-1.8361 0-.8061-.5016-1.3255-1.3614-1.8271l-10.9178-6.3322c-.5643-.3314-.9762-.4657-1.4241-.4657-.9315 0-1.7555.7165-1.7555 1.9435v13.3629c0 1.227.824 1.9435 1.7555 1.9435z"></path>
+        </svg>
+        <svg class="hero-icon-pause absolute h-full w-full opacity-100 transition-opacity duration-200" fill="currentColor" viewBox="0 0 56 56" aria-hidden="true">
+          <path d="m21.7334 36.67h2.5342c1.1483 0 1.7324-.5796 1.7324-1.7193v-13.9015c0-1.12-.5841-1.6898-1.7324-1.7193h-2.5342c-1.1483 0-1.7324.5698-1.7324 1.7193v13.9015c-.0297 1.1396.5544 1.7193 1.7324 1.7193zm9.9992 0h2.5347c1.1485 0 1.7327-.5796 1.7327-1.7193v-13.9015c0-1.12-.5842-1.7193-1.7327-1.7193h-2.5347c-1.1485 0-1.7327.5698-1.7327 1.7193v13.9015c0 1.1396.5545 1.7193 1.7327 1.7193z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initializeHeroSlider() {
+    const root = document.querySelector("[data-hero-slider]");
+    if (!root) return;
+
+    const globalState = globalThis as typeof globalThis & { __heroSliderCleanups?: WeakMap<Element, () => void> };
+    const cleanups = globalState.__heroSliderCleanups ??= new WeakMap();
+    if (cleanups.get(root)) return;
+
+    const heroSection = document.getElementById("contabilidad-inicio");
+    const trackElement = root.querySelector<HTMLElement>(".hero-slider-track");
+    const allSlides = Array.from(root.querySelectorAll(".hero-slide")) as HTMLElement[];
+    const slides = Array.from(root.querySelectorAll(".hero-slide-real")) as HTMLElement[];
+    const dots = Array.from(root.querySelectorAll(".hero-slider-dot")) as HTMLElement[];
+    const btnToggleElement = root.querySelector<HTMLElement>(".hero-slider-toggle");
+    const iconPlayElement = root.querySelector<HTMLElement>(".hero-icon-play");
+    const iconPauseElement = root.querySelector<HTMLElement>(".hero-icon-pause");
+
+    if (!trackElement || allSlides.length === 0 || slides.length === 0 || !btnToggleElement || !iconPlayElement || !iconPauseElement) return;
+
+    const track = trackElement;
+    const btnToggle = btnToggleElement;
+    const iconPlay = iconPlayElement;
+    const iconPause = iconPauseElement;
+    const middleStart = slides.length;
+    let currentIndex = 0;
+    let currentPosition = middleStart;
+    let autoPlayTimer: number | undefined;
+    let resumeTimer: number | undefined;
+    let loopResetTimer: number | undefined;
+    let loopResetFrame = 0;
+    let initTimer: number | undefined;
+    let jumping = false;
+    let isVisible = false;
+    let userInteracting = false;
+    let playing = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    function scrollToSlide(target: HTMLElement | undefined, behavior: ScrollBehavior = "smooth") {
+      if (!target) return;
+      const left = target.offsetLeft - track.clientWidth / 2 + target.clientWidth / 2;
+      track.scrollTo({ left, behavior });
+    }
+
+    function updateNavigation() {
+      dots.forEach((dot, index) => {
+        const active = index === currentIndex;
+        dot.classList.toggle("w-6", active);
+        dot.classList.toggle("bg-white", active);
+        dot.classList.toggle("w-2", !active);
+        dot.classList.toggle("bg-white/45", !active);
+        dot.setAttribute("aria-current", active ? "true" : "false");
+      });
+    }
+
+    function updateToggle() {
+      iconPlay.classList.toggle("opacity-100", !playing);
+      iconPlay.classList.toggle("opacity-0", playing);
+      iconPause.classList.toggle("opacity-100", playing);
+      iconPause.classList.toggle("opacity-0", !playing);
+      btnToggle.setAttribute("aria-label", playing ? "Pausar carrusel" : "Reproducir carrusel");
+      btnToggle.setAttribute("aria-pressed", playing ? "true" : "false");
+    }
+
+    function stopTimers() {
+      clearInterval(autoPlayTimer);
+      clearTimeout(resumeTimer);
+      clearTimeout(loopResetTimer);
+      cancelAnimationFrame(loopResetFrame);
+      clearTimeout(initTimer);
+    }
+
+    function resetToMiddlePosition(slideIndex: number) {
+      const realElement = slides[slideIndex];
+      if (!realElement) return;
+
+      jumping = true;
+      track.style.scrollBehavior = "auto";
+      track.style.scrollSnapType = "none";
+      currentIndex = slideIndex;
+      currentPosition = middleStart + slideIndex;
+      updateNavigation();
+      scrollToSlide(realElement, "auto");
+
+      requestAnimationFrame(() => {
+        track.style.scrollBehavior = "smooth";
+        track.style.scrollSnapType = "x mandatory";
+        requestAnimationFrame(() => {
+          jumping = false;
+        });
+      });
+    }
+
+    function normalizeWhenSettled(position: number) {
+      const cloneElement = allSlides[position];
+      if (!cloneElement) return;
+
+      const slideIndex = Number(cloneElement.dataset.slideIndex) || 0;
+      let previousLeft = track.scrollLeft;
+      let stableFrames = 0;
+      let checkedFrames = 0;
+
+      function checkPosition(): void {
+        if (jumping) return;
+
+        checkedFrames += 1;
+        if (Math.abs(track.scrollLeft - previousLeft) < 0.35) {
+          stableFrames += 1;
+        } else {
+          stableFrames = 0;
+        }
+        previousLeft = track.scrollLeft;
+
+        if (stableFrames >= 8 || checkedFrames >= 45) {
+          resetToMiddlePosition(slideIndex);
+          return;
+        }
+
+        loopResetFrame = window.requestAnimationFrame(checkPosition);
+      }
+
+      window.cancelAnimationFrame(loopResetFrame);
+      loopResetFrame = window.requestAnimationFrame(checkPosition);
+    }
+
+    function nextSlide() {
+      if (jumping) return;
+      if (currentPosition < middleStart || currentPosition >= middleStart + slides.length) {
+        resetToMiddlePosition(currentIndex);
+        window.requestAnimationFrame(() => {
+          scrollToSlide(allSlides[middleStart + currentIndex + 1] || allSlides[middleStart]);
+        });
+        return;
+      }
+      scrollToSlide(allSlides[currentPosition + 1] || allSlides[middleStart]);
+    }
+
+    function playSlider() {
+      clearInterval(autoPlayTimer);
+      if (playing && isVisible) autoPlayTimer = window.setInterval(nextSlide, 4500);
+    }
+
+    function handleInteraction() {
+      userInteracting = true;
+      clearInterval(autoPlayTimer);
+      clearTimeout(resumeTimer);
+      clearTimeout(loopResetTimer);
+      cancelAnimationFrame(loopResetFrame);
+      if (playing && isVisible) {
+        resumeTimer = window.setTimeout(() => {
+          userInteracting = false;
+          playSlider();
+        }, 3000);
+      }
+    }
+
+    track.style.scrollBehavior = "auto";
+    track.style.scrollSnapType = "none";
+    scrollToSlide(slides[0], "auto");
+    track.style.visibility = "visible";
+
+    initTimer = window.setTimeout(() => {
+      track.style.scrollBehavior = "smooth";
+      track.style.scrollSnapType = "x mandatory";
+    }, 150);
+
+    btnToggle.addEventListener("click", () => {
+      playing = !playing;
+      updateToggle();
+      if (playing) {
+        playSlider();
+      } else {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+      }
+    }, { signal });
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener("click", () => {
+        if (jumping) return;
+        handleInteraction();
+        currentIndex = index;
+        currentPosition = middleStart + index;
+        updateNavigation();
+        scrollToSlide(slides[index]);
+      }, { signal });
+    });
+
+    track.addEventListener("scroll", () => {
+      if (jumping || track.style.scrollBehavior === "auto") return;
+      if (userInteracting) handleInteraction();
+
+      const center = track.scrollLeft + track.clientWidth / 2;
+      let closestPosition = currentPosition;
+      let minPositionDistance = Infinity;
+
+      allSlides.forEach((slide, position) => {
+        const slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+        const distance = Math.abs(center - slideCenter);
+        if (distance < minPositionDistance) {
+          minPositionDistance = distance;
+          closestPosition = position;
+        }
+      });
+
+      currentPosition = closestPosition;
+      const closestIndex = Number(allSlides[currentPosition]?.dataset.slideIndex) || 0;
+      if (currentIndex !== closestIndex) {
+        currentIndex = closestIndex;
+        updateNavigation();
+      }
+
+      const group = allSlides[currentPosition]?.dataset.loopGroup;
+      if (group && group !== "1") {
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        loopResetTimer = window.setTimeout(() => normalizeWhenSettled(currentPosition), 80);
+      }
+    }, { passive: true, signal });
+
+    const visibilityObserver = new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      if (isVisible) {
+        playSlider();
+      } else {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        userInteracting = false;
+      }
+    }, { threshold: 0.2 });
+
+    visibilityObserver.observe(heroSection || root);
+
+    function handleVisibilityChange() {
+      if (document.hidden) {
+        clearInterval(autoPlayTimer);
+        clearTimeout(resumeTimer);
+        clearTimeout(loopResetTimer);
+        cancelAnimationFrame(loopResetFrame);
+        userInteracting = false;
+      } else {
+        playSlider();
+      }
+    }
+
+    document.addEventListener("visibilitychange", handleVisibilityChange, { signal });
+    track.addEventListener("pointerdown", handleInteraction, { passive: true, signal });
+    track.addEventListener("touchstart", handleInteraction, { passive: true, signal });
+    track.addEventListener("wheel", handleInteraction, { passive: true, signal });
+
+    cleanups.set(root, () => {
+      stopTimers();
+      visibilityObserver.disconnect();
+      controller.abort();
+      cleanups.delete(root);
+    });
+
+    updateNavigation();
+    updateToggle();
+  }
+
+  document.addEventListener("astro:before-swap", () => {
+    const globalState = globalThis as typeof globalThis & { __heroSliderCleanups?: WeakMap<Element, () => void> };
+    const cleanups = globalState.__heroSliderCleanups;
+    if (!cleanups) return;
+    document.querySelectorAll("[data-hero-slider]").forEach((root) => {
+      cleanups.get(root)?.();
+    });
+  });
+
+  document.addEventListener("astro:page-load", initializeHeroSlider);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeHeroSlider, { once: true });
+  } else {
+    initializeHeroSlider();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .hero-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .hero-title-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .hero-feature-badge {
+    position: absolute;
+    display: inline-flex;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #818cf8 100%);
+    animation: rotateHeroBadge 3s linear infinite;
+  }
+
+  .hero-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(10px);
+  }
+
+  @keyframes rotateHeroBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reveal-item {
+    opacity: 0;
+    will-change: transform, opacity;
+    animation: fadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  }
+
+  .reveal-item:nth-child(1) { animation-delay: 0.1s; }
+  .reveal-item:nth-child(2) { animation-delay: 0.2s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-item {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-slider-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

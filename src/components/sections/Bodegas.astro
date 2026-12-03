@@ -1,0 +1,175 @@
+---
+import { Picture } from "astro:assets";
+import bodegasImg from "@images/Bodega/Bodegas.png";
+import historicoImg from "@images/Bodega/HistoricoPedidos.png";
+import pedidoAceptadoImg from "@images/Bodega/TranferenciaProducto-PedidoAceptado.png";
+import pedidoRealizadoImg from "@images/Bodega/TranferenciaProducto-PedidoRealizado.png";
+import solicitudesImg from "@images/Bodega/TranferenciaProducto-SolicitudesRecibidas.png";
+
+const warehouseSlides = [
+  {
+    image: pedidoRealizadoImg,
+    alt: "Gestión de transferencia de productos y pedidos entre sucursales en Posmovi",
+    badge: "Pedidos Realizados",
+    eyebrow: "Control de Traslados",
+    title: "Transferencia de",
+    titleAccent: "productos",
+    text: "Gestiona traslados de mercadería. Controla pedidos en espera, en trámite, aprobados y rechazados fácilmente.",
+    position: "object-top"
+  },
+  {
+    image: pedidoAceptadoImg,
+    alt: "Visualización de pedidos de inventario aceptados de otras bodegas",
+    badge: "Pedidos Aceptados",
+    eyebrow: "Mercaderia Entrante",
+    title: "Recepción de",
+    titleAccent: "mercaderia",
+    text: "Revisa los traslados aprobados por otras bodegas que están listos para ingresar a tu inventario físico.",
+    position: "object-top"
+  },
+  {
+    image: solicitudesImg,
+    alt: "Panel de solicitudes de inventario recibidas de otras tiendas o sucursales",
+    badge: "Solicitudes Recibidas",
+    eyebrow: "Gestión de Aprobaciones",
+    title: "Peticiones de",
+    titleAccent: "otras sucursales",
+    text: "Revisa las solicitudes de productos enviadas por otras tiendas y aprueba o rechaza los envíos rápidamente.",
+    position: "object-top"
+  },
+  {
+    image: historicoImg,
+    alt: "Historial completo de pedidos de traslado de mercaderia enviados y rechazados",
+    badge: "Histórico de Pedidos",
+    eyebrow: "Auditoría de Movimientos",
+    title: "Registro histórico",
+    titleAccent: "detallado",
+    text: "Mantén una auditoría completa de envíos exitosos y traslados rechazados entre todos tus locales comerciales.",
+    position: "object-top"
+  },
+  {
+    image: bodegasImg,
+    alt: "Administración y listado de múltiples bodegas y sucursales en sistema de inventario",
+    badge: "Múltiples Ubicaciones",
+    eyebrow: "Red de Almacenamiento",
+    title: "Gestión central de",
+    titleAccent: "bodegas",
+    text: "Administra todas las ubicaciones de almacenamiento de tu empresa y controla el inventario de cada una por separado.",
+    position: "object-top"
+  }
+];
+
+interface Props {
+  tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
+}
+
+const { tone = "surface" } = Astro.props;
+---
+
+<section class={`relative isolate w-full overflow-hidden py-12 sm:py-14 lg:py-16 section-${tone}`} id="software-traslado-bodegas" aria-labelledby="bodegas-title">
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2 id="bodegas-title" class="section-heading max-w-5xl">
+        <span class="animate-text" style="--base-delay: 100ms;">Software de </span>
+        <span class="title-accent animate-block inline-block" style="--base-delay: 380ms;">Traslado de Bodegas</span>
+      </h2>
+
+    </div>
+  </div>
+
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 350ms;">
+    <div class="overflow-hidden">
+      <ul
+        class="warehouse-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        data-manual-slider-track
+        aria-label="Vistas del software de traslado de bodegas Posmovi"
+      >
+        {warehouseSlides.map((slide) => (
+          <li
+            class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]"
+            data-manual-slider-slide
+          >
+            <span class="feature-badge">{slide.badge}</span>
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+              loading="lazy"
+              fetchpriority="auto"
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={74}
+            />
+
+            <div class="pointer-events-none absolute inset-0 media-overlay"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class="media-eyebrow small-text">{slide.eyebrow}</p>
+              <h3 class="card-heading media-title">
+                {slide.title} <span class="title-accent-inverse">{slide.titleAccent}</span>
+              </h3>
+              <p class="mt-3 max-w-2xl body-text media-text">{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class="dotnav" aria-label="Navegación de traslado de bodegas">
+        {warehouseSlides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["dotnav-button", index === 0 && "is-active"]}
+              data-manual-slider-dot
+              aria-label={`Ver traslado de bodegas ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initBodegas = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initBodegas);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBodegas);
+  } else {
+    initBodegas();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .warehouse-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .warehouse-slider-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

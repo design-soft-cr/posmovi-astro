@@ -1,0 +1,37 @@
+---
+import Hero from "@components/barberias/Hero.astro";
+import Operacion from "@components/barberias/Operacion.astro";
+import Funciones from "@components/barberias/Funciones.astro";
+import Cierre from "@components/barberias/Cierre.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const pageUrl = "https://posmovi.com/software-pos-barberias/";
+const description = "Software POS para barberías con ventas de servicios y productos, inventario, caja, facturación electrónica, tienda en línea y reportes en POSMOVI.";
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "POSMOVI para Barberías",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software POS para barberías",
+  operatingSystem: "Web, iOS, Android",
+  url: pageUrl,
+  description,
+  provider: { "@type": "Organization", name: "POSMOVI", url: "https://posmovi.com/" }
+};
+---
+
+<MainLayout
+  title="Software POS para Barberías | POSMOVI"
+  description={description}
+  keywords="software POS para barberías, sistema POS para barberías, punto de venta para barberías, inventario para barberías, facturación electrónica para barberías"
+  canonical="/software-pos-barberias/"
+  ogImage="/og/posmovi-software-para-negocios.webp"
+  ogImageAlt="Software POS de POSMOVI para barberías"
+  breadcrumbs={[{ name: "Inicio", item: "/" }, { name: "Software POS para Barberías", item: "/software-pos-barberias/" }]}
+  structuredData={softwareSchema}
+>
+  <Hero />
+  <Operacion />
+  <Funciones />
+  <Cierre />
+</MainLayout>

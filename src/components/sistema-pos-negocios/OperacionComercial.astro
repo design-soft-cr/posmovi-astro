@@ -1,0 +1,53 @@
+---
+const operations = [
+  {
+    title: "Cajas y usuarios",
+    text: "Organiza el trabajo del mostrador con usuarios, movimientos de caja y trazabilidad sobre las ventas realizadas durante la jornada."
+  },
+  {
+    title: "Ventas e inventario",
+    text: "Conecta cada venta con productos y existencias para reducir actualizaciones manuales y consultar los movimientos del inventario."
+  },
+  {
+    title: "Sucursales y crecimiento",
+    text: "Centraliza la información operativa de una o varias ubicaciones y amplía usuarios, reportes o módulos conforme crece el negocio."
+  },
+  {
+    title: "Punto de venta móvil",
+    text: "Vende y consulta la operación desde la aplicación móvil. A partir del plan Pro, la app incluye facturación offline para escenarios compatibles."
+  }
+];
+---
+
+<section class="relative isolate overflow-hidden bg-slate-950 py-14 text-white sm:py-16 lg:py-20" aria-labelledby="operacion-sistema-pos-title">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_14%_20%,rgba(34,211,238,0.1),transparent_30%),linear-gradient(180deg,#020617_0%,#07111f_52%,#020617_100%)]"></div>
+  <div class="container mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto max-w-6xl">
+      <div class="max-w-4xl">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Operación comercial</p>
+        <h2 id="operacion-sistema-pos-title" class="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[3rem]">Un sistema POS para vender y administrar el negocio</h2>
+        <p class="mt-6 text-base leading-7 text-slate-300 sm:text-lg">POSMOVI reúne punto de venta, caja, inventario, facturación electrónica y reportes para que la información de la venta continúe disponible en el resto de la operación.</p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2">
+        {operations.map((operation, index) => (
+          <article class="rounded-2xl border border-white/10 bg-white/[0.045] p-6 shadow-[0_18px_45px_rgba(0,0,0,0.2)]">
+            <div class="flex items-start gap-4">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-cyan-300/25 bg-cyan-300/10 text-sm font-black text-cyan-200">{index + 1}</span>
+              <div>
+                <h3 class="text-xl font-bold text-white">{operation.title}</h3>
+                <p class="mt-3 leading-7 text-slate-300">{operation.text}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="mt-8 rounded-2xl border border-cyan-300/20 bg-cyan-300/[0.07] p-6 sm:p-7">
+        <h3 class="text-xl font-bold text-white">Facturación offline con alcance claro</h3>
+        <p class="mt-3 max-w-4xl leading-7 text-slate-200">La función offline pertenece a la aplicación móvil y está incluida desde el plan Pro. Permite seguir registrando ventas y facturando cuando falla la conexión, para sincronizar la información al recuperar internet. El sistema web no se presenta como una plataforma completamente offline.</p>
+        <a href="/precios/" class="mt-4 inline-flex font-bold text-cyan-300 underline decoration-cyan-300/60 underline-offset-4 transition hover:text-cyan-100">Comparar planes y funciones</a>
+      </div>
+    </div>
+  </div>
+</section>

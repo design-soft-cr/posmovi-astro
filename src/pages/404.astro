@@ -1,0 +1,337 @@
+---
+import { Picture } from "astro:assets";
+import inventoryPosmoviImg from "@images/INVENTARIO-POSMOVI.webp";
+import MainLayout from "@layouts/MainLayout.astro";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+
+const whatsappSupportUrl =
+  "https://wa.me/50683041303?text=Hola,%20necesito%20ayuda%20con%20una%20página%20404";
+const supportEmailUrl = "mailto:soporte@posmovi.com?subject=Ayuda%20con%20página%20404";
+const supportPhoneUrl = "tel:+50627641212";
+---
+
+<MainLayout
+  title="Página no encontrada | Posmovi"
+  description="La página que buscas no está disponible. Regresa al inicio o contacta a Posmovi para recibir ayuda."
+  canonical="/404/"
+  noindex={true}
+>
+  <section class="relative isolate overflow-hidden bg-black text-white">
+    <div class="posmovi-404-particles" aria-hidden="true"></div>
+
+    <div class="mx-auto grid min-h-screen max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 md:px-12 lg:grid-cols-[minmax(0,1fr)_minmax(24rem,34rem)] lg:gap-14">
+      <div class="relative">
+        <p class="text-[4.5rem] font-black leading-none text-transparent sm:text-[5.5rem] lg:text-[7.5rem] bg-[linear-gradient(100deg,#a6dcff_0%,#5dbbff_20%,#2fa7f7_45%,#1d73c5_70%,#1251a1_100%)] bg-clip-text drop-shadow-[0_8px_30px_rgba(83,182,255,0.22)]">
+          404
+        </p>
+        <h1 class="mt-4 max-w-2xl text-lg font-bold leading-tight text-white sm:text-xl lg:text-[1.65rem]">
+          ¡Ups! Página no encontrada
+        </h1>
+        <p class="mt-4 max-w-2xl text-sm leading-6 text-slate-300 sm:text-base">
+          Lo sentimos, la página que estás buscando no existe o ha sido movida. Por favor, verifica la URL o regresa al inicio.
+        </p>
+
+        <div class="mt-8">
+          <a
+            href="/"
+            class="posmovi-404-return inline-flex items-center gap-2 px-5 py-2 text-[13px] font-semibold text-white"
+          >
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6" stroke-linecap="round" stroke-linejoin="round"></polyline>
+              <path d="M20 12H9" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>Volver a la página principal</span>
+          </a>
+        </div>
+
+        <div class="mt-10 grid gap-3 sm:max-w-2xl">
+          <h2 class="text-lg font-bold text-white">¿Necesitas ayuda?</h2>
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200 backdrop-blur-md">
+            <div class="flex items-center gap-3">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#0f2f5a_0%,#1a4f92_100%)] text-white shadow-[0_4px_12px_rgba(33,150,243,0.22)]">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span>Verifica que la URL esté correctamente escrita</span>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200 backdrop-blur-md">
+            <div class="flex items-center gap-3">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#0f2f5a_0%,#1a4f92_100%)] text-white shadow-[0_4px_12px_rgba(33,150,243,0.22)]">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span>Regresa a la página de inicio</span>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-slate-200 backdrop-blur-md">
+            <div class="flex items-center gap-3">
+              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#0f2f5a_0%,#1a4f92_100%)] text-white shadow-[0_4px_12px_rgba(33,150,243,0.22)]">
+                <svg viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                  <path d="m5 13 4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+              </span>
+              <span>Contacta con el soporte técnico si el problema persiste</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-5">
+        <div class="posmovi-404-image-wrap">
+          <Picture
+            src={inventoryPosmoviImg}
+            alt="POSMOVI"
+            class="posmovi-404-hero-img"
+            formats={["avif", "webp"]}
+            loading="eager"
+          />
+        </div>
+
+        <div class="posmovi-404-support">
+          <div class="flex items-start gap-4">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-cyan-400/10 text-cyan-200 shadow-[0_10px_24px_rgba(34,211,238,0.14)]">
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-xl font-bold text-white">¿Todavía necesitas ayuda?</h2>
+              <p class="mt-3 text-sm leading-6 text-slate-300">
+                Nuestro equipo de atención al cliente te ayudará con lo que necesites.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex flex-col items-start gap-3">
+            <a
+              href={whatsappSupportUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              class="inline-flex w-fit items-center gap-3 rounded-xl border border-emerald-400/30 bg-[linear-gradient(180deg,rgba(3,50,33,0.9),rgba(3,40,27,0.9))] px-4 py-3 text-sm font-bold text-[#c8ffe1] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(16,185,129,0.2)]"
+            >
+              <span class="h-5 w-5 [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-[#25D366]" set:html={whatsappIcon}></span>
+              <span>WhatsApp: +506 8304 1303</span>
+            </a>
+            <a
+              href={supportEmailUrl}
+              class="inline-flex w-fit items-center gap-3 rounded-xl border border-cyan-400/25 bg-[linear-gradient(180deg,rgba(3,39,47,0.9),rgba(2,31,38,0.9))] px-4 py-3 text-sm font-bold text-[#c6f7ff] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(6,182,212,0.18)]"
+            >
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>soporte@posmovi.com</span>
+            </a>
+            <a
+              href={supportPhoneUrl}
+              class="inline-flex w-fit items-center gap-3 rounded-xl border border-sky-400/25 bg-[linear-gradient(180deg,rgba(6,21,54,0.92),rgba(4,16,40,0.92))] px-4 py-3 text-sm font-bold text-[#d8e7ff] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(59,130,246,0.18)]"
+            >
+              <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>Tel: +506 2764-1212</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style is:global>
+  .posmovi-404-particles {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .posmovi-404-particle {
+    position: absolute;
+    border-radius: 999px;
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.25));
+    animation: posmovi404Twinkle 3.2s ease-in-out infinite;
+  }
+
+  .posmovi-404-particle-lg {
+    width: 4px;
+    height: 4px;
+    background: #eaf4ff;
+    box-shadow: 0 0 12px rgba(100, 181, 246, 0.75);
+  }
+
+  .posmovi-404-particle-md {
+    width: 3px;
+    height: 3px;
+    background: #d8ecff;
+    box-shadow: 0 0 10px rgba(100, 181, 246, 0.6);
+  }
+
+  .posmovi-404-particle-sm {
+    width: 2px;
+    height: 2px;
+    background: #cfe6ff;
+    box-shadow: 0 0 8px rgba(100, 181, 246, 0.45);
+  }
+
+  .posmovi-404-image-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 24px;
+    background: radial-gradient(120% 120% at 50% 50%, #0a1426 0%, #091326 60%, #060c19 100%);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  .posmovi-404-image-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 5%, rgb(0, 0, 0) 65%);
+  }
+
+  .posmovi-404-image-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(120% 120% at 50% 50%, rgba(0, 0, 0, 0) 35%, rgba(3, 8, 20, 0.5) 70%, rgba(2, 6, 14, 0.85) 100%);
+  }
+
+  .posmovi-404-image-wrap picture {
+    display: block;
+    width: 100%;
+    background: transparent;
+  }
+
+  .posmovi-404-hero-img,
+  .posmovi-404-image-wrap img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+    object-fit: cover;
+    filter: brightness(0.98);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  .posmovi-404-return {
+    border: 1.5px solid transparent;
+    border-radius: 999px;
+    background:
+      linear-gradient(135deg, #1d73c5 0%, #2fa7f7 100%) padding-box,
+      linear-gradient(135deg, #10315a 0%, #1a4f92 50%, #5bb1ff 100%) border-box;
+    box-shadow: 0 0 20px rgba(33, 150, 243, 0.18), 0 8px 24px rgba(0, 0, 0, 0.36);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  }
+
+  .posmovi-404-return:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(33, 150, 243, 0.26), 0 12px 32px rgba(0, 0, 0, 0.42);
+    background:
+      linear-gradient(135deg, #1251a1 0%, #1d73c5 100%) padding-box,
+      linear-gradient(135deg, #10315a 0%, #1a4f92 50%, #5bb1ff 100%) border-box;
+  }
+
+  .posmovi-404-support {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    padding: 1.25rem;
+    background:
+      linear-gradient(180deg, rgba(9, 15, 30, 0.03), rgba(7, 12, 22, 0.02)) padding-box,
+      linear-gradient(140deg, rgba(33, 150, 243, 0.2), rgba(21, 101, 192, 0.12), rgba(255, 255, 255, 0.04)) border-box;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(14px);
+  }
+
+  .posmovi-404-support::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    pointer-events: none;
+    background: radial-gradient(120% 80% at 10% 0%, rgba(100, 181, 246, 0.04), transparent 55%);
+  }
+
+  @keyframes posmovi404Twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: scale(1);
+    }
+
+    50% {
+      opacity: 0.95;
+      transform: scale(1.7);
+    }
+  }
+
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const particlesContainer = document.querySelector(".posmovi-404-particles");
+    if (!particlesContainer || particlesContainer.childElementCount > 0) return;
+
+    const particlesData = [
+      { l: "5%", t: "12%", d: ".1s", r: "2.6s", s: "lg" },
+      { l: "15%", t: "36%", d: "1.2s", r: "3.1s", s: "md" },
+      { l: "25%", t: "72%", d: ".6s", r: "2.4s", s: "sm" },
+      { l: "35%", t: "18%", d: ".9s", r: "2.9s", s: "sm" },
+      { l: "45%", t: "58%", d: ".2s", r: "3.2s", s: "md" },
+      { l: "55%", t: "28%", d: "1.4s", r: "2.7s", s: "lg" },
+      { l: "65%", t: "14%", d: ".3s", r: "3.4s", s: "sm" },
+      { l: "75%", t: "44%", d: "1.1s", r: "2.8s", s: "md" },
+      { l: "85%", t: "70%", d: ".5s", r: "3.6s", s: "sm" },
+      { l: "93%", t: "26%", d: "1.6s", r: "2.5s", s: "sm" },
+      { l: "10%", t: "82%", d: ".4s", r: "3.8s", s: "sm" },
+      { l: "20%", t: "8%", d: "1.8s", r: "2.3s", s: "sm" },
+      { l: "30%", t: "46%", d: ".7s", r: "3.3s", s: "sm" },
+      { l: "40%", t: "86%", d: "1.3s", r: "2.6s", s: "sm" },
+      { l: "50%", t: "6%", d: ".2s", r: "3.9s", s: "sm" },
+      { l: "60%", t: "64%", d: "1.9s", r: "2.7s", s: "sm" },
+      { l: "70%", t: "34%", d: ".8s", r: "3.0s", s: "sm" },
+      { l: "80%", t: "12%", d: "1.7s", r: "2.4s", s: "sm" },
+      { l: "90%", t: "52%", d: ".1s", r: "3.5s", s: "sm" },
+      { l: "12%", t: "60%", d: "1.5s", r: "2.9s", s: "sm" },
+      { l: "8%", t: "28%", d: ".6s", r: "3.2s", s: "sm" },
+      { l: "18%", t: "92%", d: "1.1s", r: "2.6s", s: "sm" },
+      { l: "28%", t: "56%", d: ".9s", r: "3.7s", s: "sm" },
+      { l: "38%", t: "10%", d: ".4s", r: "2.8s", s: "sm" },
+      { l: "48%", t: "40%", d: "1.4s", r: "3.1s", s: "sm" },
+      { l: "58%", t: "90%", d: ".7s", r: "2.5s", s: "sm" },
+      { l: "68%", t: "50%", d: "1.2s", r: "3.3s", s: "sm" },
+      { l: "78%", t: "22%", d: ".3s", r: "2.6s", s: "sm" },
+      { l: "88%", t: "84%", d: "1.6s", r: "3.4s", s: "sm" }
+    ];
+
+    const fragment = document.createDocumentFragment();
+
+    particlesData.forEach((particleData) => {
+      const particle = document.createElement("div");
+      particle.className = `posmovi-404-particle posmovi-404-particle-${particleData.s}`;
+      particle.style.left = particleData.l;
+      particle.style.top = particleData.t;
+      particle.style.animationDelay = particleData.d;
+      particle.style.animationDuration = particleData.r;
+      fragment.appendChild(particle);
+    });
+
+    particlesContainer.appendChild(fragment);
+  });
+</script>

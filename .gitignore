@@ -22,3 +22,24 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+.codex/config.toml
+
+# Local agent configuration and skills
+/.agents/
+/.claude/
+/.github/
+/CLAUDE.md
+/AGENTS.md
+/skills-lock.json
+/public/app/
+
+# engineering-squad-astro: secretos y archivos sensibles
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.pfx
+*.p12
+public/register/error_log

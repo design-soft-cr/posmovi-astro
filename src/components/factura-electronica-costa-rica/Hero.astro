@@ -1,0 +1,78 @@
+---
+import { Image } from "astro:assets";
+import heroImg from "@images/facturacion-electronica-4.4/hero-factura-electronica-4-4-costa-rica.png";
+
+const heroFeatures = [
+  {
+    title: "Factura sin duplicar trabajo",
+    text: "Conecta comprobantes, ventas, caja e inventario.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 3h7l5 5v13H7z"/><path stroke-linecap="round" stroke-linejoin="round" d="M14 3v5h5M9 13h6M9 17h6"/></svg>`
+  },
+  {
+    title: "Opera desde distintos dispositivos",
+    text: "Trabaja desde web, tablet o celular.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m4-9.5c0-1.38-1.79-2.5-4-2.5s-4 1.12-4 2.5s1.79 2.5 4 2.5s4 1.12 4 2.5s-1.79 2.5-4 2.5s-4-1.12-4-2.5"/></svg>`
+  }
+];
+---
+
+<section class="relative isolate flex min-h-screen items-center overflow-hidden bg-black text-white" id="factura-electronica-costa-rica-hero" aria-labelledby="factura-electronica-costa-rica-title">
+  <div class="absolute inset-0 -z-40 bg-black"></div>
+  <Image
+    src={heroImg}
+    alt="Factura electrónica 4.4 de POSMOVI para negocios en Costa Rica"
+    class="absolute inset-0 -z-30 h-full w-full object-cover object-center"
+    loading="eager"
+    fetchpriority="high"
+    widths={[640, 960, 1280, 1600, 1920]}
+    sizes="100vw"
+    quality={82}
+  />
+
+  <div class="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(0,0,0,0.46)_0%,rgba(0,0,0,0.64)_36%,rgba(0,0,0,0.82)_68%,rgba(0,0,0,0.94)_100%)]"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[22%] -z-10 h-40 w-40 rounded-full bg-cyan-400/10 blur-[95px] sm:h-56 sm:w-56"></div>
+  <div class="pointer-events-none absolute right-[8%] bottom-[14%] -z-10 h-48 w-48 rounded-full bg-sky-500/10 blur-[105px] sm:h-64 sm:w-64"></div>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl px-4 sm:px-6 md:px-12">
+    <div class="max-w-5xl text-left">
+      <p class="animate-block text-sm font-bold uppercase tracking-[0.18em] text-slate-200" style="--base-delay: 80ms;">Costa Rica · Versión 4.4 de Hacienda</p>
+      <h1 id="factura-electronica-costa-rica-title" class="mt-4 max-w-4xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[3.3rem]" style="text-wrap: balance;">
+        <span class="animate-text" style="--base-delay: 120ms;">Factura Electrónica</span>{" "}
+        <span class="animate-block inline-block bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent" style="--base-delay: 260ms;">4.4 en Costa Rica</span>
+      </h1>
+      <div class="animate-block mt-6 h-px w-full max-w-3xl bg-gradient-to-r from-white/85 via-white/35 to-transparent" style="--base-delay: 420ms;"></div>
+      <p class="animate-block mt-6 max-w-4xl text-base leading-7 text-slate-200 sm:text-lg" style="--base-delay: 520ms;">
+        POSMOVI permite trabajar con la facturación electrónica 4.4 vigente en Costa Rica y conectar comprobantes electrónicos, ventas, caja e inventario desde una sola plataforma.
+      </p>
+      <div class="mt-8 grid max-w-4xl gap-3 sm:grid-cols-2">
+        {heroFeatures.map((feature, index) => (
+          <article class="animate-block rounded-2xl border border-white/10 bg-black/28 px-4 py-4 backdrop-blur-sm" style={`--base-delay: ${620 + index * 80}ms;`}>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 h-5 w-5 shrink-0 text-cyan-300 [&>svg]:h-full [&>svg]:w-full" set:html={feature.icon}></span>
+              <div>
+                <p class="text-sm font-bold text-white sm:text-base">{feature.title}</p>
+                <p class="mt-1 text-sm leading-6 text-slate-200 sm:text-base">{feature.text}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+
+  const initElectronicInvoiceHero = () => {
+    initRevealAnimations();
+  };
+
+  document.addEventListener("astro:page-load", initElectronicInvoiceHero);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initElectronicInvoiceHero);
+  } else {
+    initElectronicInvoiceHero();
+  }
+</script>

@@ -1,0 +1,63 @@
+---
+import DashboardGeneral from "@components/sections/DashboardGeneral.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import FacturacionElectronicaEntrada from "@components/facturacion-electronica/Entrada.astro";
+import FacturacionElectronicaFlujoVenta from "@components/facturacion-electronica/FlujoVenta.astro";
+import GestionComprobantesElectronicos from "@components/facturacion-electronica/GestionComprobantes.astro";
+import PotenciaFacturacion from "@components/facturacion-electronica/PotenciaFacturacion.astro";
+import SoftwareFacturacionElectronicaHero from "@components/facturacion-electronica/Hero.astro";
+import SoftwarePuntoVentaFacturacion from "@components/facturacion-electronica/PuntoVenta.astro";
+import FacturacionElectronicaFaq from "@components/facturacion-electronica/Faq.astro";
+import Reportes from "@components/sections/Reportes.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const siteUrl = Astro.site?.origin ?? "https://posmovi.com";
+const pageUrl = `${siteUrl}/software-facturacion-electronica/`;
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "POSMOVI Software de Facturación Electrónica",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, iOS, Android",
+  url: pageUrl,
+  description:
+    "Software de facturación electrónica para negocios con comprobantes electrónicos, punto de venta, cierres de caja y reportes conectados.",
+  countriesSupported: [
+    "Colombia",
+    "Costa Rica",
+    "El Salvador",
+    "Estados Unidos",
+    "Guatemala",
+    "Honduras",
+    "México",
+    "Nicaragua",
+    "Panamá",
+    "Perú",
+    "República Dominicana"
+  ]
+};
+---
+
+<MainLayout
+  title="Software de Facturación Electrónica | POSMOVI"
+  description="Software de facturación electrónica para emitir comprobantes, cobrar, controlar caja y conectar ventas e inventario desde una sola plataforma."
+  keywords="software de facturación electrónica, software de facturación, software para facturación, software para factura electrónica, sistema de facturación electrónica, programa de facturación electrónica, comprobantes electrónicos, facturación e inventario"
+  canonical="/software-facturacion-electronica/"
+  breadcrumbs={[
+    { name: "Inicio", item: "/" },
+    { name: "Facturación Electrónica para Negocios", item: "/software-facturacion-electronica/" }
+  ]}
+  structuredData={softwareSchema}
+>
+  <SoftwareFacturacionElectronicaHero showRegionalLinks />
+  <FacturacionElectronicaEntrada />
+  <FacturacionElectronicaFlujoVenta />
+  <SoftwarePuntoVentaFacturacion />
+  <GestionComprobantesElectronicos />
+  <PotenciaFacturacion />
+  <Reportes />
+  <DescargaApp />
+  <FacturacionElectronicaFaq />
+  <DashboardGeneral />
+</MainLayout>

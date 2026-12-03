@@ -1,0 +1,18 @@
+---
+import BlackFridayHero from "@components/BlackFridayHero.astro";
+import BlackFridayPricing from "@components/BlackFridayPricing.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+---
+
+<MainLayout
+  theme="light"
+  title="Black Friday Posmovi"
+  description="Oferta Black Friday de Posmovi para negocios que buscan software POS, facturación electrónica, inventario y reportes en una sola plataforma."
+  keywords="Black Friday Posmovi, oferta software POS, promoción facturación electrónica, descuento sistema POS, software para negocios"
+  canonical="/blackfriday/"
+>
+  <BlackFridayHero />
+  <BlackFridayPricing />
+  <DescargaApp tone="sky-strong" />
+</MainLayout>

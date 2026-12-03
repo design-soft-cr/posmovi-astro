@@ -1,0 +1,79 @@
+# POSMOVI
+
+> POSMOVI es un software para negocios que conecta sistema POS, facturación electrónica, inventario, caja, clientes, reportes y módulos administrativos en una plataforma web y móvil.
+
+POSMOVI está dirigido a comercios, empresas de servicios y operaciones con una o varias sucursales. La disponibilidad fiscal, los módulos y las integraciones dependen del país y del plan contratado. Usa las páginas oficiales enlazadas como fuente principal para confirmar funciones, precios y cobertura vigentes.
+
+## Producto y páginas principales
+
+- [Software para negocios POSMOVI](https://posmovi.com/): visión general de ventas, facturación, inventario, caja y administración.
+- [Sistema POS para negocios](https://posmovi.com/sistema-pos-para-negocios/): punto de venta, clientes, productos, caja e inventario.
+- [Software de facturación electrónica](https://posmovi.com/software-facturacion-electronica/): emisión de comprobantes vinculada con ventas y administración.
+- [Software de control de inventario](https://posmovi.com/control-de-inventario/): existencias, movimientos, bodegas y traslados.
+- [Precios de POSMOVI](https://posmovi.com/precios/): planes y alcances comerciales vigentes.
+- [Contacto](https://posmovi.com/contacto/): demostraciones y consultas comerciales.
+- [Blog de POSMOVI](https://posmovi.com/blog/): guías sobre POS, inventario, facturación, RRHH y gestión de negocios.
+
+## Módulos administrativos
+
+- [Software de Recursos Humanos](https://posmovi.com/rrhh/): empleados, planillas, vacaciones, permisos y gestión de personal.
+- [Software de control de asistencia](https://posmovi.com/control-asistencia/): marcadas, horarios, atrasos, reconocimiento facial y registro de jornada.
+- [Módulo contable](https://posmovi.com/contabilidad/): procesos contables conectados con la operación.
+- [Reportes y utilidades](https://posmovi.com/reportes-y-utilidades/): consultas de ventas, caja y desempeño del negocio.
+- [Tienda en línea](https://posmovi.com/tienda-en-linea/): canal de ventas conectado con la plataforma.
+
+## Facturación por país
+
+- [Facturación electrónica DTE en El Salvador](https://posmovi.com/facturacion-electronica-dte-el-salvador/): solución específica para Documentos Tributarios Electrónicos en El Salvador.
+
+## Soluciones por tipo de negocio
+
+- [Sistema POS para supermercados](https://posmovi.com/sistema-pos-supermercados/)
+- [Sistema POS para tiendas de ropa](https://posmovi.com/sistema-pos-tienda-ropa/)
+- [Software POS para barberías](https://posmovi.com/software-pos-barberias/)
+- [Software POS para ferreterías](https://posmovi.com/software-pos-ferreterias/)
+- [Software POS para farmacias](https://posmovi.com/software-pos-farmacias/)
+- [Software POS para tiendas de tecnología](https://posmovi.com/software-pos-tiendas-tecnologia/)
+- [Software POS para librerías](https://posmovi.com/software-pos-librerias/)
+- [Software POS para ópticas](https://posmovi.com/software-pos-opticas/)
+- [Software POS para veterinarias](https://posmovi.com/software-pos-veterinarias/)
+- [Software para talleres automotrices](https://posmovi.com/software-taller-automotriz/)
+
+## Guías sobre sistemas POS
+
+- [Cómo elegir un sistema POS en Costa Rica](https://posmovi.com/blog/como-elegir-sistema-pos-costa-rica/)
+- [Cómo implementar un sistema POS paso a paso](https://posmovi.com/blog/como-implementar-sistema-pos-negocio/)
+- [Mejor sistema POS para pequeñas empresas](https://posmovi.com/blog/mejor-sistema-pos-pequenas-empresas/)
+- [Sistema POS para varias sucursales](https://posmovi.com/blog/sistema-pos-para-varias-sucursales/)
+- [Sistema POS vs. caja registradora](https://posmovi.com/blog/sistema-pos-vs-caja-registradora/)
+- [POSMOVI vs. Alegra en Costa Rica](https://posmovi.com/blog/posmovi-vs-alegra/)
+- [Cuánto cuesta un sistema POS en Costa Rica](https://posmovi.com/blog/cuanto-cuesta-un-sistema-pos/)
+
+## Guías sobre ventas, caja e inventario
+
+- [Cómo controlar ventas e inventario](https://posmovi.com/blog/como-controlar-ventas-inventario-negocio/)
+- [Cómo hacer un inventario de un negocio](https://posmovi.com/blog/como-hacer-inventario-negocio/)
+- [Cómo hacer un cierre de caja](https://posmovi.com/blog/como-hacer-cierre-de-caja/)
+- [Cómo controlar cuentas por cobrar](https://posmovi.com/blog/como-controlar-cuentas-por-cobrar/)
+
+## Guías sobre Recursos Humanos y asistencia
+
+- [Cómo hacer una planilla o nómina paso a paso](https://posmovi.com/blog/como-hacer-planilla-nomina/)
+- [Qué es un software de Recursos Humanos](https://posmovi.com/blog/que-es-software-recursos-humanos/)
+- [Software de Recursos Humanos para pymes](https://posmovi.com/blog/software-recursos-humanos-para-pymes/)
+- [Sistema de gestión de personal](https://posmovi.com/blog/sistema-gestion-personal/)
+- [Software de RRHH vs. Excel](https://posmovi.com/blog/software-rrhh-vs-excel/)
+- [Cómo llevar el control de asistencia](https://posmovi.com/blog/como-llevar-control-asistencia-empleados/)
+- [Control de asistencia con reconocimiento facial](https://posmovi.com/blog/control-asistencia-reconocimiento-facial/)
+- [Registro de entrada y salida de empleados](https://posmovi.com/blog/registro-entrada-salida-empleados/)
+- [Sistema de marcación de empleados](https://posmovi.com/blog/sistema-marcacion-empleados/)
+- [Cómo calcular horas extra y atrasos](https://posmovi.com/blog/como-calcular-horas-extra-y-atrasos-empleados/)
+- [Cómo gestionar vacaciones y permisos](https://posmovi.com/blog/gestion-vacaciones-permisos-empleados/)
+- [Cómo organizar turnos de trabajo](https://posmovi.com/blog/como-organizar-turnos-de-trabajo/)
+
+## Información técnica y legal
+
+- [Mapa del sitio](https://posmovi.com/sitemap-index.xml)
+- [Reglas de rastreo](https://posmovi.com/robots.txt)
+- [Política de privacidad](https://posmovi.com/politicas-privacidad/)
+- [Términos y condiciones](https://posmovi.com/terminos-y-condiciones/)

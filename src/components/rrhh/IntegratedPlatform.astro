@@ -1,0 +1,65 @@
+---
+import issueVideo from "@videos/Posmovi-RH-Issue.mp4";
+---
+
+<section class="relative isolate min-h-screen overflow-hidden bg-black text-white" id="rrhh-integrado" aria-labelledby="rrhh-integrado-title">
+  <video
+    data-observed-video
+    data-src={issueVideo}
+    data-loaded="false"
+    class="absolute inset-0 -z-30 h-full w-full object-cover"
+    muted
+    loop
+    playsinline
+    preload="none"
+    poster="/logos/posmovi_bg.png"
+  ></video>
+
+  <div class="absolute inset-0 -z-20 bg-black/28"></div>
+  <div class="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-black/88 via-black/38 to-black/22 lg:via-black/26 lg:to-black/18"></div>
+  <div class="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-black via-black/70 to-transparent"></div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-t from-black via-black/70 to-transparent"></div>
+  <div class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.08),transparent_42%)]"></div>
+
+  <div class="relative z-10 mx-auto flex min-h-screen max-w-7xl items-center justify-center px-4 py-20 sm:px-6 md:px-12 lg:py-24">
+    <div class="max-w-3xl text-center">
+      <p class="animate-block text-sm font-bold uppercase tracking-[0.18em] text-cyan-300" style="--base-delay: 80ms;">Plataforma integrada</p>
+      <h2 id="rrhh-integrado-title" class="mt-4 text-2xl font-extrabold leading-tight text-white sm:text-3xl lg:text-[2.5rem]">
+        <span class="animate-text" style="--base-delay: 140ms;">POSMOVI RRHH simplifica </span>
+        <span class="rrhh-integrated-accent inline-block">nóminas y cumplimiento.</span>
+      </h2>
+      <p class="animate-block mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-200 sm:text-lg" style="--base-delay: 320ms;">
+        Centraliza procesos clave de RRHH en una sola plataforma para trabajar con más orden, trazabilidad y control interno.
+      </p>
+      <div class="animate-block mx-auto mt-8 h-px w-full max-w-lg bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent" style="--base-delay: 420ms;"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initObservedMedia } from "../../utils/observedMedia";
+  import { initRevealAnimations } from "../../utils/animations";
+
+  const initIntegratedRrhh = () => {
+    initRevealAnimations();
+    initObservedMedia();
+  };
+
+  document.addEventListener("astro:page-load", initIntegratedRrhh);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initIntegratedRrhh);
+  } else {
+    initIntegratedRrhh();
+  }
+</script>
+
+<style>
+  .rrhh-integrated-accent {
+    background-image: linear-gradient(90deg, #67e8f9 0%, #38bdf8 45%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+</style>

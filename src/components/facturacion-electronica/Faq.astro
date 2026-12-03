@@ -1,0 +1,58 @@
+---
+const faqItems = [
+  {
+    question: "¿Qué incluye el software de facturación electrónica de POSMOVI?",
+    answer: "POSMOVI conecta emisión de comprobantes, ventas, clientes, caja, inventario y reportes. Los documentos fiscales disponibles y la configuración dependen del país y del plan contratado."
+  },
+  {
+    question: "¿Puedo usar POSMOVI desde computadora, tablet y celular?",
+    answer: "Sí. POSMOVI cuenta con sistema web y aplicación móvil para trabajar desde computadora, tablet o celular según el flujo que necesite el negocio."
+  },
+  {
+    question: "¿POSMOVI funciona sin internet?",
+    answer: "Desde el plan Pro, la app móvil incluye facturación offline en escenarios compatibles y sincroniza la información cuando regresa la conexión. El sistema web requiere conexión a internet."
+  },
+  {
+    question: "¿POSMOVI sirve para facturación electrónica en Costa Rica y El Salvador?",
+    answer: "Sí. POSMOVI dispone de una implementación para factura electrónica 4.4 en Costa Rica y otra para DTE en El Salvador. Cada país mantiene su propia configuración y requisitos fiscales."
+  },
+  {
+    question: "¿La facturación actualiza el inventario?",
+    answer: "Sí. Cuando el catálogo y las existencias están configurados, las ventas se conectan con el inventario para registrar los movimientos correspondientes y mantener trazabilidad comercial."
+  }
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer }
+  }))
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+<section class="relative overflow-hidden bg-slate-950 px-4 py-14 text-white sm:px-6 sm:py-16 lg:py-20" id="preguntas-software-facturacion-electronica" aria-labelledby="faq-software-facturacion-title">
+  <div class="mx-auto max-w-5xl">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-sm font-bold uppercase tracking-[0.18em] text-cyan-300">Preguntas frecuentes</p>
+      <h2 id="faq-software-facturacion-title" class="mt-4 text-3xl font-extrabold leading-tight sm:text-4xl">Resuelve tus dudas sobre facturación electrónica</h2>
+      <p class="mt-5 text-base leading-7 text-slate-300 sm:text-lg">Aclara cómo se conectan la facturación, las ventas, el inventario y el trabajo desde distintos dispositivos.</p>
+    </div>
+
+    <div class="mt-10 grid gap-3">
+      {faqItems.map((item) => (
+        <details class="group rounded-2xl border border-white/10 bg-white/[0.045] px-5 py-1 open:border-cyan-300/25 open:bg-slate-900/90">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-left font-bold text-white marker:content-none">
+            <span>{item.question}</span>
+            <span class="text-2xl font-light text-cyan-300 transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+          </summary>
+          <p class="border-t border-white/10 pb-5 pt-4 leading-7 text-slate-300">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

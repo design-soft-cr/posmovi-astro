@@ -1,0 +1,42 @@
+---
+import Bodegas from "@components/taller-automotriz/Bodegas.astro";
+import CRM from "@components/taller-automotriz/CRM.astro";
+import Contabilidad from "@components/taller-automotriz/Contabilidad.astro";
+import DashboardGeneral from "@components/taller-automotriz/DashboardGeneral.astro";
+import DescargaApp from "@components/taller-automotriz/DescargaApp.astro";
+import FacturacionElectronica from "@components/taller-automotriz/FacturacionElectronica.astro";
+import FlujoFacturacionPorNegocio from "@components/FlujoFacturacionPorNegocio.astro";
+import GestionarNegocio from "@components/taller-automotriz/GestionarNegocio.astro";
+import Hero from "@components/taller-automotriz/Hero.astro";
+import Inventario from "@components/taller-automotriz/Inventario.astro";
+import Marcadas from "@components/taller-automotriz/Marcadas.astro";
+import RRHH from "@components/taller-automotriz/RRHH.astro";
+import Reportes from "@components/taller-automotriz/Reportes.astro";
+import RuteoEntregas from "@components/taller-automotriz/RuteoEntregas.astro";
+import SoftwarePuntoVenta from "@components/taller-automotriz/SoftwarePuntoVenta.astro";
+import TiendaLinea from "@components/taller-automotriz/TiendaLinea.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software POS para Taller Automotriz | Posmovi";
+const description = "Software POS para taller automotriz con ventas, inventario, caja, facturación electrónica, reportes y control operativo para talleres mecánicos y negocios de servicio.";
+const keywords = "software POS para taller automotriz, sistema para taller automotriz, punto de venta para taller mecánico, inventario para taller automotriz, software para talleres mecánicos, facturación electrónica taller automotriz";
+---
+
+<MainLayout title={title} description={description} keywords={keywords} canonical="/software-taller-automotriz/">
+  <Hero />
+  <GestionarNegocio />
+  <SoftwarePuntoVenta />
+  <FlujoFacturacionPorNegocio variant="tallerAutomotriz" />
+  <Inventario />
+  <TiendaLinea />
+  <CRM />
+  <Contabilidad />
+  <RRHH />
+  <Marcadas />
+  <DescargaApp />
+  <Bodegas />
+  <FacturacionElectronica />
+  <RuteoEntregas />
+  <Reportes />
+  <DashboardGeneral />
+</MainLayout>

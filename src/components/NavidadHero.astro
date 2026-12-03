@@ -1,0 +1,68 @@
+---
+import logoImg from "@images/Logo/posmovi_bg.png";
+import promoBgImg from "@images/oferta/Banner-Posmovi-web.webp";
+import promoVideo from "@videos/Facturacion-Posmovi-1.mp4";
+---
+
+<section id="navidad-promo" class="promo-hero" aria-labelledby="navidad-title" data-offer-banner data-deadline="2027-01-01T00:00:00-06:00" data-keep-expired style={`--promo-poster: url(${promoBgImg.src})`}>
+  <video class="promo-hero__video" autoplay muted loop playsinline preload="metadata" poster={promoBgImg.src} aria-hidden="true">
+    <source src={promoVideo} type="video/mp4" />
+  </video>
+  <div class="promo-hero__overlay" aria-hidden="true"></div>
+  <div class="promo-hero__content">
+    <div class="promo-hero__brand"><img src={logoImg.src} alt="" width="44" height="44" /><span>POSMOVI</span></div>
+    <div class="promo-hero__card">
+      <p class="promo-hero__badge">✦ &nbsp; Promoción de Navidad</p>
+      <h1 id="navidad-title">Navidad Posmovi <span>para vender más</span></h1>
+      <p class="promo-hero__description">Aprovecha la campaña navideña de Posmovi y centraliza ventas, facturación electrónica, inventario y operación diaria en un solo sistema.</p>
+      <p class="promo-hero__timer-title">Promoción válida hasta el 31 de diciembre</p>
+      <div class="promo-hero__clock navidad-hero__clock" aria-label="Tiempo restante de la oferta">
+        <span><strong data-offer-days>—</strong><small>Días</small></span><span><strong data-offer-hours>—</strong><small>Horas</small></span><span><strong data-offer-minutes>—</strong><small>Minutos</small></span><span><strong data-offer-seconds>—</strong><small>Segundos</small></span>
+      </div>
+      <div class="promo-hero__actions">
+      <a href="#black-friday-pricing" class="promo-hero__plans">
+        Ver planes
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M3 8h18v4H3zM12 8v12M12 8H8.5a2.5 2.5 0 1 1 2.3-3.5L12 8Zm0 0h3.5a2.5 2.5 0 1 0-2.3-3.5L12 8Z"/></svg>
+      </a>
+      <a href="https://demo.posmovi.com/demo/demoHome" class="promo-hero__demo" target="_blank" rel="noopener noreferrer">
+        Probar demo gratis
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M10 8l5 2.5-5 2.5V8Z"/></svg>
+      </a>
+      </div>
+      <p class="promo-hero__trust">Sin suscripción ni tarjeta · Cero complicaciones</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initOfferBanners } from "../utils/offerBanner";
+  document.addEventListener("astro:page-load", initOfferBanners);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initOfferBanners, { once: true });
+  else initOfferBanners();
+</script>
+
+<style>
+  .promo-hero { position:relative; isolation:isolate; display:grid; place-items:center; min-height: min(780px, 90svh); overflow:hidden; padding:64px 20px; background:#0b0d11; color:var(--color-white); font-family:var(--font-sans); }
+  .promo-hero__video, .promo-hero__overlay { position:absolute; inset:0; width:100%; height:100%; }
+  .promo-hero__video { z-index:-2; object-fit:cover; }
+  .promo-hero__overlay { z-index:-1; background:rgba(6, 8, 12, .65); }
+  .promo-hero__content { width:min(100%, 680px); text-align:center; }
+  .promo-hero__brand { display:flex; align-items:center; justify-content:center; gap:10px; margin-bottom:24px; font-size:1.25rem; font-weight:800; letter-spacing:.04em; }
+  .promo-hero__brand img { display:block; border-radius:50%; }
+  .promo-hero__card { padding:clamp(28px, 5vw, 48px); border:1px solid rgba(255,255,255,.2); border-radius:var(--corner-xl); background:rgba(30, 35, 43, .7); -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px); box-shadow:0 18px 55px rgba(0,0,0,.3); }
+  .promo-hero__badge { display:inline-block; margin:0 0 20px; color:var(--color-brand-200); font-size:.75rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; }
+  .promo-hero h1 { margin:0; color:var(--color-white); font-size:var(--font-size-h1); font-weight:800; line-height:1.15; letter-spacing:-.035em; }
+  .promo-hero h1 span { color:var(--color-brand-300); }
+  .promo-hero__description { margin:18px auto 24px; max-width:540px; color:var(--color-brand-50); font-size:var(--font-size-body); line-height:1.65; }
+  .promo-hero__timer-title { margin:0 0 14px; color:var(--color-brand-200); font-size:.8rem; font-weight:700; }
+  .promo-hero__clock { display:flex; justify-content:center; gap:clamp(14px,4vw,32px); margin-bottom:24px; font-variant-numeric:tabular-nums; }
+  .promo-hero__clock span { display:flex; flex-direction:column; gap:3px; min-width:42px; }.promo-hero__clock strong { font-size:1.65rem; line-height:1; }.promo-hero__clock small { color:var(--color-brand-100); font-size:.7rem; }
+  .promo-hero__actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+  .promo-hero__plans, .promo-hero__demo { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:44px; padding:11px 22px; border-radius:var(--corner-pill); background:var(--gradient-cta); color:var(--color-white); font-size:.9rem; font-weight:700; text-decoration:none; box-shadow:var(--shadow-cta); }
+  .promo-hero__plans { background:var(--color-white); color:var(--color-brand-800); box-shadow:none; }
+  .promo-hero__plans svg, .promo-hero__demo svg { width:17px; height:17px; }.promo-hero__plans:focus-visible, .promo-hero__demo:focus-visible { outline:3px solid white; outline-offset:3px; }
+  @media (hover:hover) and (pointer:fine) { .promo-hero__plans:hover { background:var(--color-brand-100); } .promo-hero__demo:hover { background:var(--gradient-cta-hover); } }
+  .promo-hero__trust { margin:16px 0 0; color:var(--color-brand-100); font-size:.75rem; }
+  @media (max-width:600px) { .promo-hero { min-height:0; padding:40px 16px; }.promo-hero__card { padding:28px 18px; }.promo-hero__clock { gap:14px; } }
+  @media (prefers-reduced-motion:reduce) { .promo-hero__video { display:none; }.promo-hero { background-image:linear-gradient(rgba(6,8,12,.65),rgba(6,8,12,.65)), var(--promo-poster); background-size:cover; background-position:center; } }
+</style>

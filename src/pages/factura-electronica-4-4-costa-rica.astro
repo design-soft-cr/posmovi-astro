@@ -1,0 +1,54 @@
+---
+import Contexto from "@components/factura-electronica-costa-rica/Contexto.astro";
+import DashboardGeneral from "@components/factura-electronica-costa-rica/DashboardGeneral.astro";
+import DescargaApp from "@components/factura-electronica-costa-rica/DescargaApp.astro";
+import FacturacionElectronicaFlujoVenta from "@components/factura-electronica-costa-rica/FacturacionElectronicaFlujoVenta.astro";
+import GestionComprobantesElectronicos from "@components/factura-electronica-costa-rica/GestionComprobantesElectronicos.astro";
+import Hero from "@components/factura-electronica-costa-rica/Hero.astro";
+import OperacionFiscal from "@components/factura-electronica-costa-rica/OperacionFiscal.astro";
+import Faq from "@components/factura-electronica-costa-rica/Faq.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const siteUrl = Astro.site?.origin ?? "https://posmovi.com";
+const pageUrl = `${siteUrl}/factura-electronica-4-4-costa-rica/`;
+const description = "Factura electrónica 4.4 en Costa Rica con POSMOVI para emitir comprobantes electrónicos, conectar ventas e inventario y dar seguimiento al proceso desde una sola plataforma.";
+
+const costaRicaSoftwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "POSMOVI Factura Electrónica 4.4 Costa Rica",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Facturación electrónica 4.4 Costa Rica",
+  operatingSystem: "Web, iOS, Android",
+  url: pageUrl,
+  description,
+  countriesSupported: "Costa Rica",
+  provider: {
+    "@type": "Organization",
+    name: "POSMOVI",
+    url: `${siteUrl}/`
+  }
+};
+---
+
+<MainLayout
+  title="Factura Electrónica 4.4 en Costa Rica | POSMOVI"
+  description={description}
+  keywords="factura electrónica 4.4 Costa Rica, facturación electrónica 4.4 Costa Rica, Hacienda factura electrónica, versión 4.4 Hacienda, comprobantes electrónicos Costa Rica"
+  canonical="/factura-electronica-4-4-costa-rica/"
+  breadcrumbs={[
+    { name: "Inicio", item: "/" },
+    { name: "Software de Facturación Electrónica", item: "/software-facturacion-electronica/" },
+    { name: "Factura Electrónica 4.4 Costa Rica", item: "/factura-electronica-4-4-costa-rica/" }
+  ]}
+  structuredData={costaRicaSoftwareSchema}
+>
+  <Hero />
+  <FacturacionElectronicaFlujoVenta />
+  <Contexto />
+  <OperacionFiscal />
+  <GestionComprobantesElectronicos />
+  <DescargaApp />
+  <Faq />
+  <DashboardGeneral />
+</MainLayout>

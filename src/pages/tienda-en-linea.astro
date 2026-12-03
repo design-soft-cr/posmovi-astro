@@ -1,0 +1,78 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import { Image } from "astro:assets";
+import HeroBg from "@images/POSNegocio/TiendaEnLinea-Posmovi.webp";
+import tiendasOnlineImg from "@images/POSNegocio/TiendaEnLinea-Posmovi.webp";
+import ecommerceFlow1Img from "@images/TiendaLinea/TiendaLinea.png";
+import ecommerceFlow2Img from "@images/TiendaLinea/TiendaLinea-WebTablet.png";
+import ecommerceFlow3Img from "@images/TiendaLinea/TiendaLineaWebMovil.png";
+import ecommerceFlow4Img from "@images/POSNegocio/TiendaEnLinea-Posmovi.webp";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import DashboardGeneral from "@components/sections/DashboardGeneral.astro";
+
+const title = "Tienda en Línea para Negocios | Posmovi";
+const description =
+  "Tienda en línea para negocios con catálogo digital, pedidos desde celular, ventas por internet e inventario sincronizado con Posmovi.";
+const keywords =
+  "tienda en línea para negocios, software de tienda en línea, ecommerce para negocios, catálogo digital, pedidos online, inventario sincronizado";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="/tienda-en-linea/"
+>
+  <section class="relative overflow-hidden bg-slate-950 text-white">
+    <Image src={HeroBg} alt="Tienda en línea para negocios con Posmovi" class="absolute inset-0 h-full w-full object-cover" loading="eager" fetchpriority="high" />
+    <div class="absolute inset-0 bg-black/70"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.18),transparent_26%),radial-gradient(circle_at_bottom_left,rgba(59,130,246,0.14),transparent_32%)]"></div>
+    <div class="relative mx-auto flex min-h-[88vh] w-full max-w-7xl items-center px-4 py-24 sm:px-6 md:px-12 lg:py-32">
+      <div class="max-w-4xl">
+        <p class="animate-block text-sm font-bold uppercase tracking-[0.18em] text-cyan-300" style="--base-delay: 80ms;">Tienda en línea para negocios</p>
+        <h1 class="animate-text mt-4 max-w-4xl text-3xl font-black leading-tight text-white sm:text-4xl lg:text-[4rem]" style="--base-delay: 140ms;">
+          Vende por internet con una tienda conectada a tu inventario y facturación.
+        </h1>
+        <div class="animate-block mt-6 h-px w-full max-w-3xl bg-gradient-to-r from-cyan-400/85 via-sky-300/60 to-transparent" style="--base-delay: 520ms;"></div>
+        <p class="animate-block mt-6 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg" style="--base-delay: 620ms;">
+          Publica productos, recibe pedidos y mantiene sincronizado tu stock con Posmovi para vender mejor desde web, celular y mostrador.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-black py-14 text-white sm:py-16 lg:py-20">
+    <div class="mx-auto grid w-full max-w-7xl gap-8 px-4 sm:px-6 md:px-12 lg:grid-cols-2 lg:items-center">
+      <div>
+        <Image src={tiendasOnlineImg} alt="Tienda online integrada con Posmovi" class="rounded-[1.75rem] border border-white/10 object-cover shadow-[0_28px_60px_rgba(0,0,0,0.45)]" loading="lazy" />
+      </div>
+      <div class="space-y-5">
+        <h2 class="text-2xl font-extrabold sm:text-3xl">Software de tienda en línea conectado a tu negocio</h2>
+        <p class="text-base leading-7 text-slate-300">
+          Posmovi te ayuda a vender por internet con catálogo digital, pedidos online, inventario sincronizado y seguimiento claro de cada compra.
+        </p>
+        <ul class="space-y-3 text-sm leading-6 text-slate-300">
+          <li>Catálogo digital con productos listos para publicar.</li>
+          <li>Pedidos desde celular con control de stock en tiempo real.</li>
+          <li>Facturación y seguimiento conectados con tu operación díaria.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="relative bg-slate-950 py-14 text-white sm:py-16 lg:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 md:px-12">
+      <h2 class="text-2xl font-extrabold sm:text-3xl">Flujo de compra en tu tienda online</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        {[ecommerceFlow1Img, ecommerceFlow2Img, ecommerceFlow3Img, ecommerceFlow4Img].map((image, index) => (
+          <article class="overflow-hidden rounded-[1.5rem] border border-white/10 bg-white/[0.04]">
+            <Image src={image} alt={`Paso ${index + 1} del flujo de tienda en línea Posmovi`} class="h-full w-full object-cover" loading="lazy" />
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <DescargaApp />
+  <DashboardGeneral />
+</MainLayout>

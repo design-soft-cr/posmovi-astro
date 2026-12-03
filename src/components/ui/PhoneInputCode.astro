@@ -1,0 +1,120 @@
+---
+import "intl-tel-input/styles";
+
+interface Props {
+  id?: string;
+  name?: string;
+  required?: boolean;
+  placeholder?: string;
+  autocomplete?: string;
+  dataPhoneInput?: string;
+  tone?: "dark" | "light";
+}
+
+const {
+  id = "phone",
+  name = "phone",
+  required = false,
+  placeholder = "88888888",
+  autocomplete = "tel",
+  dataPhoneInput,
+  tone = "light"
+} = Astro.props;
+const isLight = tone === "light";
+---
+
+<div class:list={["relative w-full", !isLight && "phone-dark"]}>
+  <input
+    id={id}
+    name={name}
+    type="tel"
+    required={required}
+    autocomplete={autocomplete}
+    inputmode="tel"
+    data-phone-code
+    data-phone-input={dataPhoneInput}
+    data-lpignore="true"
+    placeholder={placeholder}
+    class={isLight ? "field" : "h-12 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-white outline-none transition placeholder:text-slate-600 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400"}
+  />
+</div>
+
+<script>
+  import intlTelInput from "intl-tel-input";
+
+  const initPhoneInputCode = () => {
+    document.querySelectorAll<HTMLInputElement>("[data-phone-code]").forEach((input) => {
+      if (input.dataset.phoneCodeBound === "true") return;
+      input.dataset.phoneCodeBound = "true";
+
+      const instance = intlTelInput(input, {
+        initialCountry: "cr",
+        separateDialCode: true,
+        autoPlaceholder: "off",
+        formatOnDisplay: true,
+        loadUtils: () => import("intl-tel-input/utils")
+      } as Parameters<typeof intlTelInput>[1]);
+
+      Object.assign(input, { _iti: instance });
+    });
+  };
+
+  document.addEventListener("astro:page-load", initPhoneInputCode);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPhoneInputCode, { once: true });
+  } else {
+    initPhoneInputCode();
+  }
+</script>
+
+<style is:global>
+  .phone-dark .iti__country-container,
+  .phone-dark .iti__selected-country,
+  .phone-dark .iti__selected-country-primary {
+    background-color: #020617 !important;
+    border-radius: 0.75rem 0 0 0.75rem !important;
+  }
+
+  .phone-dark .iti--separate-dial-code .iti__selected-country {
+    border-right: 1px solid #334155 !important;
+  }
+
+  .phone-dark .iti__selected-dial-code,
+  .phone-dark .iti__country-name {
+    color: #e2e8f0 !important;
+  }
+
+  .phone-dark .iti__dial-code,
+  .phone-dark .iti__arrow {
+    color: #94a3b8 !important;
+    border-top-color: #94a3b8 !important;
+  }
+
+  .phone-dark .iti__dropdown-content,
+  .phone-dark .iti__country-list {
+    border-color: rgba(51, 65, 85, 0.9) !important;
+    background-color: #020617 !important;
+    color: #f8fafc !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45) !important;
+  }
+
+  .phone-dark .iti__country:hover,
+  .phone-dark .iti__country.iti__highlight {
+    background-color: rgba(14, 165, 233, 0.14) !important;
+  }
+
+  .phone-dark .iti__search-input,
+  .phone-dark .iti__tel-input {
+    border-color: #334155 !important;
+    background-color: #020617 !important;
+    color: #ffffff !important;
+  }
+
+  .phone-dark .iti__search-input:focus,
+  .phone-dark .iti__tel-input:focus {
+    border-color: #22d3ee !important;
+    box-shadow: 0 0 0 1px #22d3ee !important;
+    outline: none !important;
+  }
+</style>

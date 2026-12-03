@@ -1,0 +1,152 @@
+---
+import MainLayout from "@layouts/MainLayout.astro";
+import LegalPageFrame from "@components/legal/LegalPageFrame.astro";
+import termsContent from "../content/legal/terminos-y-condiciones.html?raw";
+
+const title = "Términos y Condiciones";
+const description = "Términos y condiciones de Posmovi para el uso de la plataforma, licenciamiento, pagos, soporte, reembolsos y aspectos legales.";
+const keywords = "términos y condiciones Posmovi, uso de Posmovi, licencias Posmovi, reembolsos Posmovi, condiciones legales Posmovi";
+---
+
+<MainLayout title={title} description={description} keywords={keywords} canonical="/terminos-y-condiciones/">
+  <LegalPageFrame
+    eyebrow="Legal"
+    title="Términos y Condiciones"
+    intro="Revisa las condiciones de uso, contratacion, pagos, soporte y líneamientos legales aplicables al ecosistema Posmovi."
+  >
+    <div class="legal-document legal-document--terms" set:html={termsContent}></div>
+  </LegalPageFrame>
+</MainLayout>
+
+<style is:global>
+  .legal-document--terms .pm-terms-section {
+    background: transparent;
+    padding: 0;
+    color: inherit;
+  }
+
+  .legal-document--terms .pm-terms-top-glow,
+  .legal-document--terms .pm-particles-bg,
+  .legal-document--terms .pm-diagonal-band {
+    display: none;
+  }
+
+  .legal-document--terms .pm-terms-container {
+    max-width: none;
+    margin: 0;
+  }
+
+  .legal-document--terms .pm-header-row {
+    display: none;
+  }
+
+  .legal-document--terms .pm-index-list {
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+  }
+
+  .legal-document--terms .pm-index-list li {
+    margin: 0;
+  }
+
+  .legal-document--terms .pm-index-list a {
+    display: block;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 0.95rem 1rem;
+    color: #fff;
+    text-decoration: none;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .legal-document--terms .pm-index-list a:hover {
+    border-color: rgba(34, 211, 238, 0.45);
+    background: rgba(34, 211, 238, 0.08);
+    transform: translateX(4px);
+  }
+
+  .legal-document--terms .pm-content-text {
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(2, 6, 23, 0.58);
+    padding: 1.5rem;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  }
+
+  .legal-document--terms .pm-section-spacer {
+    height: 1px;
+    scroll-margin-top: 7rem;
+  }
+
+  .legal-document--terms .pm-content-text h3 {
+    margin: 2rem 0 1rem;
+    padding-left: 1rem;
+    border-left: 3px solid #22d3ee;
+    color: #fff;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .legal-document--terms .pm-content-text h3:first-of-type {
+    margin-top: 0;
+  }
+
+  .legal-document--terms .pm-content-text p,
+  .legal-document--terms .pm-content-text li {
+    color: #d8e2f0;
+    font-size: 0.975rem;
+    line-height: 1.8;
+    text-align: left;
+  }
+
+  .legal-document--terms .pm-content-text p {
+    margin: 0 0 1rem;
+  }
+
+  .legal-document--terms .pm-content-text ul {
+    margin: 0 0 1.25rem;
+    padding-left: 1.25rem;
+  }
+
+  .legal-document--terms .pm-content-text strong {
+    color: #fff;
+  }
+
+  .legal-document--terms .ta-policy-box {
+    margin: 2rem 0;
+    border-radius: 20px;
+    border: 1px solid rgba(34, 211, 238, 0.22);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(56, 189, 248, 0.03));
+    padding: 1.5rem;
+  }
+
+  .legal-document--terms .ta-policy-box h3 {
+    margin-top: 0;
+  }
+
+  .legal-document--terms .pm-contact-info {
+    margin-top: 2.25rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.25rem;
+    color: #cbd5e1;
+    font-size: 0.925rem;
+    text-align: left;
+  }
+
+  @media (max-width: 640px) {
+    .legal-document--terms .pm-content-text {
+      padding: 1.1rem;
+    }
+
+    .legal-document--terms .pm-index-list a {
+      padding: 0.85rem 0.95rem;
+      font-size: 0.95rem;
+    }
+  }
+</style>

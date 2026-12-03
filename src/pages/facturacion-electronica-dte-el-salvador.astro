@@ -1,0 +1,80 @@
+---
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import FacturacionElSalvadorBento from "@components/facturacion-electronica-el-salvador/Bento.astro";
+import FacturacionElSalvadorContenido from "@components/facturacion-electronica-el-salvador/Contenido.astro";
+import FacturacionElSalvadorFaq from "@components/facturacion-electronica-el-salvador/Faq.astro";
+import FacturacionElSalvadorHero from "@components/facturacion-electronica-el-salvador/Hero.astro";
+import FacturacionElSalvadorPricing from "@components/facturacion-electronica-el-salvador/Pricing.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const siteUrl = Astro.site?.origin ?? "https://posmovi.com";
+const pageUrl = `${siteUrl}/facturacion-electronica-dte-el-salvador/`;
+
+const dteSoftwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Posmovi Facturación Electrónica DTE El Salvador",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, iOS, Android",
+  url: pageUrl,
+  description:
+    "Sistema de facturación electrónica DTE para El Salvador con ventas, inventario, emisión de documentos tributarios y control comercial desde web, tablet y celular.",
+  countriesSupported: "El Salvador",
+  offers: {
+    "@type": "Offer",
+    priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
+    url: `${siteUrl}/checkout?offer=elsalvador_dte`
+  }
+};
+
+const dteFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Es obligatoria la facturación electrónica DTE en El Salvador?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sí. El Ministerio de Hacienda de El Salvador avanza con la adopción de DTE y Posmovi ayuda a emitir documentos tributarios electrónicos desde una sola plataforma."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "¿Posmovi permite emitir DTE para El Salvador?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sí. Posmovi integra facturación electrónica DTE, ventas, inventario, clientes y reportes para operar sin depender de sistemas separados."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "¿Puedo seguir vendiendo si se cae el internet?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Posmovi cuenta con operación offline en escenarios compatibles para continuar vendiendo y sincronizar la información cuando regrese la conexión."
+      }
+    }
+  ]
+};
+---
+
+<MainLayout
+  title="Software de Facturación Electrónica DTE en El Salvador | Posmovi"
+  description="Software de facturación electrónica DTE para El Salvador con ventas, inventario, emisión de documentos tributarios, seguimiento comercial y control desde web, tablet o celular."
+  keywords="facturación electrónica El Salvador, DTE El Salvador, software de facturación electrónica El Salvador, sistema DTE, POS con DTE, inventario y facturación El Salvador"
+  canonical="/facturacion-electronica-dte-el-salvador/"
+  breadcrumbs={[
+    { name: "Inicio", item: "/" },
+    { name: "Facturación Electrónica DTE El Salvador", item: "/facturacion-electronica-dte-el-salvador/" }
+  ]}
+  structuredData={[dteSoftwareSchema, dteFaqSchema]}
+>
+  <FacturacionElSalvadorHero />
+  <FacturacionElSalvadorContenido />
+  <DescargaApp />
+  <FacturacionElSalvadorBento />
+  <FacturacionElSalvadorFaq />
+  <FacturacionElSalvadorPricing />
+</MainLayout>

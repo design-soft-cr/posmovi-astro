@@ -1,0 +1,326 @@
+---
+import { Image } from "astro:assets";
+import appStoreImg from "@images/download-on-the-apple-app-store.webp";
+import googlePlayImg from "@images/download-on-the-google-play-store.webp";
+import logoImg from "@images/Logo/posmovi_bg.png";
+import facebookIcon from "@icons/facebook.svg?raw";
+import instagramIcon from "@icons/instagram.svg?raw";
+import youtubeIcon from "@icons/youtube.svg?raw";
+import { salesPhone, salesPhoneLabel, socialProfiles, supportEmail } from "../../utils/siteLinks";
+
+const currentYear = new Date().getFullYear();
+const whatsappNumber = "50670243401";
+const whatsappMessage = "Hola, me comunico desde la página web de POSMOVI. Quisiera solicitar información sobre sus planes.";
+const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+const demoUrl = "https://demo.posmovi.com/";
+const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.posmoviapprn&hl=es&gl=US";
+const appStoreUrl = "https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB";
+
+const socialIcons = {
+  facebook: facebookIcon,
+  instagram: instagramIcon,
+  youtube: youtubeIcon
+};
+
+const platformLinks = [
+  { href: "/sistema-pos-para-negocios/", label: "Sistema POS para negocios" },
+  { href: "/software-facturacion-electronica/", label: "Facturación electrónica" },
+  { href: "/control-de-inventario/", label: "Control de inventario" },
+  { href: "/tienda-en-linea/", label: "Tienda en línea" },
+  { href: "/rrhh/", label: "Recursos humanos" },
+  { href: "/contabilidad/", label: "Contabilidad" }
+];
+
+const industryLinks = [
+  { href: "/sistema-pos-supermercados/", label: "Supermercados" },
+  { href: "/software-pos-ferreterias/", label: "Ferreterías" },
+  { href: "/software-pos-farmacias/", label: "Farmacias" },
+  { href: "/software-pos-tiendas-tecnologia/", label: "Tiendas de tecnología" }
+];
+
+const companyLinks = [
+  { href: "/", label: "Inicio" },
+  { href: "/precios/", label: "Precios" },
+  { href: "/blog/", label: "Blog" },
+  { href: "/contacto/", label: "Contacto" },
+  { href: demoUrl, label: "Demo gratis", external: true },
+  { href: whatsappUrl, label: "WhatsApp ventas", external: true }
+];
+
+const legalLinks = [
+  { href: "/terminos-y-condiciones/", label: "Términos y condiciones" },
+  { href: "/politicas-privacidad/", label: "Políticas de privacidad" }
+];
+---
+
+<footer class="footer-surface relative overflow-hidden">
+  <div data-footer-sparkles-root class="pointer-events-none absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-700" aria-hidden="true">
+    <canvas data-footer-sparkles-canvas class="absolute inset-0 h-full w-full"></canvas>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-[95rem] px-4 sm:px-6 lg:px-8 xl:px-12">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 pb-12 pt-14 md:grid-cols-3 lg:grid-cols-[1.25fr_0.9fr_0.8fr_0.8fr_1.35fr] lg:gap-x-10 lg:pb-14 lg:pt-16">
+      <div class="col-span-2 space-y-6 md:col-span-3 lg:col-span-1">
+        <a href="/" class="group inline-flex items-center gap-3" aria-label="POSMOVI, ir al inicio">
+          <Image
+            src={logoImg}
+            alt="Logo de POSMOVI"
+            class="h-12 w-12 rounded-full object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+            width={48}
+            height={48}
+            loading="lazy"
+            decoding="async"
+            format="webp"
+            quality={72}
+          />
+          <span class="small-heading footer-heading">POSMOVI</span>
+        </a>
+
+        <p class="footer-text max-w-md">
+          POSMOVI es un software POS para negocios que reúne punto de venta, facturación electrónica, control de inventario, caja y reportes en una sola plataforma, disponible en web, tablet y celular.
+        </p>
+
+        <address class="footer-contact space-y-1">
+          <a href={`mailto:${supportEmail}`} class="footer-link">{supportEmail}</a>
+          <br />
+          <a href={`tel:${salesPhone}`} class="footer-link">{salesPhoneLabel}</a>
+        </address>
+
+        <nav aria-label="Redes sociales de POSMOVI">
+          <ul class="-ml-2 flex items-center">
+            {socialProfiles.map((profile) => (
+              <li>
+                <a href={profile.href} target="_blank" rel="noreferrer noopener" class="footer-social" aria-label={`${profile.name} de POSMOVI`}>
+                  <span class="contents" set:html={socialIcons[profile.id]}></span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      <nav aria-labelledby="footer-platform-title">
+        <h2 id="footer-platform-title" class="footer-title">Plataforma</h2>
+        <ul class="mt-4 space-y-1">
+          {platformLinks.map((link) => (
+            <li>
+              <a href={link.href} class="footer-link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-industries-title">
+        <h2 id="footer-industries-title" class="footer-title">Industrias</h2>
+        <ul class="mt-4 space-y-1">
+          {industryLinks.map((link) => (
+            <li>
+              <a href={link.href} class="footer-link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-company-title">
+        <h2 id="footer-company-title" class="footer-title">Empresa</h2>
+        <ul class="mt-4 space-y-1">
+          {companyLinks.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="footer-link"
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer noopener" : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="footer-card col-span-2 h-fit min-w-0 self-start p-5 md:col-span-3 sm:p-6 lg:col-span-1 lg:min-w-[20rem]">
+        <h2 class="footer-title">Descarga la app</h2>
+        <p class="footer-text mt-3">
+          Gestiona ventas, inventario y operación desde la web o tu smartphone, con todo sincronizado en tiempo real.
+        </p>
+
+        <div class="mt-5 flex flex-nowrap items-center gap-2.5 sm:gap-3">
+          <a href={googlePlayUrl} target="_blank" rel="noreferrer noopener" class="shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-95">
+            <Image
+              src={googlePlayImg}
+              alt="Disponible en Google Play"
+              class="h-8 w-auto sm:h-10"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+          <a href={appStoreUrl} target="_blank" rel="noreferrer noopener" class="shrink-0 transition-transform duration-200 hover:scale-[1.03] active:scale-95">
+            <Image
+              src={appStoreImg}
+              alt="Descargar en App Store"
+              class="h-8 w-auto sm:h-10"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-4 border-t border-(--color-footer-border) py-6 lg:flex-row lg:items-center lg:justify-between">
+      <div>
+        <p class="footer-text">&copy; {currentYear} POSMOVI. Todos los derechos reservados.</p>
+        <p class="footer-muted mt-1">Software de punto de venta, inventario y facturación para negocios.</p>
+      </div>
+      <nav aria-label="Información legal">
+        <ul class="flex flex-wrap gap-x-5 gap-y-1">
+          {legalLinks.map((link) => (
+            <li>
+              <a href={link.href} class="footer-link">{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  type FooterSparkle = {
+    x: number;
+    y: number;
+    radius: number;
+    speed: number;
+    alpha: number;
+    phase: number;
+    drift: number;
+  };
+
+  function initFooterSparkles() {
+    const root = document.querySelector<HTMLElement>("[data-footer-sparkles-root]");
+    const canvas = root?.querySelector<HTMLCanvasElement>("[data-footer-sparkles-canvas]");
+
+    if (!root || !canvas || canvas.dataset.sparklesReady === "true") return;
+    canvas.dataset.sparklesReady = "true";
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      root.classList.remove("opacity-0");
+      root.classList.add("opacity-100");
+      return;
+    }
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let animationFrame = 0;
+    let isVisible = false;
+    let lastTime = performance.now();
+    let sparkles: FooterSparkle[] = [];
+
+    const createSparkle = (): FooterSparkle => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: 0.45 + Math.random() * 1.15,
+      speed: 4 + Math.random() * 12,
+      alpha: 0.28 + Math.random() * 0.72,
+      phase: Math.random() * Math.PI * 2,
+      drift: -0.18 + Math.random() * 0.36
+    });
+
+    const resize = () => {
+      const rect = canvas.getBoundingClientRect();
+      width = Math.max(1, rect.width);
+      height = Math.max(1, rect.height);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const density = Math.min(110, Math.max(42, Math.floor((width * height) / 1800)));
+      sparkles = Array.from({ length: density }, createSparkle);
+    };
+
+    const draw = (time: number) => {
+      if (!isVisible) return;
+
+      const delta = Math.min(34, time - lastTime) / 1000;
+      lastTime = time;
+
+      context.clearRect(0, 0, width, height);
+
+      for (const sparkle of sparkles) {
+        sparkle.y -= sparkle.speed * delta;
+        sparkle.x += sparkle.drift;
+        sparkle.phase += delta * 2.6;
+
+        if (sparkle.y < -8) {
+          sparkle.y = height + Math.random() * 18;
+          sparkle.x = Math.random() * width;
+        }
+
+        if (sparkle.x < -8) sparkle.x = width + 8;
+        if (sparkle.x > width + 8) sparkle.x = -8;
+
+        const flicker = 0.38 + Math.sin(sparkle.phase) * 0.28;
+        const opacity = Math.max(0.12, Math.min(0.95, sparkle.alpha * flicker));
+
+        context.beginPath();
+        context.fillStyle = `rgba(226, 251, 255, ${opacity})`;
+        context.shadowColor = "rgba(103, 197, 217, 0.7)";
+        context.shadowBlur = 8;
+        context.arc(sparkle.x, sparkle.y, sparkle.radius, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      context.shadowBlur = 0;
+      animationFrame = requestAnimationFrame(draw);
+    };
+
+    const start = () => {
+      if (isVisible) return;
+      isVisible = true;
+      lastTime = performance.now();
+      root.classList.remove("opacity-0");
+      root.classList.add("opacity-100");
+      animationFrame = requestAnimationFrame(draw);
+    };
+
+    const stop = () => {
+      isVisible = false;
+      if (animationFrame) cancelAnimationFrame(animationFrame);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          start();
+        } else {
+          stop();
+        }
+      },
+      { threshold: 0.08 }
+    );
+
+    resize();
+    observer.observe(root);
+    window.addEventListener("resize", resize, { passive: true });
+
+    document.addEventListener(
+      "astro:before-swap",
+      () => {
+        stop();
+        observer.disconnect();
+        window.removeEventListener("resize", resize);
+      },
+      { once: true }
+    );
+  }
+
+  document.addEventListener("astro:page-load", initFooterSparkles);
+  initFooterSparkles();
+</script>

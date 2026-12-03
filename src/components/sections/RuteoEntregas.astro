@@ -1,0 +1,164 @@
+---
+import { Picture } from "astro:assets";
+import ruteoAppImg from "@images/Ruteo/RuteoApp.png";
+import ruteoTabletImg from "@images/Ruteo/RuteoTablet.png";
+import ruteoDireccionImg from "@images/Ruteo/RuteoWeb-AgregarDireccion.png";
+import ruteoOrdenImg from "@images/Ruteo/RuteoWeb-VerOrden.png";
+
+const routeSlides = [
+  {
+    image: ruteoDireccionImg,
+    alt: "Software de ruteo Posmovi para agregar direcciones de entrega",
+    badge: "Direcciones",
+    eyebrow: "Planificación de Rutas",
+    title: "Agrega direcciones",
+    titleAccent: "sin complicarte",
+    text: "Registra puntos de entrega, organiza información del cliente y prepara rutas claras para tu equipo operativo.",
+    position: "object-top"
+  },
+  {
+    image: ruteoOrdenImg,
+    alt: "Módulo de ruteo Posmovi para ver órdenes y entregas",
+    badge: "Órdenes de entrega",
+    eyebrow: "Seguimiento Operativo",
+    title: "Visualiza órdenes",
+    titleAccent: "en tiempo real",
+    text: "Consulta el estado de cada orden, reduce confusiones y mantén control sobre entregas pendientes o completadas.",
+    position: "object-top"
+  },
+  {
+    image: ruteoTabletImg,
+    alt: "Software de ruteo Posmovi en tablet para entregas y visitas",
+    badge: "Ruteo en tablet",
+    eyebrow: "Operación en Campo",
+    title: "Coordina rutas",
+    titleAccent: "desde tablets",
+    text: "Dale a tu equipo una vista práctica para revisar direcciones, rutas y tareas mientras trabaja fuera del negocio.",
+    position: "object-top"
+  },
+  {
+    image: ruteoAppImg,
+    alt: "App de ruteo Posmovi para entregas desde celular",
+    badge: "App de entregas",
+    eyebrow: "Movilidad Comercial",
+    title: "Gestiona entregas",
+    titleAccent: "desde el celular",
+    text: "Controla visitas, entregas y procesos fuera del local con una app pensada para operaciones móviles.",
+    position: "object-top"
+  }
+];
+
+interface Props {
+  tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
+}
+
+const { tone = "surface" } = Astro.props;
+---
+
+<section class={`relative isolate w-full overflow-hidden py-12 sm:py-14 lg:py-16 section-${tone}`} id="software-ruteo-entregas" aria-labelledby="ruteo-title">
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2 id="ruteo-title" class="section-heading max-w-5xl">
+        <span class="animate-text" style="--base-delay: 100ms;">Software de </span>
+        <span class="title-accent animate-block inline-block" style="--base-delay: 380ms;">Ruteo y Entregas</span>
+      </h2>
+
+    </div>
+  </div>
+
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 350ms;">
+    <div class="overflow-hidden">
+      <ul
+        class="route-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        data-manual-slider-track
+        aria-label="Vistas del software de ruteo y entregas Posmovi"
+      >
+        {routeSlides.map((slide) => (
+          <li
+            class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]"
+            data-manual-slider-slide
+          >
+            <span class="feature-badge">{slide.badge}</span>
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+              loading="lazy"
+              fetchpriority="auto"
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={74}
+            />
+
+            <div class="pointer-events-none absolute inset-0 media-overlay"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class="media-eyebrow small-text">{slide.eyebrow}</p>
+              <h3 class="card-heading media-title">
+                {slide.title} <span class="title-accent-inverse">{slide.titleAccent}</span>
+              </h3>
+              <p class="mt-3 max-w-2xl body-text media-text">{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class="dotnav" aria-label="Navegación de ruteo y entregas">
+        {routeSlides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["dotnav-button", index === 0 && "is-active"]}
+              data-manual-slider-dot
+              aria-label={`Ver ruteo y entregas ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initRuteoEntregas = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initRuteoEntregas);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRuteoEntregas);
+  } else {
+    initRuteoEntregas();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .route-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .route-slider-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

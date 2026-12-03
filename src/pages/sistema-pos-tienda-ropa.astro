@@ -1,0 +1,44 @@
+---
+import Bodegas from "@components/tienda-ropa/Bodegas.astro";
+import CRM from "@components/tienda-ropa/CRM.astro";
+import Contabilidad from "@components/tienda-ropa/Contabilidad.astro";
+import DashboardGeneral from "@components/tienda-ropa/DashboardGeneral.astro";
+import DescargaApp from "@components/tienda-ropa/DescargaApp.astro";
+import FacturacionElectronica from "@components/tienda-ropa/FacturacionElectronica.astro";
+import FlujoFacturacionPorNegocio from "@components/FlujoFacturacionPorNegocio.astro";
+import GestionarNegocio from "@components/tienda-ropa/GestionarNegocio.astro";
+import Hero from "@components/tienda-ropa/Hero.astro";
+import Inventario from "@components/tienda-ropa/Inventario.astro";
+import Marcadas from "@components/tienda-ropa/Marcadas.astro";
+import RRHH from "@components/tienda-ropa/RRHH.astro";
+import Reportes from "@components/tienda-ropa/Reportes.astro";
+import RuteoEntregas from "@components/tienda-ropa/RuteoEntregas.astro";
+import SoftwarePuntoVenta from "@components/tienda-ropa/SoftwarePuntoVenta.astro";
+import TiendaLinea from "@components/tienda-ropa/TiendaLinea.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Sistema POS para Tiendas de Ropa | Posmovi";
+const description =
+  "Sistema POS para tiendas de ropa y boutiques con ventas, inventario por tallas, facturación electrónica, reportes y control del negocio desde una sola plataforma.";
+const keywords =
+  "sistema POS para tiendas de ropa, software POS para tiendas de ropa, punto de venta para boutiques, inventario para tiendas de ropa, software para tiendas de ropa, sistema para boutiques";
+---
+
+<MainLayout title={title} description={description} keywords={keywords} canonical="/sistema-pos-tienda-ropa/">
+  <Hero />
+  <GestionarNegocio />
+  <SoftwarePuntoVenta />
+  <FlujoFacturacionPorNegocio variant="tienda-ropa" />
+  <Inventario />
+  <TiendaLinea />
+  <CRM />
+  <Contabilidad />
+  <RRHH />
+  <Marcadas />
+  <DescargaApp />
+  <Bodegas />
+  <FacturacionElectronica />
+  <RuteoEntregas />
+  <Reportes />
+  <DashboardGeneral />
+</MainLayout>

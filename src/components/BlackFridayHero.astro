@@ -1,0 +1,208 @@
+---
+import logoImg from "@images/Logo/posmovi_bg.png";
+import logoBlackFridayImg from "@images/oferta/logo-black-friday.png";
+import promoBgImg from "@images/oferta/Banner-Posmovi-web.webp";
+import promoVideo from "@videos/Facturacion-Posmovi-1.mp4";
+
+const {
+  titlePrefix = "Tu aliado digital",
+  titleHighlight = "para vender más",
+  description = "Aprovecha nuestras ofertas exclusivas de temporada y lleva la gestión de tu negocio al siguiente nivel.",
+  timerAriaLabel = "Temporizador de Black Friday"
+} = Astro.props;
+
+const fireIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12.5 2.75c.36 2.72-.64 4.43-2.37 6.19c-1.95 1.98-3.63 3.68-3.63 6.46A5.5 5.5 0 0 0 12 20.9a5.5 5.5 0 0 0 5.5-5.5c0-2.77-1.53-4.33-3.1-5.98c-1.22-1.28-2.47-2.6-1.9-4.67Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 14.4c-.78.78-1.3 1.58-1.3 2.5A3 3 0 0 0 12 19.9a3 3 0 0 0 3-3c0-1.48-.92-2.44-1.83-3.38c-.7-.72-1.42-1.47-1.17-2.62c-.9 1.02-1.18 1.63-1.7 3.5Z"/></svg>`;
+const demoIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 5.75h16.5v10.5H3.75z"/><path stroke-linecap="round" stroke-linejoin="round" d="M9 18.25h6"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16.25v2"/></svg>`;
+---
+
+<section id="black-friday-promo" class="promo-hero" aria-labelledby="black-friday-title">
+  <div class="promo-video-bg">
+    <video
+      id="promo-video"
+      class="promo-video"
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster={promoBgImg.src}
+    >
+      <source src={promoVideo} type="video/mp4" />
+    </video>
+  </div>
+
+  <div
+    class="promo-mobile-bg"
+    aria-hidden="true"
+    style={`background-image:url('${promoBgImg.src}')`}
+  ></div>
+
+  <div class="promo-container">
+    <div class="promo-brand">
+      <img src={logoImg.src} alt="Logo de Posmovi" width="48" height="48" loading="eager" decoding="async" />
+      <span class="promo-brand-name">POSMOVI</span>
+    </div>
+
+    <div class="promo-card">
+      <div class="promo-logo-header">
+        <div class="promo-logo-bg">
+          <img
+            src={logoBlackFridayImg.src}
+            alt="Logo Black Friday de Posmovi"
+            class="promo-image"
+            width="560"
+            height="120"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+
+      <div class="promo-card-content">
+        <div class="promo-badge">
+          <span class="promo-badge-text">
+            <span class="promo-badge-icon" set:html={fireIcon}></span>
+            <span>Oferta por tiempo limitado</span>
+          </span>
+        </div>
+
+        <h1 id="black-friday-title" class="promo-title">
+          Tu aliado digital <span class="title-accent">para vender más</span>
+        </h1>
+
+        <p class="promo-description">
+          Aprovecha nuestras ofertas exclusivas de temporada y lleva la gestión de tu negocio al siguiente nivel.
+        </p>
+
+        <p class="promo-timer-title">Esta oferta expira en:</p>
+
+        <div class="promo-timer-container" aria-label="Temporizador de Black Friday">
+          <div class="promo-timer-block">
+            <span class="promo-number" id="days">00</span>
+            <span class="promo-label">Días</span>
+          </div>
+          <span class="promo-separator">:</span>
+          <div class="promo-timer-block">
+            <span class="promo-number" id="hours">00</span>
+            <span class="promo-label">Horas</span>
+          </div>
+          <span class="promo-separator">:</span>
+          <div class="promo-timer-block">
+            <span class="promo-number" id="minutes">00</span>
+            <span class="promo-label">Minutos</span>
+          </div>
+          <span class="promo-separator">:</span>
+          <div class="promo-timer-block">
+            <span class="promo-number" id="seconds">00</span>
+            <span class="promo-label">Segundos</span>
+          </div>
+        </div>
+
+        <a
+          href="https://demo.posmovi.com/demo/demoHome"
+          class="button-primary promo-demo-btn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Probar demo gratis de Posmovi"
+        >
+          <span class="promo-demo-icon" set:html={demoIcon}></span>
+          <span>Probar Demo Gratis</span>
+        </a>
+
+        <p class="promo-trust">Sin suscripción ni tarjeta · Cero complicaciones</p>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const initBlackFridayHero = () => {
+    const section = document.getElementById("black-friday-promo");
+    if (!section) return;
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+    const container = section.querySelector(".promo-timer-container");
+    const video = document.getElementById("promo-video") as HTMLVideoElement | null;
+    const timerWindow = window as Window & { __posmoviBlackFridayTimer?: number };
+
+    const year = new Date().getFullYear();
+    const targetDate = new Date(year, 10, 30, 23, 59, 59);
+
+    const updateTimer = () => {
+      const distance = targetDate.getTime() - Date.now();
+
+      if (!container) return;
+
+      if (distance < 0) {
+        container.innerHTML = '<div style="font-size:1.5rem;font-weight:bold;color:#ffffff">¡Oferta Terminada!</div>';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      if (daysEl) daysEl.textContent = String(days).padStart(2, "0");
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, "0");
+      if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, "0");
+      if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, "0");
+    };
+
+    if (timerWindow.__posmoviBlackFridayTimer) {
+      clearInterval(timerWindow.__posmoviBlackFridayTimer);
+    }
+
+    updateTimer();
+    timerWindow.__posmoviBlackFridayTimer = window.setInterval(updateTimer, 1000);
+
+    if (!video) return;
+
+    const isMobile = window.matchMedia("(max-width: 1200px)").matches;
+    if (isMobile) {
+      const videoSource = video.querySelector("source");
+      if (videoSource) {
+        videoSource.removeAttribute("src");
+      }
+      video.load();
+      return;
+    }
+
+    const handleVisibility = (entries: IntersectionObserverEntry[]) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (video.paused) {
+            const playPromise = video.play();
+            if (playPromise && typeof playPromise.then === "function") {
+              playPromise.catch(() => {});
+            }
+          }
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    };
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(handleVisibility, {
+        root: null,
+        threshold: 0.4
+      });
+      observer.observe(section);
+    } else {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise.catch(() => {});
+      }
+    }
+  };
+
+  document.addEventListener("astro:page-load", initBlackFridayHero);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBlackFridayHero, { once: true });
+  } else {
+    initBlackFridayHero();
+  }
+</script>

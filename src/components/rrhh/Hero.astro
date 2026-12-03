@@ -1,0 +1,81 @@
+---
+import rrhhHeroVideo from "@videos/RRHH-General-Web.mp4";
+
+const heroFeatures = [
+  {
+    title: "Marcacion rapida",
+    text: "Para tiendas, restaurantes, talleres y negocios de servicio.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v4m0 10v4M4 12H2m20 0h-2M5.64 5.64 4.22 4.22m15.56 15.56-1.42-1.42M18.36 5.64l1.42-1.42M5.64 18.36l-1.42 1.42"/><circle cx="12" cy="12" r="4"/></svg>`
+  },
+  {
+    title: "Turnos y reglas",
+    text: "Configura tolerancias y control por sucursal o equipo, sin enredos.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>`
+  },
+  {
+    title: "Reportes listos",
+    text: "Retrasos, ausencias y horas extra con datos claros para RRHH.",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 19V9m7 10V5m7 14v-7"/><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18"/></svg>`
+  }
+];
+---
+
+<section class="relative isolate flex min-h-screen items-center overflow-hidden bg-black text-white" id="rrhh-hero" aria-labelledby="rrhh-hero-title">
+  <video
+    class="absolute inset-0 -z-30 h-full w-full object-cover"
+    autoplay
+    muted
+    loop
+    playsinline
+    preload="metadata"
+  >
+    <source src={rrhhHeroVideo} type="video/mp4" />
+  </video>
+
+  <div class="absolute inset-0 -z-20 bg-[linear-gradient(180deg,rgba(0,0,0,0.52)_0%,rgba(0,0,0,0.68)_34%,rgba(0,0,0,0.84)_68%,rgba(0,0,0,0.94)_100%)]"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[22%] -z-10 h-40 w-40 rounded-full bg-cyan-400/10 blur-[95px] sm:h-56 sm:w-56"></div>
+  <div class="pointer-events-none absolute right-[8%] bottom-[14%] -z-10 h-48 w-48 rounded-full bg-sky-500/10 blur-[105px] sm:h-64 sm:w-64"></div>
+
+  <div class="relative z-10 mx-auto flex w-full max-w-7xl px-4 sm:px-6 md:px-12">
+    <div class="max-w-5xl text-left">
+      <p class="animate-block text-sm font-bold uppercase tracking-[0.18em] text-slate-200" style="--base-delay: 80ms;">Gestión de personal y asistencia</p>
+      <h1 id="rrhh-hero-title" class="mt-4 max-w-4xl text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[3.3rem]" style="text-wrap: balance;">
+        <span class="animate-text" style="--base-delay: 120ms;">Software de Recursos </span>
+        <span class="inline-block bg-gradient-to-r from-cyan-300 via-sky-300 to-indigo-300 bg-clip-text text-transparent">Humanos</span>
+      </h1>
+      <div class="animate-block mt-6 h-px w-full max-w-3xl bg-gradient-to-r from-white/85 via-white/35 to-transparent" style="--base-delay: 420ms;"></div>
+      <p class="animate-block mt-6 max-w-4xl text-base leading-7 text-slate-200 sm:text-lg" style="--base-delay: 520ms;">
+        Gestiona empleados, asistencia, turnos, vacaciones, permisos y planillas desde una sola plataforma.
+      </p>
+      <div class="mt-8 flex max-w-4xl flex-col items-start gap-3">
+        {heroFeatures.map((feature, index) => (
+          <article class="animate-block inline-flex max-w-full rounded-2xl border border-white/10 bg-black/28 px-4 py-4 backdrop-blur-sm sm:max-w-3xl" style={`--base-delay: ${620 + index * 80}ms;`}>
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 h-5 w-5 shrink-0 text-cyan-300 [&>svg]:h-full [&>svg]:w-full" set:html={feature.icon}></span>
+              <div>
+                <p class="text-sm font-bold text-white sm:text-base">{feature.title}</p>
+                <p class="mt-1 text-sm leading-6 text-slate-200 sm:text-base">{feature.text}</p>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+
+  const initRrhhHero = () => {
+    initRevealAnimations();
+  };
+
+  document.addEventListener("astro:page-load", initRrhhHero);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initRrhhHero);
+  } else {
+    initRrhhHero();
+  }
+</script>

@@ -1,0 +1,362 @@
+---
+import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import Navbar from "@components/layout/Navbar.astro";
+import { salesPhone, socialProfiles, supportEmail } from "../utils/siteLinks";
+import Footer from "@components/layout/Footer.astro";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogType?: "website" | "article";
+  publishedTime?: string;
+  modifiedTime?: string;
+  articleAuthor?: string;
+  appendSiteName?: boolean;
+  canonical?: string;
+  noindex?: boolean;
+  lang?: string;
+  breadcrumbs?: Array<{
+    name: string;
+    item?: string;
+  }>;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  theme?: "dark" | "light";
+}
+
+const currentUrl = Astro.url;
+const site = Astro.site ?? new URL(currentUrl.origin);
+const hasSite = Boolean(Astro.site);
+const siteName = "POSMOVI";
+const siteDescription =
+  "POSMOVI es un software para negocios con sistema POS, facturación electrónica, inventario, caja, reportes y módulos administrativos.";
+const mobileThemeColor = "#000000";
+const desktopThemeColor = "#00133F";
+const logoPath = "/logos/posmovi_bg.png";
+const defaultOgImagePath = "/og/Thumnail-Posmovi.png";
+const googleTagId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const metaPixelId = import.meta.env.PUBLIC_META_PIXEL_ID;
+const whatsappNumber = "50670243401";
+const whatsappFloatingMessage =
+  "Hola, vengo del sitio web de Posmovi y necesito información sobre su software.";
+const whatsappFloatingUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+  whatsappFloatingMessage
+)}`;
+
+const normalizeMetaText = (value: string) => value.replace(/\s+/g, " ").trim();
+
+const {
+  title = "Software para Negocios: POS, Facturación e Inventario | Posmovi",
+  description = "Software para negocios con sistema POS, facturación electrónica, inventario, caja, clientes y reportes para administrar ventas desde una sola plataforma.",
+  keywords = "software para negocios, sistema POS, software POS, facturación electrónica, software de facturación electrónica, control de inventario, control de caja, sistema de ventas e inventario, software para comercios, punto de venta online",
+  ogImage = defaultOgImagePath,
+  ogImageAlt = "Software para negocios Posmovi con sistema POS, facturación electrónica e inventario",
+  ogType = "website",
+  publishedTime,
+  modifiedTime,
+  articleAuthor,
+  appendSiteName = true,
+  canonical = currentUrl.pathname,
+  noindex = false,
+  lang = "es",
+  breadcrumbs = [],
+  structuredData = [],
+  theme = "dark"
+} = Astro.props;
+
+const isLightTheme = theme === "light";
+
+const normalizeBrand = (value: string) => value.replace(/posmovi/gi, siteName);
+const normalizedTitle = normalizeBrand(normalizeMetaText(title));
+const normalizedDescription = normalizeBrand(normalizeMetaText(description));
+const normalizedKeywords = normalizeMetaText(keywords);
+const normalizedOgImageAlt = normalizeMetaText(ogImageAlt);
+const titleHasBrand = normalizedTitle.toLowerCase().includes(siteName.toLowerCase());
+const pageTitle = titleHasBrand || !appendSiteName ? normalizedTitle : `${normalizedTitle} | ${siteName}`;
+const pageName = pageTitle.replace(new RegExp(`\\s*\\|\\s*${siteName}$`, "i"), "").trim();
+const canonicalUrl = hasSite ? new URL(canonical, site).toString() : canonical;
+const ogUrl = hasSite ? canonicalUrl : currentUrl.pathname;
+const ogImageUrl = hasSite ? new URL(ogImage, site).toString() : ogImage;
+const robots = noindex
+  ? "noindex, nofollow, noarchive, nosnippet, noimageindex"
+  : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+const siteRootUrl = hasSite ? new URL("/", site).toString() : currentUrl.origin;
+const organizationId = `${siteRootUrl}#organization`;
+const effectiveBreadcrumbs =
+  breadcrumbs.length > 0
+    ? breadcrumbs
+    : !noindex && currentUrl.pathname !== "/"
+      ? [
+          { name: "Inicio", item: "/" },
+          { name: pageName, item: canonical }
+        ]
+      : [];
+const breadcrumbSchema = effectiveBreadcrumbs.length
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: effectiveBreadcrumbs.map((breadcrumb, index) => {
+        const item = breadcrumb.item
+          ? hasSite
+            ? new URL(breadcrumb.item, site).toString()
+            : breadcrumb.item
+          : canonicalUrl;
+
+        return {
+          "@type": "ListItem",
+          position: index + 1,
+          name: breadcrumb.name,
+          item
+        };
+      })
+    }
+  : null;
+const normalizedStructuredData = Array.isArray(structuredData)
+  ? structuredData
+  : structuredData
+    ? [structuredData]
+    : [];
+const siteStructuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteName,
+    url: siteRootUrl,
+    description: siteDescription,
+    inLanguage: lang
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": organizationId,
+    name: siteName,
+    url: siteRootUrl,
+    logo: hasSite ? new URL(logoPath, site).toString() : logoPath,
+    image: hasSite ? new URL(logoPath, site).toString() : logoPath,
+    description: siteDescription,
+    telephone: salesPhone,
+    email: supportEmail,
+    sameAs: socialProfiles.map((profile) => profile.href),
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "sales",
+      telephone: salesPhone,
+      email: supportEmail,
+      availableLanguage: "es"
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: pageTitle,
+    description: normalizedDescription,
+    headline: pageTitle,
+    url: canonicalUrl,
+    inLanguage: lang,
+    primaryImageOfPage: ogImageUrl,
+    about: {
+      "@id": organizationId
+    },
+    publisher: {
+      "@id": organizationId
+    },
+    isPartOf: {
+      "@type": "WebSite",
+      name: siteName,
+      url: siteRootUrl
+    }
+  },
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...normalizedStructuredData
+];
+---
+
+<!DOCTYPE html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    {googleTagId && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`}></script>
+        <script is:inline define:vars={{ googleTagId }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() {
+            window.dataLayer.push(arguments);
+          }
+          window.gtag = window.gtag || gtag;
+          window.gtag("js", new Date());
+          window.gtag("config", googleTagId);
+
+          let hasTrackedInitialPage = false;
+          document.addEventListener("astro:page-load", () => {
+            if (!hasTrackedInitialPage) {
+              hasTrackedInitialPage = true;
+              return;
+            }
+
+            window.gtag("config", googleTagId, {
+              page_title: document.title,
+              page_path: `${window.location.pathname}${window.location.search}`,
+              page_location: window.location.href
+            });
+          });
+        </script>
+      </>
+    )}
+    {metaPixelId && (
+      <>
+        <script is:inline define:vars={{ metaPixelId }}>
+          !function(f,b,e,v,n,t,s)
+          {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+          n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+          if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+          n.queue=[];t=b.createElement(e);t.async=!0;
+          t.src=v;s=b.getElementsByTagName(e)[0];
+          s.parentNode.insertBefore(t,s)}(window, document,'script',
+          'https://connect.facebook.net/en_US/fbevents.js');
+          window.fbq('init', metaPixelId);
+          window.fbq('track', 'PageView');
+
+          let hasTrackedInitialMetaPageView = false;
+          document.addEventListener("astro:page-load", () => {
+            if (!hasTrackedInitialMetaPageView) {
+              hasTrackedInitialMetaPageView = true;
+              return;
+            }
+
+            window.fbq('track', 'PageView');
+          });
+        </script>
+        <noscript>
+          <img
+            height="1"
+            width="1"
+            style="display:none"
+            src={`https://www.facebook.com/tr?id=${metaPixelId}&ev=PageView&noscript=1`}
+          />
+        </noscript>
+      </>
+    )}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content={isLightTheme ? "#ffffff" : mobileThemeColor} media="(max-width: 767px)" />
+    <meta name="theme-color" content={isLightTheme ? "#ffffff" : desktopThemeColor} media="(min-width: 768px)" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="robots" content={robots} />
+    <meta name="googlebot" content={robots} />
+    <meta name="description" content={normalizedDescription} />
+    <meta name="keywords" content={normalizedKeywords} />
+    <meta name="author" content={siteName} />
+    <meta name="application-name" content={siteName} />
+
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" href="/favicon.ico?v=20260818" sizes="any" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon/favicon-96x96.png?v=20260818" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=20260818" />
+    <link rel="manifest" href="/favicon/site.webmanifest?v=20260818" />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={normalizedDescription} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={normalizedOgImageAlt} />
+    {ogType === "article" && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === "article" && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {ogType === "article" && articleAuthor && <meta property="article:author" content={articleAuthor} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={normalizedDescription} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={normalizedOgImageAlt} />
+
+    {siteStructuredData.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    <ClientRouter />
+    <slot name="head" />
+  </head>
+  <body class:list={["m-0", isLightTheme ? "bg-(--color-surface) text-(--color-ink)" : "bg-slate-950 text-white"]}>
+    <Navbar tone={theme} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <div
+      data-whatsapp-floating
+      class="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50"
+    >
+      <div
+        data-whatsapp-bubble
+        class="absolute right-[calc(100%+0.9rem)] top-1/2 hidden -translate-y-1/2 whitespace-nowrap rounded-[14px] border border-black/5 bg-white px-6 py-4 text-center text-[15px] leading-snug text-slate-700 shadow-[0_10px_25px_-5px_rgba(0,0,0,0.16),0_8px_10px_-6px_rgba(0,0,0,0.1)] motion-safe:animate-[posmoviWhatsappBubbleIn_0.5s_cubic-bezier(0.175,0.885,0.32,1.275)_both] motion-reduce:animate-none sm:block"
+      >
+        <button
+          type="button"
+          data-whatsapp-bubble-close
+          aria-label="Cerrar mensaje de WhatsApp"
+          class="absolute -right-3 -top-3 flex h-6 w-6 items-center justify-center rounded-full border border-slate-200 bg-white p-0 text-base font-bold leading-none text-slate-400 shadow-[0_2px_6px_rgba(0,0,0,0.08)] transition duration-200 hover:scale-105 hover:bg-slate-50 hover:text-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-300 motion-reduce:transition-none motion-reduce:hover:scale-100"
+        >
+          x
+        </button>
+        <span class="block font-medium text-slate-700">¿Buscas simplificar las ventas de tu negocio?</span>
+        <span class="mt-1 block text-base font-extrabold text-[#0056b3]">¡Contáctanos!</span>
+        <span aria-hidden="true" class="absolute -right-2 top-1/2 h-4 w-4 -translate-y-1/2 rotate-45 border-r border-t border-black/5 bg-white"></span>
+      </div>
+
+      <a
+        href={whatsappFloatingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Contactar a ventas por WhatsApp sobre Posmovi"
+        data-track-event="click_whatsapp"
+        data-track-category="engagement"
+        data-track-location="floating_button"
+        data-track-label="WhatsApp flotante"
+        data-track-text="WhatsApp flotante"
+        class="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_8px_20px_rgba(37,211,102,0.35),0_2px_6px_rgba(0,0,0,0.2)] transition duration-200 hover:scale-105 hover:shadow-[0_10px_24px_rgba(37,211,102,0.45),0_3px_8px_rgba(0,0,0,0.25)] focus:outline-none focus:ring-2 focus:ring-[#25D366]/60 focus:ring-offset-2 focus:ring-offset-slate-950 motion-reduce:transition-none motion-reduce:hover:scale-100 sm:h-14 sm:w-14 xl:h-[60px] xl:w-[60px]"
+      >
+        <span class="h-7 w-7 xl:h-[30px] xl:w-[30px] [&>svg]:h-full [&>svg]:w-full [&>svg]:fill-current" set:html={whatsappIcon}></span>
+      </a>
+    </div>
+
+    <script>
+      import { initWhatsappFloatingBubble } from "../utils/whatsappFloating";
+      import { initTrackedClicks } from "../utils/analytics";
+
+      const initLayoutUi = () => {
+        initWhatsappFloatingBubble();
+        initTrackedClicks();
+      };
+
+      document.addEventListener("astro:page-load", initLayoutUi);
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", initLayoutUi, { once: true });
+      } else {
+        initLayoutUi();
+      }
+    </script>
+
+    <style is:global>
+      @keyframes posmoviWhatsappBubbleIn {
+        from {
+          opacity: 0;
+          transform: translate(20px, -50%);
+        }
+
+        to {
+          opacity: 1;
+          transform: translate(0, -50%);
+        }
+      }
+    </style>
+  </body>
+</html>

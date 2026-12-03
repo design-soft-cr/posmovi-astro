@@ -1,0 +1,310 @@
+---
+import { Picture } from "astro:assets";
+import airesImg from "@images/GestionarNegocio/AiresAcondicionados-scaled.avif";
+import boutiqueImg from "@images/GestionarNegocio/BoutiquePM.png";
+import clinicaImg from "@images/GestionarNegocio/ClinicaPM.png";
+import electronicaImg from "@images/GestionarNegocio/Electronica.png";
+import tallerAutoImg from "@images/GestionarNegocio/Facturar-App-Tablet.avif";
+import farmaciaImg from "@images/GestionarNegocio/Farmacia-scaled.avif";
+import ferreteriaImg from "@images/GestionarNegocio/FerreteriaPM.png";
+import soporteImg from "@images/GestionarNegocio/IT-PM.png";
+import jugueteriaImg from "@images/GestionarNegocio/JugueteriaPM.png";
+import libreriaImg from "@images/GestionarNegocio/LibreriaPM.png";
+import muebleriaImg from "@images/GestionarNegocio/MuebleriaPM.png";
+import odontologiaImg from "@images/GestionarNegocio/OdontologiaPM.png";
+import opticaImg from "@images/GestionarNegocio/OpticasPM.png";
+import bicicletaImg from "@images/GestionarNegocio/Posmovi-Bicicleta-facturacion.webp";
+import saludImg from "@images/GestionarNegocio/SaludPM.png";
+import supermercadoImg from "@images/GestionarNegocio/SupermercadoPM.png";
+import tallerImg from "@images/GestionarNegocio/TallerMotoPM.png";
+import abarrotesImg from "@images/GestionarNegocio/Tienda-Abarrotes-scaled.avif";
+import veterinariaImg from "@images/GestionarNegocio/VeterinariaPM.png";
+import zapateriaImg from "@images/GestionarNegocio/ZapateriaPM.png";
+import barberiaImg from "@images/Barberia/Posmovi-BG-Barberia.webp";
+
+const businessSlides = [
+  {
+    image: barberiaImg,
+    alt: "Software POS para barberías con ventas de servicios y productos",
+    eyebrow: "Software para barberías",
+    href: "/software-pos-barberias/",
+    text: "Conecta servicios, productos, inventario y cobros en una sola operación.",
+    position: "object-center"
+  },
+  {
+    image: supermercadoImg,
+    alt: "Software POS para supermercados con control de productos y ventas",
+    eyebrow: "Software para supermercados",
+    href: "/sistema-pos-supermercados/",
+    text: "Agiliza cajas, controla productos de alta rotación y revisa ventas por sucursal.",
+    position: "object-center"
+  },
+  {
+    image: boutiqueImg,
+    alt: "Sistema POS para tiendas de ropa y boutiques",
+    eyebrow: "Software para tiendas de ropa",
+    href: "/sistema-pos-tienda-ropa/",
+    text: "Gestiona tallas, colores, inventario y ventas sin perder control.",
+    position: "object-center"
+  },
+  {
+    image: ferreteriaImg,
+    alt: "Software POS para ferreterías con inventario amplio",
+    eyebrow: "Software para ferreterías",
+    href: "/software-pos-ferreterias/",
+    text: "Controla miles de artículos y encuentra productos sin búsquedas lentas.",
+    position: "object-center"
+  },
+  {
+    image: electronicaImg,
+    alt: "Sistema POS para tiendas de tecnología y electrónica",
+    eyebrow: "Software para tiendas de tecnología",
+    href: "/software-pos-tiendas-tecnologia/",
+    text: "Ordena equipos, accesorios, ventas y existencias en un mismo flujo.",
+    position: "object-center"
+  },
+  {
+    image: libreriaImg,
+    alt: "Software POS para librerías y papelerías",
+    eyebrow: "Software para librerías",
+    href: "/software-pos-librerias/",
+    text: "Maneja códigos, categorías, inventario y ventas de forma más clara.",
+    position: "object-center"
+  },
+  {
+    image: jugueteriaImg,
+    alt: "Sistema POS para jugueterías",
+    eyebrow: "Software para jugueterías",
+    href: "/software-para-jugueteria/",
+    text: "Controla temporadas, productos y ventas para atender con más orden.",
+    position: "object-center"
+  },
+  {
+    image: muebleriaImg,
+    alt: "Software POS para mueblerías",
+    eyebrow: "Software para mueblerías",
+    href: "/software-pos-muebleria/",
+    text: "Gestiona inventario, ventas y seguimiento comercial sin hojas sueltas.",
+    position: "object-center"
+  },
+  {
+    image: abarrotesImg,
+    alt: "Sistema POS para tiendas de abarrotes",
+    eyebrow: "Software para tiendas de abarrotes",
+    href: "/software-pos-tienda-abarrotes/",
+    text: "Vende rápido, controla existencias y mantén visible cada movimiento.",
+    position: "object-center"
+  },
+  {
+    image: zapateriaImg,
+    alt: "Software POS para zapaterías y fabricantes de calzado",
+    eyebrow: "Software para zapaterías",
+    href: "/software-pos-zapaterias-y-fabricantes/",
+    text: "Organiza tallas, modelos, inventario y ventas por categoría.",
+    position: "object-center"
+  },
+  {
+    image: farmaciaImg,
+    alt: "Software POS para farmacias con inventario y reportes",
+    eyebrow: "Software para farmacias",
+    href: "/software-pos-farmacias/",
+    text: "Administra productos sensibles, existencias y ventas con una operación clara para tu equipo.",
+    position: "object-center"
+  },
+  {
+    image: opticaImg,
+    alt: "Sistema POS para ópticas",
+    eyebrow: "Software para ópticas",
+    href: "/software-pos-opticas/",
+    text: "Gestiona productos, clientes y ventas con información siempre disponible.",
+    position: "object-center"
+  },
+  {
+    image: clinicaImg,
+    alt: "Software POS para clínicas",
+    eyebrow: "Software para clínicas",
+    href: "/software-pos-clinicas/",
+    text: "Ordena servicios, ventas y operación diaria desde un sistema central.",
+    position: "object-center"
+  },
+  {
+    image: saludImg,
+    alt: "Sistema POS para servicios de salud",
+    eyebrow: "Software para servicios de salud",
+    href: "/software-pos-servicios-salud/",
+    text: "Controla procesos, clientes y reportes para operar con más claridad.",
+    position: "object-center"
+  },
+  {
+    image: odontologiaImg,
+    alt: "Software POS para odontologías",
+    eyebrow: "Software para odontologías",
+    href: "/software-pos-odontologia/",
+    text: "Centraliza servicios, cobros y seguimiento para una atención más ordenada.",
+    position: "object-center"
+  },
+  {
+    image: veterinariaImg,
+    alt: "Sistema POS para veterinarias",
+    eyebrow: "Software para veterinarias",
+    href: "/software-pos-veterinarias/",
+    text: "Gestiona productos, servicios y clientes desde una misma operación.",
+    position: "object-center"
+  },
+  {
+    image: airesImg,
+    alt: "Software POS para servicios de aire acondicionado",
+    eyebrow: "Software para aire acondicionado",
+    href: "/software-pos-aire-acondicionado/",
+    text: "Organiza servicios, ventas y seguimiento técnico sin perder información.",
+    position: "object-center"
+  },
+  {
+    image: soporteImg,
+    alt: "Sistema POS para hardware y soporte informático",
+    eyebrow: "Software para soporte TI",
+    href: "/software-para-hardware-y-soporte-informatico/",
+    text: "Controla ventas, servicios, repuestos y clientes desde un solo panel.",
+    position: "object-center"
+  },
+  {
+    image: tallerImg,
+    alt: "Sistema POS para talleres de motos",
+    eyebrow: "Software para taller de motos",
+    href: "/software-taller-motos/",
+    text: "Da seguimiento a servicios, ventas y clientes sin perder detalle.",
+    position: "object-center"
+  },
+  {
+    image: tallerAutoImg,
+    alt: "Software POS para taller automotriz",
+    eyebrow: "Software para taller automotriz",
+    href: "/software-taller-automotriz/",
+    text: "Gestiona trabajos, repuestos y cobros en una operación más simple.",
+    position: "object-center"
+  },
+  {
+    image: bicicletaImg,
+    alt: "Sistema POS para talleres de bicicletas",
+    eyebrow: "Software para taller de bicicletas",
+    href: "/software-talleres-bicicletas/",
+    text: "Administra servicios, productos y clientes con seguimiento claro.",
+    position: "object-center"
+  }
+];
+
+interface Props {
+  tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
+}
+
+const { tone = "surface" } = Astro.props;
+---
+
+<section class={`relative isolate w-full overflow-hidden py-12 sm:py-14 lg:py-16 section-${tone}`} aria-labelledby="gestionar-title">
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2 id="gestionar-title" class="section-heading max-w-5xl">
+        <span class="animate-text" style="--base-delay: 100ms;">Software de gestión empresarial para </span>
+        <span class="title-accent animate-block ml-2 inline-block" style="--base-delay: 520ms;">administrar tu negocio</span>
+      </h2>
+
+      <p class="body-text mt-4 max-w-3xl">
+        POSMOVI conecta <a href="/sistema-pos-para-negocios/" class="link-brand">ventas y punto de venta</a>, <a href="/software-facturacion-electronica/" class="link-brand">facturación electrónica</a>, <a href="/control-de-inventario/" class="link-brand">inventario</a>, <a href="/contabilidad/" class="link-brand">contabilidad</a> y <a href="/rrhh/" class="link-brand">recursos humanos</a> en una sola plataforma para que tu operación trabaje con información conectada.
+      </p>
+
+    </div>
+  </div>
+
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 350ms;">
+    <div class="overflow-hidden">
+      <ul
+        class="manual-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        data-manual-slider-track
+        aria-label="Tipos de negocio que pueden gestionarse con Posmovi"
+      >
+        {businessSlides.map((slide) => (
+          <li
+            class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]"
+            data-manual-slider-slide
+          >
+            <span class="feature-badge">{slide.eyebrow}</span>
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+              loading="lazy"
+              fetchpriority="auto"
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={72}
+            />
+
+            <div class="pointer-events-none absolute inset-0 media-overlay"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class="small-heading media-title max-w-2xl">{slide.text}</p>
+              <a href={slide.href} class="media-link small-text mt-4 inline-flex items-center gap-2" aria-label={`Conocer solución: ${slide.eyebrow}`}>Conocer solución <span aria-hidden="true">→</span></a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class="dotnav" aria-label="Navegación de negocios">
+        {businessSlides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["dotnav-button", index === 0 && "is-active"]}
+              data-manual-slider-dot
+              aria-label={`Ver negocio ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initGestionarNegocio = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initGestionarNegocio);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initGestionarNegocio);
+  } else {
+    initGestionarNegocio();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .manual-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .manual-slider-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

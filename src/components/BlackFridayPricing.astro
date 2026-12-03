@@ -1,0 +1,716 @@
+---
+import inventoryMainImg from "@images/oferta/Control-de-inventario-POSMOVI.webp";
+import inventoryAltImg from "@images/oferta/INENTARIO_POSMOVI.webp";
+import logoBlackFridayImg from "@images/oferta/logo-black-friday.png";
+import posBannerImg from "@images/oferta/Banner-Posmovi-web.webp";
+import posTabletImg from "@images/oferta/Banner-Posmovi-Punto-venta-tablet.webp";
+import posmoviRoundLogoImg from "@images/Logo/posmovi_bg.png";
+import ruteoImg from "@images/oferta/Ruteo-Posmovi-scaled.webp";
+import ruteoVideo from "@videos/Ruteo-Posmovi.mp4";
+import tooltipIcon from "@icons/tooltip.svg?raw";
+
+interface Props { campaign?: "blackfriday" | "navidad"; }
+const { campaign = "blackfriday" } = Astro.props;
+const isNavidad = campaign === "navidad";
+const campaignName = isNavidad ? "Navidad" : "Black Friday";
+
+type FeatureGroup = {
+  title?: string;
+  items: string[];
+  highlight?: boolean;
+};
+
+type Plan = {
+  id: "basico" | "pro" | "premium";
+  name: string;
+  users: string;
+  monthlyPrice: string;
+  annualPrice: string;
+  monthlyPeriod: string;
+  annualPeriod: string;
+  monthlyDiscount: string;
+  annualDiscount: string;
+  savingsMonthly: string;
+  savingsAnnual: string;
+  originalMonthly: string;
+  originalAnnual: string;
+  href: string;
+  isPopular?: boolean;
+  groups: FeatureGroup[];
+};
+
+const plans: Plan[] = [
+  {
+    id: "basico",
+    name: "Plan Básico",
+    users: "1 usuario",
+    monthlyPrice: "$42.75",
+    annualPrice: "$382.50",
+    monthlyPeriod: "USD / mes",
+    annualPeriod: "USD / año",
+    monthlyDiscount: "-5% OFF",
+    annualDiscount: "-15% OFF",
+    savingsMonthly: "Ahorras $2.25",
+    savingsAnnual: "Ahorras $67.50",
+    originalMonthly: "$45.00",
+    originalAnnual: "$450.00",
+    href: "/checkout?plan=basico&offer=blackfriday",
+    groups: [
+      {
+        items: ["1 usuario", "App móvil + sistema web"],
+        highlight: true
+      },
+      {
+        title: "Facturación y Ventas",
+        items: ["POS de Facturación", "Facturación Electrónica", "Cotizaciones"]
+      },
+      {
+        title: "Gestión de POSMOVI",
+        items: ["Módulo de Gestión de Posmovi", "Control de Citas", "Seguimiento WhatsApp + Correo"]
+      },
+      {
+        title: "Servicios Adicionales",
+        items: ["Módulo de compras", "Módulo de Gastos", "Módulo de Contactos"]
+      },
+      {
+        title: "Reportes",
+        items: ["5 reportes por cada área"]
+      },
+      {
+        title: "Módulos Adicionales (Costo Extra)",
+        items: ["Módulo de Recursos Humanos", "Módulo de Contabilidad", "Módulo de tienda en línea"]
+      }
+    ]
+  },
+  {
+    id: "pro",
+    name: "Plan Pro",
+    users: "5 usuarios",
+    monthlyPrice: "$58.50",
+    annualPrice: "$520.00",
+    monthlyPeriod: "USD / mes",
+    annualPeriod: "USD / año",
+    monthlyDiscount: "-10% OFF",
+    annualDiscount: "-20% OFF",
+    savingsMonthly: "Ahorras $6.50",
+    savingsAnnual: "Ahorras $130.00",
+    originalMonthly: "$65.00",
+    originalAnnual: "$650.00",
+    href: "/checkout?plan=pro&offer=blackfriday",
+    groups: [
+      {
+        items: ["5 usuarios", "App móvil + sistema web", "Incluye Plan Básico, más"],
+        highlight: true
+      },
+      {
+        title: "Ventas y Operación",
+        items: ["Facturación OFFLINE en aplicación móvil", "Despacho de órdenes", "Control de comisiones al personal"]
+      },
+      {
+        title: "Módulo de Bancos",
+        items: ["Módulo de Bancos"]
+      },
+      {
+        title: "Administración",
+        items: ["Importar cuentas por cobrar y por pagar", "Administrador de encuestas", "Módulo de Fidelidad de clientes"]
+      },
+      {
+        title: "Reportes",
+        items: ["15 reportes por cada área"]
+      },
+      {
+        title: "Módulos Adicionales (Costo Extra)",
+        items: ["Módulo de Recursos Humanos", "Módulo de Contabilidad", "Módulo de tienda en línea"]
+      }
+    ]
+  },
+  {
+    id: "premium",
+    name: "Plan Premium",
+    users: "Usuarios ilimitados",
+    monthlyPrice: "$64.00",
+    annualPrice: "$560.00",
+    monthlyPeriod: "USD / mes",
+    annualPeriod: "USD / año",
+    monthlyDiscount: "-20% OFF",
+    annualDiscount: "-30% OFF",
+    savingsMonthly: "Ahorras $16.00",
+    savingsAnnual: "Ahorras $240.00",
+    originalMonthly: "$80.00",
+    originalAnnual: "$800.00",
+    href: "/checkout?plan=premium&offer=blackfriday",
+    isPopular: true,
+    groups: [
+      {
+        items: ["Usuarios ilimitados", "App móvil + sistema web", "Incluye Plan Pro, más"],
+        highlight: true
+      },
+      {
+        title: "Escala tu operación",
+        items: ["Facturador Masivo por medio de Excel", "Despacho de Bodega", "Módulo de lista de cobros"]
+      },
+      {
+        title: "Módulos de Compras",
+        items: ["Módulo de compras externas", "Módulo de membresías", "Módulo de Ruteo", "Módulo de Marketing"]
+      },
+      {
+        title: "Integración",
+        items: ["Carga automática de Facturas por XML"]
+      },
+      {
+        title: "Reportes",
+        items: ["+30 reportes por cada área"]
+      },
+      {
+        title: "Módulos Adicionales (Costo Extra)",
+        items: ["Módulo de Recursos Humanos", "Módulo de Contabilidad", "Módulo de tienda en línea"]
+      }
+    ]
+  }
+];
+
+const whatsappUrl = "https://api.whatsapp.com/send/?phone=50670243401&text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20la%20oferta%20Black%20Friday%20de%20Posmovi.";
+
+const featureSections = [
+  {
+    number: "01",
+    title: "Inventario",
+    text: "Controla el stock en tiempo real, gestióna múltiples bodegas y optimiza la reposición de productos.",
+    items: [
+      { type: "image", src: inventoryMainImg.src, alt: "Control de inventario Posmovi Black Friday" },
+      { type: "image", src: inventoryAltImg.src, alt: "Gestión de inventario Posmovi en oferta Black Friday" }
+    ]
+  },
+  {
+    number: "02",
+    title: "Ruteo",
+    text: "Optimiza la logística de entregas y visitas con planificación inteligente de rutas y seguimiento en vivo.",
+    items: [
+      { type: "image", src: ruteoImg.src, alt: "Sistema de ruteo Posmovi" },
+      { type: "video", src: ruteoVideo, poster: ruteoImg.src, alt: "Video de ruteo Posmovi" }
+    ]
+  },
+  {
+    number: "03",
+    title: "Punto de Venta",
+    text: "Gestióna ventas, inventarios y facturación electrónica desde cualquier dispositivo.",
+    items: [
+      { type: "image", src: posBannerImg.src, alt: "Punto de venta web Posmovi" },
+      { type: "image", src: posTabletImg.src, alt: "Punto de venta tablet Posmovi" }
+    ]
+  }
+];
+---
+
+<section
+  id="black-friday-pricing"
+  data-pricing-plans
+  data-billing-period="mensual"
+  data-pricing-theme="light"
+  class="section-sky-light relative isolate overflow-hidden px-4 py-14 sm:px-6 lg:px-8 lg:py-16"
+  aria-labelledby="black-friday-pricing-title"
+>
+
+  <div class="mx-auto max-w-[92rem]">
+    <div class="section-align mx-auto max-w-4xl">
+      {!isNavidad && <img src={logoBlackFridayImg.src} alt="Logo Black Friday Posmovi" class="h-auto w-[min(21rem,78vw)] lg:mx-auto" loading="lazy" decoding="async" />}
+      <h2 id="black-friday-pricing-title" class="section-heading mt-6">
+        Oferta exclusiva de <span class="title-accent">{campaignName}</span>
+      </h2>
+      <p class="subtitle-text mt-3 lg:mx-auto lg:max-w-2xl">
+        Elige tu plan con precio especial por temporada y continúa con el checkout moderno de Posmovi, separado del flujo normal.
+      </p>
+      <p class="eyebrow mt-4">Válido hasta el {isNavidad ? "31 de diciembre" : "30 de noviembre"}</p>
+
+      <div
+        data-billing-switch
+        class="billing-toggle mt-7"
+        role="group"
+        aria-label={`Seleccionar período de ${campaignName}`}
+      >
+        <span data-billing-indicator class="billing-toggle-indicator"></span>
+        <button
+          type="button"
+          data-billing-option="mensual"
+          aria-pressed="true"
+          class="billing-toggle-option billing-toggle-active"
+        >
+          Mensual
+        </button>
+        <button
+          type="button"
+          data-billing-option="anual"
+          aria-pressed="false"
+          class="billing-toggle-option"
+        >
+          Anual
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-14 hidden gap-8 xl:grid xl:grid-cols-3">
+      {plans.map((plan) => (
+        <article
+          data-plan-card
+          data-monthly-price={plan.monthlyPrice}
+          data-annual-price={plan.annualPrice}
+          data-monthly-period={plan.monthlyPeriod}
+          data-annual-period={plan.annualPeriod}
+          class:list={[
+            "card relative flex min-h-[62rem] flex-col px-8 pb-8 pt-8",
+            plan.isPopular && "card-featured"
+          ]}
+        >
+          {plan.isPopular && (
+            <span class="pill pill-success absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
+              Recomendado
+            </span>
+          )}
+
+          <div class="flex items-start justify-between gap-5">
+            <div>
+              <h3 class="card-heading">{plan.name}</h3>
+              <p class="eyebrow mt-2">{plan.users}</p>
+            </div>
+            <span
+              data-discount-badge
+              data-monthly-discount={plan.monthlyDiscount}
+              data-annual-discount={plan.annualDiscount}
+              class:list={[
+                "pill",
+                plan.isPopular && "pill-warning"
+              ]}
+            >
+              {plan.monthlyDiscount}
+            </span>
+          </div>
+
+          <div class="mt-7">
+            <div class="flex items-end gap-3">
+              <span data-plan-price class="section-heading">{plan.monthlyPrice}</span>
+              <span data-plan-price-period class="small-text tone-muted pb-3 uppercase">{plan.monthlyPeriod}</span>
+            </div>
+            <div class="mt-4 flex items-center gap-3">
+              <span data-original-price data-monthly-original={plan.originalMonthly} data-annual-original={plan.originalAnnual} class="body-text tone-muted line-through">
+                {plan.originalMonthly}
+              </span>
+              <span data-savings data-monthly-savings={plan.savingsMonthly} data-annual-savings={plan.savingsAnnual} class="pill pill-success">
+                {plan.savingsMonthly}
+              </span>
+            </div>
+          </div>
+
+          <div class="my-7 h-px bg-(--color-border-soft)"></div>
+
+          <div class="space-y-6">
+            {plan.groups.map((group) => (
+              <div>
+                {group.title && <p class="small-text tone-ink weight-strong uppercase tracking-[0.12em]">{group.title}</p>}
+                <ul class={group.title ? "mt-3 space-y-2.5" : "space-y-2.5"}>
+                  {group.items.map((item) => (
+                    <li class:list={["small-text flex items-start gap-3 leading-6", group.highlight && "weight-strong tone-ink"]}>
+                      <span class="tone-brand mt-1 shrink-0">✓</span>
+                      <span class="min-w-0">{item}</span>
+                      <span class="group/tooltip relative ml-auto inline-flex shrink-0">
+                        <button type="button" class="flex h-5 w-5 items-center justify-center text-(--color-ink-faint) transition-colors hover:text-(--color-brand-strong) focus:outline-none focus-visible:ring-2 focus-visible:ring-(--color-focus)" aria-label={`Ver detalle de ${item}`}>
+                          <span class="h-4 w-4 [&>svg]:h-full [&>svg]:w-full" set:html={tooltipIcon}></span>
+                        </button>
+                        <span role="tooltip" class="tooltip-bubble pointer-events-none invisible absolute bottom-[145%] left-1/2 z-20 w-max max-w-[14rem] -translate-x-1/2 rounded-md px-3 py-2 text-center text-xs font-medium leading-5 opacity-0 shadow-lg transition group-hover/tooltip:visible group-hover/tooltip:opacity-100 group-focus-within/tooltip:visible group-focus-within/tooltip:opacity-100">
+                          Incluido en la promoción {campaignName} de este plan.
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          <a
+            href={plan.href}
+            data-plan-cta
+            data-checkout-base={plan.href}
+            class="button-primary mt-auto w-full uppercase tracking-[0.12em]"
+            aria-label={`Ir al checkout de oferta para ${plan.name}`}
+          >
+            Obtener plan
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-10 space-y-4 xl:hidden">
+      <h3 class="small-heading text-center">Escoge tu plan</h3>
+
+      {plans.map((plan, index) => (
+        <article
+          data-mobile-plan-row
+          data-plan-card
+          data-monthly-price={plan.monthlyPrice}
+          data-annual-price={plan.annualPrice}
+          data-monthly-period={plan.monthlyPeriod}
+          data-annual-period={plan.annualPeriod}
+          class:list={[
+            "card overflow-hidden",
+            plan.isPopular && "card-featured"
+          ]}
+        >
+          <div class="flex items-start gap-4 p-5">
+            <label class="mt-1 inline-flex shrink-0" aria-label={`Seleccionar ${plan.name}`}>
+              <input
+                type="radio"
+                name="bf_mobile_plan"
+                value={plan.id}
+                checked={index === 0}
+                data-mobile-plan-option
+                data-checkout-base={plan.href}
+                data-plan-url={plan.href}
+                data-plan-label="Obtener plan"
+                class="sr-only bf-mobile-radio-input"
+              />
+              <span class="bf-mobile-radio flex h-5 w-5 items-center justify-center rounded-full border border-(--color-ink-faint) bg-(--color-surface)">
+                <span class="bf-mobile-radio-dot h-2.5 w-2.5 rounded-full bg-(--color-brand)"></span>
+              </span>
+            </label>
+
+            <div class="min-w-0 flex-1">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h4 class="small-heading">{plan.name}</h4>
+                  <p class="small-text tone-brand mt-1 weight-strong">{plan.users}</p>
+                </div>
+                {plan.isPopular && <span class="pill">Top</span>}
+              </div>
+
+              <div class="mt-3 flex items-end gap-2">
+                <span data-plan-price class="card-heading">{plan.monthlyPrice}</span>
+                <span data-plan-price-period class="caption-text tone-muted pb-1 uppercase">{plan.monthlyPeriod}</span>
+              </div>
+
+              <button type="button" data-mobile-plan-toggle aria-expanded="false" class="small-text tone-brand weight-strong mt-4 inline-flex items-center gap-2">
+                Ver detalles
+                <svg class="h-4 w-4 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                </svg>
+              </button>
+
+              <div data-mobile-plan-details class="bf-mobile-plan-details pt-4">
+                <div class="mb-3 flex flex-wrap items-center gap-2">
+                  <span
+                    data-discount-badge
+                    data-monthly-discount={plan.monthlyDiscount}
+                    data-annual-discount={plan.annualDiscount}
+                    class="pill"
+                  >
+                    {plan.monthlyDiscount}
+                  </span>
+                  <span data-original-price data-monthly-original={plan.originalMonthly} data-annual-original={plan.originalAnnual} class="caption-text tone-muted line-through">
+                    {plan.originalMonthly}
+                  </span>
+                  <span data-savings data-monthly-savings={plan.savingsMonthly} data-annual-savings={plan.savingsAnnual} class="caption-text tone-success weight-strong">
+                    {plan.savingsMonthly}
+                  </span>
+                </div>
+
+                <div class="space-y-5">
+                  {plan.groups.map((group) => (
+                    <div>
+                      {group.title && <p class="caption-text tone-ink weight-strong uppercase tracking-[0.14em]">{group.title}</p>}
+                      <ul class={group.title ? "mt-2 space-y-2" : "space-y-2"}>
+                        {group.items.map((item) => (
+                          <li class:list={["small-text flex gap-2 leading-6", group.highlight && "weight-strong tone-ink"]}>
+                            <span class="tone-brand">✓</span>
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+
+      <div class="pt-2">
+        <a href={plans[0].href} data-mobile-plan-submit class="button-primary w-full uppercase tracking-[0.12em]">
+          Obtener plan
+        </a>
+      </div>
+    </div>
+
+    <div class="card card-featured mt-10 p-6">
+      <div class="flex flex-col items-start gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <h3 class="small-heading">¿Necesitas ayuda con la oferta de {campaignName}?</h3>
+          <p class="small-text mt-2 max-w-2xl">
+            Si ya realizaste tu pago, necesitas apoyo con la promo o quieres una demo antes de comprar, te atendemos por WhatsApp.
+          </p>
+        </div>
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button-whatsapp uppercase tracking-[0.12em]"
+        >
+          Agendar demo
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-surface relative overflow-hidden px-4 py-16 sm:px-6 lg:px-8">
+  <div class="mx-auto max-w-[92rem]">
+    <div class="grid gap-8 lg:grid-cols-[340px_minmax(0,1fr)] lg:gap-12">
+      <aside class="relative">
+        <div class="lg:sticky lg:top-24">
+          <article class="card overflow-hidden">
+            <div class="relative h-[220px] overflow-hidden md:h-[300px] lg:h-[200px]">
+              <img src={posBannerImg.src} alt="Soluciónes para tu negocio con Posmovi" class="h-full w-full object-cover object-center" loading="lazy" decoding="async" />
+            </div>
+            <div class="p-6">
+              <div class="promo-brand mb-4">
+                <img src={posmoviRoundLogoImg.src} alt="Logo Posmovi" width="48" height="48" loading="lazy" decoding="async" />
+                <span class="promo-brand-name">POSMOVI</span>
+              </div>
+              <span class="eyebrow inline-block">
+                Soluciónes para tu negocio
+              </span>
+              <h2 class="card-heading mt-2">
+                Optimiza tu negocio y dispara tus ventas
+              </h2>
+              <a
+                href="https://api.whatsapp.com/send?phone=50670243401&text=Hola%20Posmovi%20me%20interesa%20agendar%20una%20prueba%20demo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="button-primary mt-5 w-full uppercase tracking-[0.08em]"
+              >
+                Agendar demo gratis
+              </a>
+            </div>
+          </article>
+        </div>
+      </aside>
+
+      <main class="min-w-0">
+        <header class="mb-10">
+          <h2 class="sub-heading max-w-4xl">
+            Mira nuestras <span class="title-accent">funcionalidades clave</span> diseñadas para tu negocio
+          </h2>
+        </header>
+
+        <div class="space-y-12">
+          {featureSections.map((section) => (
+            <section>
+              <div class="mb-5">
+                <h3 class="small-heading flex items-center gap-2">
+                  <span class="title-accent font-mono text-2xl">{section.number}</span>
+                  <span>· {section.title}</span>
+                </h3>
+                <p class="body-text mt-2 max-w-3xl">{section.text}</p>
+              </div>
+
+              <div class="grid gap-6 sm:grid-cols-2">
+                {section.items.map((item) => (
+                  <article class="card card-interactive overflow-hidden">
+                    <button
+                      type="button"
+                      class="group block h-[240px] w-full overflow-hidden text-left"
+                      data-bf-media-trigger
+                      data-media-type={item.type}
+                      data-media-src={item.src}
+                      data-media-poster={item.type === "video" ? item.poster : undefined}
+                      data-media-alt={item.alt}
+                      aria-label={`Abrir ${item.alt}`}
+                    >
+                      {item.type === "image" ? (
+                        <img src={item.src} alt={item.alt} class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy" decoding="async" />
+                      ) : (
+                        <div class="relative h-full w-full">
+                          <video class="h-full w-full object-cover transition duration-500 group-hover:scale-105" muted playsinline preload="metadata" poster={item.poster}>
+                            <source src={item.src} type="video/mp4" />
+                          </video>
+                          <div class="absolute inset-0 bg-black/20"></div>
+                          <div class="absolute inset-0 flex items-center justify-center">
+                            <span class="rounded-full bg-(--color-surface) px-4 py-2 text-xs font-semibold uppercase tracking-[0.16em] text-(--color-ink) shadow-lg">
+                              Ver video
+                            </span>
+                          </div>
+                        </div>
+                      )}
+                    </button>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="bf-media-modal" class="bf-media-modal">
+    <button type="button" class="bf-close-btn" data-bf-media-close aria-label="Cerrar modal">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M18 6 6 18M6 6l12 12" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+      </svg>
+    </button>
+    <div id="bf-media-modal-content" class="bf-media-modal-content"></div>
+  </div>
+</section>
+
+<script>
+  import { initPricingToggle } from "../utils/pricingToggle";
+
+  const updateBlackFridayMeta = () => {
+    document.querySelectorAll<HTMLElement>("#black-friday-pricing [data-plan-card]").forEach((card) => {
+      const root = card.closest<HTMLElement>("[data-pricing-plans]");
+      const period = root?.dataset.billingPeriod === "anual" ? "anual" : "mensual";
+      const badge = card.querySelector<HTMLElement>("[data-discount-badge]");
+      const original = card.querySelector<HTMLElement>("[data-original-price]");
+      const savings = card.querySelector<HTMLElement>("[data-savings]");
+
+      if (badge) badge.textContent = period === "anual" ? badge.dataset.annualDiscount ?? "" : badge.dataset.monthlyDiscount ?? "";
+      if (original) original.textContent = period === "anual" ? original.dataset.annualOriginal ?? "" : original.dataset.monthlyOriginal ?? "";
+      if (savings) savings.textContent = period === "anual" ? savings.dataset.annualSavings ?? "" : savings.dataset.monthlySavings ?? "";
+    });
+  };
+
+  const initBlackFridayPricing = () => {
+    initPricingToggle();
+    updateBlackFridayMeta();
+
+    const root = document.querySelector<HTMLElement>("#black-friday-pricing[data-pricing-plans]");
+    if (root && root.dataset.blackFridayPricingBound !== "true") {
+      root.dataset.blackFridayPricingBound = "true";
+      root.querySelectorAll<HTMLElement>("[data-billing-option]").forEach((button) => {
+        button.addEventListener("click", () => {
+          window.setTimeout(updateBlackFridayMeta, 10);
+        });
+      });
+    }
+
+    const modal = document.getElementById("bf-media-modal");
+    const modalContent = document.getElementById("bf-media-modal-content");
+    if (!modal || !modalContent || modal.dataset.bound === "true") return;
+    modal.dataset.bound = "true";
+
+    const closeModal = () => {
+      modal.classList.remove("active");
+      document.body.style.overflow = "";
+      window.setTimeout(() => {
+        modalContent.innerHTML = "";
+      }, 250);
+    };
+
+    document.querySelectorAll<HTMLElement>("[data-bf-media-trigger]").forEach((trigger) => {
+      trigger.addEventListener("click", () => {
+        const type = trigger.dataset.mediaType;
+        const src = trigger.dataset.mediaSrc;
+        const poster = trigger.dataset.mediaPoster;
+        const alt = trigger.dataset.mediaAlt ?? "";
+        if (!src) return;
+
+        if (type === "video") {
+          modalContent.innerHTML = `<video controls autoplay playsinline poster="${poster ?? ""}" class="max-h-[90vh] max-w-full rounded-[14px] shadow-[0_10px_40px_rgba(0,0,0,0.45)]"><source src="${src}" type="video/mp4"></video>`;
+        } else {
+          modalContent.innerHTML = `<img src="${src}" alt="${alt}" class="max-h-[90vh] max-w-full rounded-[14px] shadow-[0_10px_40px_rgba(0,0,0,0.45)]">`;
+        }
+
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+      });
+    });
+
+    modal.addEventListener("click", (event) => {
+      const target = event.target;
+      if (target === modal || (target instanceof Element && target.closest("[data-bf-media-close]"))) {
+        closeModal();
+      }
+    });
+  };
+
+  document.addEventListener("astro:page-load", initBlackFridayPricing);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initBlackFridayPricing, { once: true });
+  } else {
+    initBlackFridayPricing();
+  }
+</script>
+
+<style>
+  .bf-mobile-plan-details {
+    display: none;
+  }
+
+  .is-open .bf-mobile-plan-details {
+    display: block;
+  }
+
+  .is-open [data-mobile-plan-toggle] svg {
+    transform: rotate(180deg);
+  }
+
+  .bf-mobile-radio-dot {
+    opacity: 0;
+    transition: opacity var(--motion-fast) var(--motion-ease);
+  }
+
+  .bf-mobile-radio-input:checked + .bf-mobile-radio .bf-mobile-radio-dot {
+    opacity: 1;
+  }
+
+  .bf-media-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-backdrop-strong);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+    backdrop-filter: blur(8px);
+  }
+
+  .bf-media-modal.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .bf-close-btn {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    z-index: 2;
+    display: flex;
+    height: 42px;
+    width: 42px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.1);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .bf-close-btn:hover {
+    transform: scale(1.06);
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .bf-media-modal-content {
+    max-width: 92%;
+    max-height: 90vh;
+    transform: scale(0.96);
+    transition: transform 0.25s ease;
+  }
+
+  .bf-media-modal.active .bf-media-modal-content {
+    transform: scale(1);
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import Bodegas from "@components/mueblerias/Bodegas.astro";
+import CRM from "@components/mueblerias/CRM.astro";
+import Contabilidad from "@components/mueblerias/Contabilidad.astro";
+import DashboardGeneral from "@components/mueblerias/DashboardGeneral.astro";
+import DescargaApp from "@components/mueblerias/DescargaApp.astro";
+import FacturacionElectronica from "@components/mueblerias/FacturacionElectronica.astro";
+import FlujoFacturacionPorNegocio from "@components/FlujoFacturacionPorNegocio.astro";
+import GestionarNegocio from "@components/mueblerias/GestionarNegocio.astro";
+import Hero from "@components/mueblerias/Hero.astro";
+import Inventario from "@components/mueblerias/Inventario.astro";
+import Marcadas from "@components/mueblerias/Marcadas.astro";
+import RRHH from "@components/mueblerias/RRHH.astro";
+import Reportes from "@components/mueblerias/Reportes.astro";
+import RuteoEntregas from "@components/mueblerias/RuteoEntregas.astro";
+import SoftwarePuntoVenta from "@components/mueblerias/SoftwarePuntoVenta.astro";
+import TiendaLinea from "@components/mueblerias/TiendaLinea.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software POS para Mueblerías | Posmovi";
+const description = "Software POS para mueblerias con ventas, inventario, caja, facturación electrónica, reportes y control operativo para mueblerias y tiendas de hogar.";
+const keywords = "software POS para mueblerias, sistema para mueblerias, punto de venta para mueblerias, inventario para mueblerias, software para tiendas de muebles, facturación electrónica para mueblerias";
+---
+
+<MainLayout title={title} description={description} keywords={keywords} canonical="/software-pos-muebleria/">
+  <Hero />
+  <GestionarNegocio />
+  <SoftwarePuntoVenta />
+  <FlujoFacturacionPorNegocio variant="mueblerias" />
+  <Inventario />
+  <TiendaLinea />
+  <CRM />
+  <Contabilidad />
+  <RRHH />
+  <Marcadas />
+  <DescargaApp />
+  <Bodegas />
+  <FacturacionElectronica />
+  <RuteoEntregas />
+  <Reportes />
+  <DashboardGeneral />
+</MainLayout>

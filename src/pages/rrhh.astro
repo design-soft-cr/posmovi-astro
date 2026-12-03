@@ -1,0 +1,40 @@
+---
+import DemoVideo from "@components/rrhh/DemoVideo.astro";
+import Hero from "@components/rrhh/Hero.astro";
+import IntegratedPlatform from "@components/rrhh/IntegratedPlatform.astro";
+import Overview from "@components/rrhh/Overview.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import RelatedGuides from "@components/shared/RelatedGuides.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software de Recursos Humanos | POSMOVI";
+const description =
+  "Software de recursos humanos para controlar asistencia, planillas, marcadas, ausencias, vacaciones y gestión del personal desde un solo sistema.";
+const keywords =
+  "software de recursos humanos, sistema de rrhh, software para planillas, control de personal, marcadas, asistencia de empleados";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="/rrhh/"
+>
+  <Hero />
+  <Overview />
+  <RelatedGuides
+    title="Guías para organizar Recursos Humanos"
+    description="Aprende a centralizar empleados, asistencia, vacaciones y procesos administrativos antes de elegir una solución."
+    guides={[
+      { href: "/blog/como-hacer-planilla-nomina/", title: "Cómo hacer una planilla o nómina", description: "Proceso para revisar salarios, asistencia, pagos y deducciones antes del cierre." },
+      { href: "/blog/que-es-software-recursos-humanos/", title: "Qué es un software de Recursos Humanos", description: "Funciones, procesos y señales para implementar un sistema de RRHH." },
+      { href: "/blog/software-recursos-humanos-para-pymes/", title: "Software de Recursos Humanos para pymes", description: "Qué necesita una pyme para gestionar personal sin sumar complejidad." },
+      { href: "/blog/sistema-gestion-personal/", title: "Sistema de gestión de personal", description: "Cómo centralizar la administración cotidiana de los empleados." },
+      { href: "/blog/gestion-vacaciones-permisos-empleados/", title: "Vacaciones, permisos e incapacidades", description: "Un proceso claro para organizar ausencias y disponibilidad." },
+      { href: "/blog/software-rrhh-vs-excel/", title: "Software de RRHH vs. Excel", description: "Cuándo las hojas de cálculo dejan de ser suficientes para gestionar personal." }
+    ]}
+  />
+  <DemoVideo />
+  <DescargaApp />
+  <IntegratedPlatform />
+</MainLayout>

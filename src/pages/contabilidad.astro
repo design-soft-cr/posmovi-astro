@@ -1,0 +1,47 @@
+---
+import Bodegas from "@components/contabilidad/Bodegas.astro";
+import CRM from "@components/contabilidad/CRM.astro";
+import ContabilidadSection from "@components/contabilidad/Contabilidad.astro";
+import DashboardGeneral from "@components/contabilidad/DashboardGeneral.astro";
+import DescargaApp from "@components/contabilidad/DescargaApp.astro";
+import FacturacionElectronica from "@components/contabilidad/FacturacionElectronica.astro";
+import GestionarNegocio from "@components/contabilidad/GestionarNegocio.astro";
+import Hero from "@components/contabilidad/Hero.astro";
+import Inventario from "@components/contabilidad/Inventario.astro";
+import Marcadas from "@components/contabilidad/Marcadas.astro";
+import RRHH from "@components/contabilidad/RRHH.astro";
+import Reportes from "@components/contabilidad/Reportes.astro";
+import RuteoEntregas from "@components/contabilidad/RuteoEntregas.astro";
+import SoftwarePuntoVenta from "@components/contabilidad/SoftwarePuntoVenta.astro";
+import TiendaLinea from "@components/contabilidad/TiendaLinea.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software para Contabilidad | Posmovi";
+const description =
+  "Software para contabilidad con facturación electrónica, reportes, CRM, control operativo, cuentas y gestión del negocio en una plataforma administrativa tipo ERP comercial.";
+const keywords =
+  "software para contabilidad, software contable, sistema para contabilidad, software contable con facturación electrónica, reportes contables, software administrativo, software ERP, ERP comercial";
+---
+
+<MainLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  canonical="/contabilidad/"
+>
+  <Hero />
+  <GestionarNegocio />
+  <SoftwarePuntoVenta />
+  <Inventario />
+  <TiendaLinea />
+  <CRM />
+  <ContabilidadSection />
+  <RRHH />
+  <Marcadas />
+  <DescargaApp />
+  <Bodegas />
+  <FacturacionElectronica />
+  <RuteoEntregas />
+  <Reportes />
+  <DashboardGeneral />
+</MainLayout>

@@ -1,0 +1,522 @@
+---
+// Sección específica de la landing DTE de El Salvador.
+const currentYear = new Date().getFullYear();
+
+const sectorTags = ["Farmacias", "Minisúper", "Restaurantes", "Ferreterías"];
+
+const cards = [
+  {
+    className: "card-compliance",
+    iconClass: "icon-green",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3 5 6v6c0 4.2 2.5 8.13 7 9 4.5-.87 7-4.8 7-9V6l-7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.7 1.7L14.8 10"/></svg>`,
+    title: "Seguridad fiscal total",
+    text: "Tu facturación DTE se mantiene alíneada con la normativa de El Salvador para reducir errores operativos y dar más confianza a tu negocio.",
+    footer: `Preparado para operación ${currentYear}`
+  },
+  {
+    className: "card-speed",
+    title: "Velocidad de cobro",
+    text: "Vende, factura y comparte comprobantes más rápido para reducir filas y mejorar la experiencia en mostrador o caja.",
+    accent: "Flujo agil de emisión"
+  },
+  {
+    className: "card-sectors",
+    title: "Adaptable a tu rubro",
+    text: "La plataforma se ajusta a comercios, servicios y operaciones que necesitan control fiscal y comercial en una sola herramienta."
+  },
+  {
+    className: "card-support",
+    title: "Soporte experto",
+    text: "Te acompanamos en configuración, puesta en marcha y operación para que la transicion a DTE sea más clara y estable."
+  },
+  {
+    className: "card-all-in-one",
+    iconClass: "icon-blue",
+    icon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/></svg>`,
+    title: "Control 360",
+    text: "Facturación, inventario, clientes y reportes conectados en una sola plataforma para operar con más claridad."
+  }
+];
+---
+
+<section class="sv-bento-section" id="beneficios-dte-el-salvador" aria-labelledby="sv-bento-title">
+  <div class="sv-bento-glow"></div>
+  <div class="sv-bento-particles"></div>
+
+  <div class="sv-bento-container">
+    <div class="sv-bento-header">
+      <div class="sv-bento-badge">
+        <span>Beneficios para tu operación DTE</span>
+      </div>
+      <h2 id="sv-bento-title" class="sv-bento-title">Tu Negocio <span class="sv-bento-highlight">Protegido ante Hacienda</span></h2>
+      <p class="sv-bento-subtitle">
+        Automatiza tu cumplimiento fiscal, agiliza ventas y mantiene control sobre clientes, inventario y comprobantes en una sola plataforma.
+      </p>
+    </div>
+
+    <div class="sv-bento-grid" data-sv-bento-grid>
+      <article class:list={["sv-bento-card", cards[0].className]}>
+        <div class:list={["sv-card-icon", cards[0].iconClass]}>
+          <span class="h-6 w-6 [&>svg]:h-full [&>svg]:w-full" set:html={cards[0].icon}></span>
+        </div>
+        <h3>{cards[0].title}</h3>
+        <p>{cards[0].text}</p>
+        <div class="sv-compliance-badge">
+          <span class="sv-dot-check"></span>
+          <span>{cards[0].footer}</span>
+        </div>
+      </article>
+
+      <article class:list={["sv-bento-card", cards[1].className]}>
+        <div class="sv-card-copy">
+          <h3>{cards[1].title}</h3>
+          <p>{cards[1].text}</p>
+        </div>
+        <div class="sv-speed-visual" aria-hidden="true">
+          <div class="sv-speed-bar">
+            <div class="sv-speed-fill"></div>
+          </div>
+          <span class="sv-speed-text">{cards[1].accent}</span>
+        </div>
+      </article>
+
+      <article class:list={["sv-bento-card", cards[2].className]}>
+        <h3>{cards[2].title}</h3>
+        <p>{cards[2].text}</p>
+        <div class="sv-sector-tags">
+          {sectorTags.map((tag) => (
+            <span>{tag}</span>
+          ))}
+        </div>
+      </article>
+
+      <article class:list={["sv-bento-card", cards[3].className]}>
+        <div class="sv-card-copy">
+          <h3>{cards[3].title}</h3>
+          <p>{cards[3].text}</p>
+        </div>
+        <div class="sv-support-status" aria-hidden="true">
+          <div class="sv-avatar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 13a8 8 0 1 1 16 0v4a2 2 0 0 1-2 2h-1v-5h3"/><path stroke-linecap="round" stroke-linejoin="round" d="M4 14v5H3a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1Z"/></svg>
+          </div>
+          <span><span class="sv-dot-online"></span> Soporte activo</span>
+        </div>
+      </article>
+
+      <article class:list={["sv-bento-card", cards[4].className]}>
+        <div class:list={["sv-card-icon", cards[4].iconClass]}>
+          <span class="h-6 w-6 [&>svg]:h-full [&>svg]:w-full" set:html={cards[4].icon}></span>
+        </div>
+        <h3>{cards[4].title}</h3>
+        <p>{cards[4].text}</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+  const initFacturacionElSalvadorBento = () => {
+    const grid = document.querySelector("[data-sv-bento-grid]");
+    if (!(grid instanceof HTMLElement) || grid.dataset.bentoBound === "true") return;
+    grid.dataset.bentoBound = "true";
+
+    const controller = new AbortController();
+
+    grid.querySelectorAll(".sv-bento-card").forEach((card) => {
+      card.addEventListener("mousemove", (event) => {
+        const target = event.currentTarget;
+        if (!(target instanceof HTMLElement) || !(event instanceof MouseEvent)) return;
+        const rect = target.getBoundingClientRect();
+        target.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+        target.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
+      }, { signal: controller.signal });
+    });
+
+    document.addEventListener("astro:before-swap", () => {
+      controller.abort();
+    }, { once: true });
+  };
+
+  document.addEventListener("astro:page-load", initFacturacionElSalvadorBento);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFacturacionElSalvadorBento, { once: true });
+  } else {
+    initFacturacionElSalvadorBento();
+  }
+</script>
+
+<style>
+  .sv-bento-section {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid rgba(56, 189, 248, 0.1);
+    background-color: #0b0f19;
+    padding: 3.4rem 1rem 4.5rem;
+    color: #fff;
+  }
+
+  .sv-bento-section::before {
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 4rem;
+    width: 100%;
+    background: linear-gradient(to bottom, #0b0f19 0%, rgba(11, 15, 25, 0) 100%);
+    content: "";
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sv-bento-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .sv-bento-particles::before,
+  .sv-bento-particles::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 200%;
+    top: 0;
+    left: 0;
+    animation: svMoveParticles 50s linear infinite;
+  }
+
+  .sv-bento-particles::before {
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.15) 1px, transparent 1.5px),
+      radial-gradient(circle at 30% 50%, rgba(56, 189, 248, 0.1) 1px, transparent 1.5px),
+      radial-gradient(circle at 70% 30%, rgba(56, 189, 248, 0.1) 1px, transparent 1.5px),
+      radial-gradient(circle at 90% 60%, rgba(56, 189, 248, 0.15) 1px, transparent 1.5px);
+    background-size: 300px 300px;
+  }
+
+  .sv-bento-particles::after {
+    background-image:
+      radial-gradient(circle at 20% 70%, rgba(255, 255, 255, 0.05) 2px, transparent 2.5px),
+      radial-gradient(circle at 40% 10%, rgba(255, 255, 255, 0.08) 2px, transparent 2.5px),
+      radial-gradient(circle at 60% 40%, rgba(255, 255, 255, 0.05) 2px, transparent 2.5px),
+      radial-gradient(circle at 80% 90%, rgba(255, 255, 255, 0.08) 2px, transparent 2.5px);
+    background-size: 400px 400px;
+    animation-duration: 30s;
+  }
+
+  .sv-bento-glow {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    z-index: 1;
+    height: 90%;
+    width: 90%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .sv-bento-container {
+    position: relative;
+    z-index: 2;
+    margin: 0 auto;
+    max-width: 1100px;
+  }
+
+  .sv-bento-header {
+    margin: 0 auto 2.2rem;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .sv-bento-badge {
+    display: inline-block;
+    margin-bottom: 0.6rem;
+  }
+
+  .sv-bento-badge span {
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.1);
+    padding: 0.4rem 0.9rem;
+    color: #7dd3fc;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    backdrop-filter: blur(4px);
+  }
+
+  .sv-bento-title {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+  }
+
+  .sv-bento-highlight {
+    background: linear-gradient(90deg, #7dd3fc 0%, #38bdf8 50%, #0284c7 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .sv-bento-subtitle {
+    margin: 0 auto;
+    max-width: 700px;
+    color: #94a3b8;
+    font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+    line-height: 1.55;
+  }
+
+  .sv-bento-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .sv-bento-card {
+    position: relative;
+    display: flex;
+    min-height: 17rem;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.25rem;
+    background: rgba(30, 41, 59, 0.4);
+    padding: 1.5rem;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .sv-bento-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(800px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(56, 189, 248, 0.15), transparent 40%);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .sv-bento-card:hover::after {
+    opacity: 1;
+  }
+
+  .sv-bento-card > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  .sv-bento-card h3 {
+    margin: 0 0 0.55rem;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .sv-bento-card p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .sv-card-icon {
+    display: inline-flex;
+    width: 2.65rem;
+    height: 2.65rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .icon-green {
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+  }
+
+  .icon-blue {
+    background: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+  }
+
+  .sv-compliance-badge {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1rem;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.15);
+    padding: 0.45rem 0.8rem;
+    color: #34d399;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .sv-dot-check {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: currentColor;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  .sv-speed-visual {
+    margin-top: 1rem;
+  }
+
+  .sv-speed-bar {
+    width: 100%;
+    height: 0.38rem;
+    border-radius: 999px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    margin-bottom: 0.55rem;
+  }
+
+  .sv-speed-fill {
+    height: 100%;
+    width: 90%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    animation: svLoadSpeed 2s infinite ease-in-out;
+  }
+
+  .sv-speed-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #38bdf8;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+
+  .sv-sector-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .sv-sector-tags span {
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.55rem;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 0.35rem 0.65rem;
+    color: #e2e8f0;
+    font-size: 0.8rem;
+  }
+
+  .sv-support-status {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .sv-avatar {
+    display: inline-flex;
+    width: 2rem;
+    height: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    color: #fff;
+  }
+
+  .sv-support-status span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  .sv-dot-online {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: #22c55e;
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+  }
+
+  @keyframes svMoveParticles {
+    from {
+      transform: translateY(0);
+    }
+
+    to {
+      transform: translateY(-100%);
+    }
+  }
+
+  @keyframes svLoadSpeed {
+    0% {
+      width: 0%;
+      opacity: 0;
+    }
+
+    50% {
+      width: 95%;
+      opacity: 1;
+    }
+
+    100% {
+      width: 95%;
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sv-bento-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      scrollbar-width: none;
+    }
+
+    .sv-bento-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sv-bento-card {
+      flex: 0 0 86%;
+      min-width: 18rem;
+      scroll-snap-align: center;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .sv-bento-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .sv-bento-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: rgba(30, 41, 59, 0.7);
+      box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .sv-bento-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: repeat(2, auto);
+    }
+
+    .card-compliance {
+      grid-column: span 2;
+    }
+  }
+</style>

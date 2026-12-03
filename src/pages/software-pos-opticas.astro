@@ -1,0 +1,42 @@
+---
+import Bodegas from "@components/opticas/Bodegas.astro";
+import CRM from "@components/opticas/CRM.astro";
+import Contabilidad from "@components/opticas/Contabilidad.astro";
+import DashboardGeneral from "@components/opticas/DashboardGeneral.astro";
+import DescargaApp from "@components/opticas/DescargaApp.astro";
+import FacturacionElectronica from "@components/opticas/FacturacionElectronica.astro";
+import FlujoFacturacionPorNegocio from "@components/FlujoFacturacionPorNegocio.astro";
+import GestionarNegocio from "@components/opticas/GestionarNegocio.astro";
+import Hero from "@components/opticas/Hero.astro";
+import Inventario from "@components/opticas/Inventario.astro";
+import Marcadas from "@components/opticas/Marcadas.astro";
+import RRHH from "@components/opticas/RRHH.astro";
+import Reportes from "@components/opticas/Reportes.astro";
+import RuteoEntregas from "@components/opticas/RuteoEntregas.astro";
+import SoftwarePuntoVenta from "@components/opticas/SoftwarePuntoVenta.astro";
+import TiendaLinea from "@components/opticas/TiendaLinea.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const title = "Software POS para Ópticas | Posmovi";
+const description = "Software POS para ópticas con ventas, inventario, caja, facturación electrónica, reportes y control operativo para ópticas y centros visuales.";
+const keywords = "software POS para ópticas, sistema para ópticas, punto de venta para ópticas, inventario para ópticas, software para centros visuales, facturación electrónica para ópticas";
+---
+
+<MainLayout title={title} description={description} keywords={keywords} canonical="/software-pos-opticas/">
+  <Hero />
+  <GestionarNegocio />
+  <SoftwarePuntoVenta />
+  <FlujoFacturacionPorNegocio variant="opticas" />
+  <Inventario />
+  <TiendaLinea />
+  <CRM />
+  <Contabilidad />
+  <RRHH />
+  <Marcadas />
+  <DescargaApp />
+  <Bodegas />
+  <FacturacionElectronica />
+  <RuteoEntregas />
+  <Reportes />
+  <DashboardGeneral />
+</MainLayout>

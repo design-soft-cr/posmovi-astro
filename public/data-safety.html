@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Eliminación de Cuenta - POSMOVI Factura Electrónica</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <style>
+        :root {
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0a0;
+            --accent-blue: #4285F4;
+            --accent-blue-hover: #5294ff;
+            --card-border: #333;
+            --input-bg: #2d2d2d;
+            --success-bg: #0d3320;
+            --success-text: #4ade80;
+            --info-bg: #172339;
+            --steps-bg: #1a1a1a;
+            --steps-border: #4285F4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            padding: 0;
+            margin: 0;
+        }
+        
+        header {
+            background-color: rgba(18, 18, 18, 0.95);
+            height: 70px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .logo {
+            /* height: 30px;
+            display: flex;
+            align-items: center; */
+            padding-top: 15px;
+            vertical-align: top;
+            width: auto;
+            max-width: 100%;
+            /* position: relative; */
+            max-height: 60px;
+            border: 0;
+            top: 30%;
+            transform: translateY(-50%);
+        }
+        
+        .logo img {
+            height: 100%;
+            margin-left: 50%;
+        }
+        
+        .logo-text {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--accent-blue);
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--card-border);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        h1 {
+            color: var(--accent-blue);
+            margin-top: 0;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            font-size: 28px;
+        }
+        
+        h2 {
+            color: var(--accent-blue);
+            margin-top: 25px;
+            font-size: 22px;
+        }
+        
+        h3 {
+            color: var(--text-primary);
+            margin-top: 15px;
+            font-size: 18px;
+        }
+        
+        .info-section {
+            background-color: var(--info-bg);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 25px 0;
+            border-left: 4px solid var(--accent-blue);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(66, 133, 244, 0.2);
+            }
+            70% {
+                box-shadow: 0 0 0 8px rgba(66, 133, 244, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(66, 133, 244, 0);
+            }
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #444;
+            background-color: var(--input-bg);
+            color: var(--text-primary);
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        textarea:focus {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 2px rgba(66, 133, 244, 0.2);
+            outline: none;
+        }
+        
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+        
+        button {
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(66, 133, 244, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        button:hover {
+            background-color: var(--accent-blue-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(66, 133, 244, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        button::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: -100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.4s;
+        }
+        
+        button:hover::after {
+            left: 100%;
+        }
+        
+        .data-retention {
+            margin-top: 40px;
+            padding: 25px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            background-color: rgba(30, 30, 30, 0.7);
+        }
+        
+        .success-message {
+            display: none;
+            background-color: var(--success-bg);
+            color: var(--success-text);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 30px;
+            text-align: center;
+            border: 1px solid #255c41;
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        
+        .success-show {
+            animation: scaleIn 0.5s forwards;
+        }
+        
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        ul {
+            padding-left: 25px;
+            margin: 15px 0;
+            color: var(--text-secondary);
+        }
+        
+        li {
+            margin-bottom: 8px;
+        }
+        
+        .steps {
+            background-color: var(--steps-bg);
+            padding: 20px 25px;
+            border-left: 4px solid var(--steps-border);
+            margin: 30px 0;
+            border-radius: 8px;
+        }
+        
+        .steps ol {
+            counter-reset: steps-counter;
+            list-style-type: none;
+            padding-left: 10px;
+        }
+        
+        .steps li {
+            counter-increment: steps-counter;
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 15px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .steps li:hover {
+            opacity: 1;
+        }
+        
+        .steps li::before {
+            content: counter(steps-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background-color: var(--accent-blue);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 25px;
+        }
+        
+        input[type="checkbox"] {
+            margin-right: 12px;
+            margin-top: 3px;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-blue);
+        }
+        
+        .checkbox-label {
+            font-weight: normal;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .loading-indicator {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .spinner {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-left-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .form-card {
+            background-color: rgba(35, 35, 35, 0.7);
+            border-radius: 10px;
+            padding: 30px;
+            margin: 30px 0;
+            border: 1px solid #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-blue);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+        
+        .card-title {
+            font-size: 22px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+        
+        /* Para elementos con error */
+        .error {
+            border-color: #e53935 !important;
+        }
+        
+        .error-text {
+            color: #e53935;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+        
+        /* Estilos para el modal de confirmación */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            margin: 15% auto;
+            padding: 25px;
+            border: 1px solid #555;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            transform: scale(0.8);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal-active {
+            opacity: 1;
+        }
+        
+        .modal-active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-title {
+            margin-top: 0;
+            color: var(--accent-blue);
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+            gap: 10px;
+        }
+        
+        .btn-secondary {
+            background-color: #555;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #666;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con logo -->
+    <header>
+        <div class="logo">
+            <img src="https://posmovi.com/wp-content/uploads/2021/08/POSMOVI-300x112-1-1.png" alt="POSMOVI Logo" style="height: 90px; width: auto;" />
+        </div>
+    </header>
+
+    <div class="container">
+        <h1 class="animate__animated animate__fadeInDown">Solicitud de Eliminación de Cuenta</h1>
+        
+        <div class="info-section animate__animated animate__fadeIn">
+            <p>Esta página le permite solicitar la eliminación completa de su cuenta y datos personales recopilados por <strong>POSMOVI Factura Electrónica</strong>, desarrollada por <strong>DesignSoft Costa Rica</strong>, de acuerdo con nuestras políticas de privacidad y la legislación de protección de datos aplicable.</p>
+        </div>
+
+        <h2 class="animate__animated animate__fadeIn">Pasos para solicitar la eliminación de su cuenta</h2>
+        
+        <div class="steps animate__animated animate__fadeIn animate__delay-1s">
+            <ol>
+                <li>Complete el formulario a continuación con la información de su cuenta.</li>
+                <li>Verifique que el correo electrónico proporcionado coincida con el que utilizó para registrarse en POSMOVI Factura Electrónica.</li>
+                <li>Envíe su solicitud utilizando el botón "Enviar solicitud".</li>
+                <li>Recibirá un correo electrónico de confirmación dentro de las 24 horas siguientes.</li>
+                <li>Nuestro equipo procesará su solicitud en un plazo máximo de 7 días hábiles.</li>
+                <li>Recibirá una notificación final cuando su cuenta y datos hayan sido eliminados.</li>
+            </ol>
+        </div>
+
+        <div class="form-card" id="requestForm">
+            <div class="card-header animate__animated animate__fadeIn">
+                <div class="card-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </div>
+                <h2 class="card-title">Información de su cuenta</h2>
+            </div>
+            
+            <form id="deleteAccountForm">
+                <div class="form-group" id="form-name">
+                    <label for="fullName">Nombre completo:</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <p class="error-text">Por favor ingrese su nombre completo</p>
+                </div>
+                
+                <div class="form-group" id="form-email">
+                    <label for="email">Correo electrónico asociado a su cuenta:</label>
+                    <input type="email" id="email" name="email" required>
+                    <p class="error-text">Por favor ingrese un correo electrónico válido</p>
+                </div>
+                
+                <div class="form-group" id="form-username">
+                    <label for="username">Nombre de usuario en POSMOVI:</label>
+                    <input type="text" id="username" name="username" required>
+                    <p class="error-text">Por favor ingrese su nombre de usuario</p>
+                </div>
+                
+                <div class="form-group" id="form-reason">
+                    <label for="reason">Motivo de la eliminación (opcional):</label>
+                    <textarea id="reason" name="reason"></textarea>
+                </div>
+                
+                <div class="checkbox-container">
+                    <input type="checkbox" id="confirmation" name="confirmation" required>
+                    <label for="confirmation" class="checkbox-label">
+                        Entiendo que al eliminar mi cuenta, todos mis datos serán borrados permanentemente y no podré recuperarlos.
+                    </label>
+                </div>
+                
+                <button type="button" onclick="showConfirmation()" id="submitButton">
+                    <span>Enviar solicitud</span>
+                </button>
+            </form>
+        </div>
+        
+        <div class="loading-indicator" id="loadingIndicator">
+            <div class="spinner"></div>
+            <p>Procesando su solicitud...</p>
+        </div>
+        
+        <div id="successMessage" class="success-message">
+            <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 20px; display: block; color: #4ade80;">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <h3>¡Solicitud enviada correctamente!</h3>
+            <p>Hemos recibido su solicitud para eliminar su cuenta y datos personales. Recibirá un correo electrónico de confirmación en breve.</p>
+        </div>
+        
+        <div class="data-retention animate__animated animate__fadeIn animate__delay-2s">
+            <h2>Información sobre datos y períodos de retención</h2>
+            
+            <h3>Datos que serán eliminados:</h3>
+            <ul>
+                <li>Información de perfil (nombre, correo electrónico, foto de perfil)</li>
+                <li>Historial de uso de la aplicación</li>
+                <li>Preferencias y configuraciónes personalizadas</li>
+                <li>Mensajes y comunicaciones</li>
+                <li>Contenido generado por el usuario</li>
+            </ul>
+            
+            <h3>Datos que se conservarán:</h3>
+            <ul>
+                <li>Registros de transacciones financieras (si aplica): Se conservarán durante 5 años conforme a la legislación fiscal</li>
+                <li>Información agregada y anonimizada para fines estadísticos</li>
+                <li>Registros técnicos necesarios para cumplir con requisitos legales: Se conservarán durante 1 año</li>
+            </ul>
+            
+            <p><strong>Período de procesamiento:</strong> Su solicitud será procesada en un plazo máximo de 7 días hábiles.</p>
+            
+            <p><strong>Nota importante:</strong> Una vez eliminada su cuenta, no será posible recuperar ninguno de los datos eliminados. Le recomendamos que descargue o haga una copia de cualquier información importante antes de proceder con la eliminación.</p>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmación -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Confirmar envío</h3>
+            <p>¿Está seguro que desea enviar la solicitud para eliminar su cuenta de POSMOVI Factura Electrónica?</p>
+            <p>Esta acción iniciará el proceso de eliminación de su cuenta y datos personales.</p>
+            <div class="modal-buttons">
+                <button class="btn-secondary" onclick="closeModal()">Cancelar</button>
+                <button onclick="submitRequest()">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Animación para los elementos del formulario
+        document.addEventListener('DOMContentLoaded', function() {
+            const formGroups = document.querySelectorAll('.form-group');
+            
+            formGroups.forEach((group, index) => {
+                setTimeout(() => {
+                    group.classList.add('fade-in');
+                }, 300 + (index * 150));
+            });
+            
+            // Efecto parallax suave para el fondo
+            document.addEventListener('mousemove', function(e) {
+                const container = document.querySelector('.container');
+                let moveX = (e.clientX - window.innerWidth / 2) * 0.005;
+                let moveY = (e.clientY - window.innerHeight / 2) * 0.005;
+                container.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+            
+            // Efectos en campos de texto
+            const inputs = document.querySelectorAll('input[type="text"], input[type="email"], textarea');
+            
+            inputs.forEach(input => {
+                input.addEventListener('focus', function() {
+                    this.closest('.form-group').style.transform = 'translateY(-5px)';
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.closest('.form-group').style.transform = 'translateY(0)';
+                });
+            });
+        });
+        
+        // Mostrar modal de confirmación
+        function showConfirmation() {
+            if (validateForm()) {
+                const modal = document.getElementById('confirmationModal');
+                modal.style.display = 'block';
+                setTimeout(() => {
+                    modal.classList.add('modal-active');
+                }, 10);
+            }
+        }
+        
+        // Cerrar modal
+        function closeModal() {
+            const modal = document.getElementById('confirmationModal');
+            modal.classList.remove('modal-active');
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 300);
+        }
+        
+        // Validación del formulario
+        function validateForm() {
+            let isValid = true;
+            const fullName = document.getElementById('fullName');
+            const email = document.getElementById('email');
+            const username = document.getElementById('username');
+            const confirmation = document.getElementById('confirmation');
+            
+            // Resetear estados de error
+            document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+            document.querySelectorAll('.error-text').forEach(el => el.style.display = 'none');
+            
+            // Validar nombre
+            if (!fullName.value.trim()) {
+                showError(fullName, 'form-name');
+                isValid = false;
+            }
+            
+            // Validar email
+            if (!validateEmail(email.value)) {
+                showError(email, 'form-email');
+                isValid = false;
+            }
+            
+            // Validar username
+            if (!username.value.trim()) {
+                showError(username, 'form-username');
+                isValid = false;
+            }
+            
+            // Validar confirmación
+            if (!confirmation.checked) {
+                confirmation.classList.add('error');
+                isValid = false;
+            }
+            
+            if (!isValid) {
+                shakeButton();
+            }
+            
+            return isValid;
+        }
+        
+        function showError(inputElement, formGroupId) {
+            inputElement.classList.add('error');
+            const errorText = document.querySelector(`#${formGroupId} .error-text`);
+            errorText.style.display = 'block';
+            
+            // Animación de sacudida para el elemento con error
+            inputElement.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                inputElement.style.animation = '';
+            }, 500);
+        }
+        
+        function shakeButton() {
+            const button = document.getElementById('submitButton');
+            button.style.animation = 'shake 0.5s';
+            setTimeout(() => {
+                button.style.animation = '';
+            }, 500);
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Enviar el formulario
+        function submitRequest() {
+            closeModal();
+            
+            // Mostrar cargando
+            document.getElementById('loadingIndicator').style.display = 'block';
+            document.getElementById('submitButton').disabled = true;
+            
+            // Recolectar datos del formulario
+            const formData = new FormData(document.getElementById('deleteAccountForm'));
+            const formDataObj = {};
+            formData.forEach((value, key) => {
+                formDataObj[key] = value;
+            });
+            
+            // Preparar datos para el envío por email
+            const emailData = {
+                to: "info@designsoftcr.com",
+                subject: "Solicitud de eliminación de cuenta - POSMOVI Factura Electrónica",
+                name: formDataObj.fullName,
+                email: formDataObj.email,
+                username: formDataObj.username,
+                reason: formDataObj.reason || "No especificado",
+                timestamp: new Date().toISOString()
+            };
+            
+            // Simular envío (en un entorno real, esto sería una llamada AJAX a un servidor)
+            setTimeout(() => {
+                // Simular envío exitoso
+                console.log("Datos enviados a:", emailData.to);
+                console.log("Datos del formulario:", emailData);
+                
+                // En un entorno real, aquí iría el código para enviar el email, por ejemplo:
+                /*
+                fetch('/api/send-delete-request', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(emailData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    // Mostrar mensaje de éxito
+                    document.getElementById('loadingIndicator').style.display = 'none';
+                    document.getElementById('requestForm').style.display = 'none';
+                    showSuccessMessage();
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('Hubo un error al enviar su solicitud. Por favor intente nuevamente.');
+                    document.getElementById('loadingIndicator').style.display = 'none';
+                    document.getElementById('submitButton').disabled = false;
+                });
+                */
+                
+                // Para esta demostración, simplemente mostramos el mensaje de éxito después de un breve retraso
+                document.getElementById('loadingIndicator').style.display = 'none';
+                document.getElementById('requestForm').style.display = 'none';
+                showSuccessMessage();
+                
+                // Enviar evento de analytics (en un entorno real)
+                trackEvent('account_deletion_requested', {
+                    app: 'POSMOVI Factura Electrónica',
+                    userEmail: emailData.email
+                });
+            }, 2000);
+        }
+        
+        function showSuccessMessage() {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.classList.add('success-show');
+            }, 100);
+        }
+        
+        // Función simulada para tracking de eventos
+        function trackEvent(eventName, eventData) {
+            console.log('Analytics event tracked:', eventName, eventData);
+        }
+        
+        // Estilos para la animación de sacudida
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

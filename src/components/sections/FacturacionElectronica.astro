@@ -1,0 +1,289 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import cierreAppImg from "@images/FacturacionElectronica/CierreCajaApp.png";
+import cierreTabletImg from "@images/FacturacionElectronica/CierreCajaTablet.png";
+import cierreWebImg from "@images/FacturacionElectronica/CierreCajaWeb-scaled.webp";
+import facturaWebImg from "@images/FacturacionElectronica/FacturacionElectronica-Posmovi-web.webp";
+import facturaTabletImg from "@images/FacturacionElectronica/FacturacionElectronica-Tablet.png";
+import facturaTelefonoImg from "@images/FacturacionElectronica/FacturacionElectronica-Telefono.png";
+import facturaVideo from "@videos/Facturacion-Posmovi-1.mp4";
+
+interface Props {
+  headingPrefix?: string;
+  headingAccent?: string;
+  linkToGeneralLanding?: boolean;
+  tone?: "surface" | "gray" | "ice" | "sky-light" | "sky-muted" | "sky" | "sky-strong" | "dark";
+}
+
+const {
+  headingPrefix = "Software de",
+  headingAccent = "Facturación Electrónica",
+  linkToGeneralLanding = false,
+  tone = "surface"
+} = Astro.props;
+
+type InvoiceSlide = {
+  alt: string;
+  badge: string;
+  eyebrow: string;
+  title: string;
+  titleAccent: string;
+  text: string;
+  position: string;
+} & (
+  | { type: "image"; image: ImageMetadata }
+  | { type: "video"; video: string }
+);
+
+const invoiceSlides: InvoiceSlide[] = [
+  {
+    type: "image",
+    image: facturaWebImg,
+    alt: "Panel web de facturación electrónica Posmovi para computadoras y laptops",
+    badge: "Comprobantes electrónicos",
+    eyebrow: "Emisión de Comprobantes",
+    title: "Facturación",
+    titleAccent: "Electrónica",
+    text: "Genera facturas, tiquetes electrónicos y notas de crédito de forma intuitiva, con soporte para Argentina, Brasil, Ecuador, Chile, Colombia, Costa Rica, El Salvador, México, Panamá, Perú y España.",
+    position: "object-top"
+  },
+  {
+    type: "image",
+    image: facturaTabletImg,
+    alt: "Interfaz táctil de Posmovi para facturación electrónica rápida",
+    badge: "Venta táctil",
+    eyebrow: "Punto de Venta Ágil",
+    title: "Cobra de forma",
+    titleAccent: "rápida y dinámica",
+    text: "Aprovecha pantallas táctiles para un flujo de caja más fluido, seleccionando productos visualmente y emitiendo comprobantes al instante.",
+    position: "object-top"
+  },
+  {
+    type: "image",
+    image: facturaTelefonoImg,
+    alt: "App móvil Posmovi para emitir facturas electrónicas desde teléfono",
+    badge: "Facturador móvil",
+    eyebrow: "Facturación en Movimiento",
+    title: "Lleva tu facturador",
+    titleAccent: "en el bolsillo",
+    text: "Emite facturas electrónicas desde tu smartphone. Ideal para ventas en ruta, eventos, entregas a domicilio y ferias comerciales.",
+    position: "object-top"
+  },
+  {
+    type: "video",
+    video: facturaVideo,
+    alt: "Video del proceso de venta y facturación electrónica en Posmovi",
+    badge: "Proceso de Venta",
+    eyebrow: "Rapidez Comprobada",
+    title: "Completa ventas en",
+    titleAccent: "tiempo récord",
+    text: "Evita filas largas en tu mostrador. Posmovi procesa transacciones y emite documentos fiscales sin esperas.",
+    position: "object-center"
+  },
+  {
+    type: "image",
+    image: cierreWebImg,
+    alt: "Módulo de cierre de caja y control de turnos en Posmovi",
+    badge: "Cierre de Caja",
+    eyebrow: "Control Diario",
+    title: "Control detallado",
+    titleAccent: "de turnos",
+    text: "Audita cada movimiento, registra pagos en efectivo o tarjeta y asegura que el dinero cuadre al final del día.",
+    position: "object-top"
+  },
+  {
+    type: "image",
+    image: cierreTabletImg,
+    alt: "Cuadre de caja y resumen de transacciones en punto de venta táctil",
+    badge: "Cuadre Simplificado",
+    eyebrow: "Resumen de Transacciones",
+    title: "Finaliza tu jornada",
+    titleAccent: "rápidamente",
+    text: "Revisa el resumen exacto de transacciones y completa el cierre diario directamente desde tu punto de venta.",
+    position: "object-top"
+  },
+  {
+    type: "image",
+    image: cierreAppImg,
+    alt: "Auditoría remota de cierres de caja desde app móvil Posmovi",
+    badge: "Auditoría Remota",
+    eyebrow: "Monitoreo a Distancia",
+    title: "Supervisa tu dinero",
+    titleAccent: "desde cualquier lugar",
+    text: "Recibe notificaciones instantáneas y revisa resúmenes de caja de todas tus sucursales sin importar dónde estés.",
+    position: "object-top"
+  }
+];
+---
+
+<section class={`relative isolate w-full overflow-hidden py-12 sm:py-14 lg:py-16 section-${tone}`} id="software-facturacion-electronica" aria-labelledby="facturacion-electronica-title">
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <h2 id="facturacion-electronica-title" class="section-heading max-w-5xl">
+        <span class="animate-text" style="--base-delay: 100ms;">{headingPrefix}</span>{" "}
+        <span class="title-accent animate-block inline-block" style="--base-delay: 380ms;">{headingAccent}</span>
+      </h2>
+      {linkToGeneralLanding && (
+        <p class="body-text mt-4 max-w-3xl">
+          Esta página cubre exclusivamente la emisión de DTE en El Salvador. Para una visión comercial más amplia, conoce el <a href="/software-facturacion-electronica/" class="link-brand">software de facturación electrónica para negocios</a> de POSMOVI.
+        </p>
+      )}
+    </div>
+  </div>
+
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 350ms;">
+    <div class="overflow-hidden">
+      <ul
+        class="invoice-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        data-manual-slider-track
+        aria-label="Vistas del software de facturación electrónica Posmovi"
+      >
+        {invoiceSlides.map((slide) => (
+          <li
+            class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl slide-card sm:min-h-[33rem]"
+            data-manual-slider-slide
+          >
+            <span class="feature-badge">{slide.badge}</span>
+            {slide.type === "video" ? (
+              <video
+                data-src={slide.video}
+                loop
+                muted
+                playsinline
+                preload="none"
+                aria-label={slide.alt}
+                class:list={["js-invoice-video h-full w-full object-cover pointer-events-none", slide.position]}
+              ></video>
+            ) : (
+              <Picture
+                src={slide.image}
+                alt={slide.alt}
+                formats={["avif", "webp"]}
+                fallbackFormat="webp"
+                class:list={["h-full w-full object-cover pointer-events-none", slide.position]}
+                loading="lazy"
+                fetchpriority="auto"
+                widths={[480, 640, 828, 1080, 1280, 1440]}
+                sizes="(min-width: 1024px) 76vw, 84vw"
+                quality={74}
+              />
+            )}
+
+            <div class="pointer-events-none absolute inset-0 media-overlay"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class="media-eyebrow small-text">{slide.eyebrow}</p>
+              <h3 class="card-heading media-title">
+                {slide.title} <span class="title-accent-inverse">{slide.titleAccent}</span>
+              </h3>
+              <p class="mt-3 max-w-3xl body-text media-text">{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class="dotnav" aria-label="Navegación de facturación electrónica">
+        {invoiceSlides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={["dotnav-button", index === 0 && "is-active"]}
+              data-manual-slider-dot
+              aria-label={`Ver facturación electrónica ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const cleanupInvoiceVideos = () => {
+    const globalState = globalThis as typeof globalThis & { __invoiceVideoCleanups?: WeakMap<HTMLVideoElement, () => void> };
+    const cleanups = globalState.__invoiceVideoCleanups;
+    if (!cleanups) return;
+
+    document.querySelectorAll<HTMLVideoElement>(".js-invoice-video").forEach((video) => {
+      cleanups.get(video)?.();
+    });
+  };
+
+  const initInvoiceVideos = () => {
+    const globalState = globalThis as typeof globalThis & { __invoiceVideoCleanups?: WeakMap<HTMLVideoElement, () => void> };
+    const cleanups = globalState.__invoiceVideoCleanups ??= new WeakMap();
+
+    document.querySelectorAll<HTMLVideoElement>(".js-invoice-video").forEach((video) => {
+      if (cleanups.has(video)) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          const target = entry.target as HTMLVideoElement;
+
+          if (entry.isIntersecting) {
+            if (target.dataset.src && !target.src) {
+              target.src = target.dataset.src;
+              target.removeAttribute("data-src");
+              target.load();
+            }
+
+            target.play().catch(() => {});
+          } else {
+            target.pause();
+          }
+        });
+      }, { threshold: 0.35 });
+
+      observer.observe(video);
+
+      cleanups.set(video, () => {
+        observer.disconnect();
+        video.pause();
+        cleanups.delete(video);
+      });
+    });
+  };
+
+  const initFacturacionElectronica = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+    initInvoiceVideos();
+  };
+
+  document.addEventListener("astro:before-swap", cleanupInvoiceVideos);
+  document.addEventListener("astro:page-load", initFacturacionElectronica);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFacturacionElectronica);
+  } else {
+    initFacturacionElectronica();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .invoice-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .invoice-slider-track {
+      scroll-behavior: auto;
+    }
+  }
+</style>

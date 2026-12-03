@@ -1,0 +1,72 @@
+---
+import cierreCajaPoster from "@images/Reportes/Reportes-CierreCaja.webp";
+import cierreCajaVideo from "@videos/Reporte-Cierre-Caja-Posmovi.mp4";
+---
+
+<section class="relative isolate overflow-hidden bg-black py-14 text-white sm:py-16 lg:py-20" id="reporte-cierre-caja" aria-labelledby="reporte-cierre-caja-title">
+  <div class="absolute inset-0 -z-20 bg-[linear-gradient(180deg,#000_0%,#020617_48%,#000_100%)]"></div>
+  <div class="pointer-events-none absolute left-[4%] top-[24%] -z-10 h-44 w-44 rounded-full bg-cyan-400/10 blur-[95px] sm:h-60 sm:w-60"></div>
+  <div class="pointer-events-none absolute right-[6%] bottom-[14%] -z-10 h-52 w-52 rounded-full bg-sky-500/10 blur-[105px] sm:h-64 sm:w-64"></div>
+
+  <div class="mx-auto grid w-full max-w-7xl items-center gap-6 px-4 sm:px-6 md:px-12 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
+    <article class="order-1 max-w-2xl lg:order-2 lg:justify-self-end">
+      <h2 id="reporte-cierre-caja-title" class="animate-block text-2xl font-extrabold leading-tight text-white sm:text-[2rem] lg:text-[2.35rem]" style="--base-delay: 120ms; text-wrap: balance;">
+        <span>Reporte de </span><span class="cierre-caja-accent inline-block">Cierre de Caja</span>
+      </h2>
+      <p class="animate-block mt-4 text-base leading-7 text-slate-300 sm:text-lg sm:leading-8" style="--base-delay: 220ms;">
+        Accede al reporte completo generado por tus puntos de venta. Analiza a fondo el rendimiento de tus sucursales con un desglose preciso de ingresos y egresos.
+      </p>
+    </article>
+
+    <div
+      class="animate-block order-2 relative aspect-video w-full overflow-hidden rounded-[1.6rem] border border-white/10 bg-[#000001] shadow-[0_28px_60px_rgba(0,0,0,0.48)] lg:order-1"
+      style="--base-delay: 160ms;"
+    >
+      <div class="pointer-events-none absolute inset-x-0 top-0 z-10 h-px bg-gradient-to-r from-transparent via-cyan-300/70 to-transparent"></div>
+      <video
+        class="h-full w-full object-cover"
+        data-observed-video
+        data-src={cierreCajaVideo}
+        data-loaded="false"
+        autoplay
+        controls
+        muted
+        loop
+        playsinline
+        preload="none"
+        poster={cierreCajaPoster.src}
+        aria-label="Video del reporte de cierre de caja en Posmovi"
+      ></video>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initObservedMedia } from "../../utils/observedMedia";
+  import { initRevealAnimations } from "../../utils/animations";
+
+  const initCierreCajaFeature = () => {
+    initRevealAnimations();
+    initObservedMedia();
+  };
+
+  document.addEventListener("astro:page-load", initCierreCajaFeature);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCierreCajaFeature);
+  } else {
+    initCierreCajaFeature();
+  }
+</script>
+
+<style>
+  .cierre-caja-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    font-weight: 800;
+  }
+</style>

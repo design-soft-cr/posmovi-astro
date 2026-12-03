@@ -1,17 +1,117 @@
 ---
+import Bodegas from "@components/sections/Bodegas.astro";
+import CRM from "@components/sections/CRM.astro";
+import Contabilidad from "@components/sections/Contabilidad.astro";
+import DashboardGeneral from "@components/sections/DashboardGeneral.astro";
+import DescargaApp from "@components/sections/DescargaApp.astro";
+import FacturacionElectronica from "@components/sections/FacturacionElectronica.astro";
+import GestionarNegocio from "@components/sections/GestionarNegocio.astro";
+import Hero from "@components/sections/Hero.astro";
+import HomeFaq from "@components/sections/HomeFaq.astro";
+import Inventario from "@components/sections/Inventario.astro";
+import Marcadas from "@components/sections/Marcadas.astro";
+import OfferBanner from "@components/sections/OfferBanner.astro";
+import RRHH from "@components/sections/RRHH.astro";
+import RuteoEntregas from "@components/sections/RuteoEntregas.astro";
+import Reportes from "@components/sections/Reportes.astro";
+import SoftwarePuntoVenta from "@components/sections/SoftwarePuntoVenta.astro";
+import TiendaLinea from "@components/sections/TiendaLinea.astro";
+import MainLayout from "@layouts/MainLayout.astro";
 
+const homeSoftwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "POSMOVI",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software para negocios con sistema POS, facturación electrónica e inventario",
+  operatingSystem: "Web, iOS, Android",
+  url: "https://posmovi.com/",
+  description:
+    "Software para negocios con sistema POS, facturación electrónica, inventario, caja y reportes para administrar ventas desde una sola plataforma.",
+  offers: {
+    "@type": "Offer",
+    url: "https://posmovi.com/precios/"
+  },
+  provider: {
+    "@type": "Organization",
+    name: "POSMOVI",
+    url: "https://posmovi.com/"
+  }
+};
+
+const homeFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Qué es un sistema POS?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Un sistema POS o punto de venta es un software que ayuda a cobrar, registrar ventas, controlar caja, gestionar productos y revisar reportes desde una sola plataforma."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "¿Qué incluye un software de punto de venta como Posmovi?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Posmovi integra sistema POS, facturación electrónica, inventario, caja, reportes, tienda en línea, CRM y otros módulos para administrar la operación comercial de un negocio."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "¿Posmovi funciona en tablet, celular y computadora?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sí. Posmovi está disponible desde web, tablet y celular para vender, consultar información y revisar la operación desde distintos dispositivos."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "¿Posmovi sirve para controlar inventario y caja?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sí. Posmovi permite controlar existencias, movimientos, entradas, salidas, cierres de caja y seguimiento de ventas desde una sola cuenta."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "¿Posmovi permite emitir facturación electrónica?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Sí. Posmovi incluye facturación electrónica para negocios que necesitan emitir comprobantes, cobrar más rápido y mantener ventas, caja e inventario conectados."
+      }
+    }
+  ]
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout
+  theme="light"
+  title="Software para Negocios: POS, Facturación e Inventario | POSMOVI"
+  description="Software para negocios con POS, facturación electrónica, inventario, caja y gestión administrativa. Centraliza tu operación en Costa Rica con POSMOVI."
+  keywords="software para negocios, sistema POS, software POS, facturación electrónica, software de facturación electrónica, control de inventario, sistema de ventas e inventario, control de caja, software para comercios"
+  ogImageAlt="Software para negocios POSMOVI con sistema POS, facturación electrónica e inventario"
+  structuredData={[homeSoftwareSchema, homeFaqSchema]}
+>
+  <OfferBanner />
+  <Hero />
+  <GestionarNegocio tone="sky-muted" />
+  <SoftwarePuntoVenta tone="surface" />
+  <Inventario tone="sky-light" />
+  <TiendaLinea tone="gray" />
+  <CRM tone="sky" />
+  <Contabilidad tone="surface" />
+  <RRHH tone="ice" />
+  <Marcadas tone="sky-light" />
+  <DescargaApp tone="sky-strong" />
+  <Bodegas tone="surface" />
+  <FacturacionElectronica tone="sky-muted" />
+  <RuteoEntregas tone="gray" />
+  <Reportes tone="sky" />
+  <DashboardGeneral tone="dark" />
+  <HomeFaq tone="sky-light" />
+</MainLayout>
+
+<!-- Hecho con Astro y desarrollado por Giancarlo Arias -->

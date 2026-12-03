@@ -1,0 +1,570 @@
+---
+import { Image } from "astro:assets";
+import appStoreImg from "@images/download-on-the-apple-app-store.webp";
+import googlePlayImg from "@images/download-on-the-google-play-store.webp";
+
+const salesWhatsappUrl =
+  "https://wa.me/50670243401?text=Hola%2C%20vengo%20de%20la%20página%20de%20gracias%20de%20Posmovi%20y%20quiero%20continuar%20con%20mi%20activación.";
+const supportWhatsappUrl =
+  "https://wa.me/50683041303?text=Hola%2C%20necesito%20ayuda%20con%20la%20activación%20de%20mi%20cuenta%20en%20Posmovi.";
+const youtubeCourseUrl =
+  "https://www.youtube.com/watch?v=eVWSI15zY4k&list=PLRWZ0MKyqGrcMxM09iEyQQh9byTdLUwCf";
+const appStoreUrl = "https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB";
+const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.posmoviapprn&hl=es&gl=US";
+---
+
+<section class="ta-payment-success">
+  <div class="ta-top-glow"></div>
+  <div class="ta-particles-bg"></div>
+
+  <div class="star pulse" style="top: 10%; left: 15%; width: 3px; height: 3px; animation-duration: 2s;"></div>
+  <div class="star ping" style="top: 20%; right: 10%; width: 2px; height: 2px; animation-duration: 3s;"></div>
+  <div class="star pulse" style="top: 50%; left: 50%; width: 4px; height: 4px; animation-duration: 2.5s; animation-delay: 0.5s;"></div>
+  <div class="star ping" style="bottom: 15%; left: 25%; width: 3px; height: 3px; animation-duration: 3.5s; animation-delay: 1s;"></div>
+  <div class="star pulse" style="top: 70%; right: 30%; width: 2px; height: 2px; animation-duration: 1.5s;"></div>
+  <div class="star ping" style="top: 85%; left: 60%; width: 2px; height: 2px; animation-duration: 2.8s; animation-delay: 0.2s;"></div>
+  <div class="star pulse" style="bottom: 25%; right: 15%; width: 3px; height: 3px; animation-duration: 2.2s; animation-delay: 0.8s;"></div>
+
+  <div class="unified-content-wrapper">
+    <div class="unified-glass-panel">
+      <div class="panel-header text-center">
+        <div class="title-row">
+          <div class="success-icon-container">
+            <svg class="checkmark-svg" viewBox="0 0 52 52" aria-hidden="true">
+              <circle class="checkmark-circle" cx="26" cy="26" r="25"></circle>
+              <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"></path>
+            </svg>
+          </div>
+          <h1 class="main-title">¡Gracias por preferirnos!</h1>
+        </div>
+        <p class="main-subtitle">
+          Tu solicitud para la activación de tu cuenta en Posmovi fue recibida y está siendo procesada de forma segura.
+        </p>
+      </div>
+
+      <div class="panel-grid">
+        <div class="panel-column">
+          <div class="step-indicator">Paso 1</div>
+          <h2 class="section-title">Continúa tu activación</h2>
+          <p class="section-text">
+            Para agilizar la activación de tu cuenta, escríbenos por WhatsApp si deseas confirmar datos, resolver dudas o compartir tu comprobante.
+          </p>
+
+          <a href={salesWhatsappUrl} target="_blank" rel="noopener noreferrer" class="wa-btn-unified">
+            <svg viewBox="0 0 24 24" class="wa-icon-unified" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.956-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
+            Continuar por WhatsApp
+          </a>
+
+          <div class="app-downloads">
+            <h3 class="small-title">Descarga nuestra App</h3>
+            <div class="badges-row">
+              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label="Descargar Posmovi en App Store">
+                <Image
+                  src={appStoreImg}
+                  alt="Descargar Posmovi en App Store"
+                  class="badge-image"
+                  loading="lazy"
+                  widths={[140, 180, 220, 260]}
+                  sizes="10rem"
+                  quality={88}
+                />
+              </a>
+              <a href={googlePlayUrl} target="_blank" rel="noopener noreferrer" aria-label="Descargar Posmovi en Google Play">
+                <Image
+                  src={googlePlayImg}
+                  alt="Descargar Posmovi en Google Play"
+                  class="badge-image"
+                  loading="lazy"
+                  widths={[140, 180, 220, 260]}
+                  sizes="10rem"
+                  quality={88}
+                />
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-column">
+          <div class="step-indicator step-indicator-secondary">Paso 2</div>
+          <h2 class="section-title">Aprende a usar el sistema</h2>
+          <p class="section-text">
+            Mientras realizamos la activación de tu cuenta, te invitamos a ver el curso completo de Posmovi directamente en YouTube.
+          </p>
+
+          <a href={youtubeCourseUrl} target="_blank" rel="noopener noreferrer" class="yt-btn-unified">
+            <svg viewBox="0 0 24 24" class="yt-icon-unified" aria-hidden="true"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"></path></svg>
+            Ver Curso en YouTube
+          </a>
+        </div>
+      </div>
+
+      <div class="panel-footer-faq">
+        <h3 class="faq-main-title">Ayuda Rápida</h3>
+        <div class="faq-grid">
+          <div class="faq-item">
+            <h4>¿Cuánto tarda la activación?</h4>
+            <p>Generalmente dentro del mismo horario de atención, una vez validamos tu solicitud o la información enviada.</p>
+          </div>
+          <div class="faq-item">
+            <h4>¿Dudas técnicas?</h4>
+            <p>Puedes contactar a soporte para recibir ayuda con acceso, configuración o seguimiento.</p>
+            <a href={supportWhatsappUrl} target="_blank" rel="noopener noreferrer" class="support-btn-unified">
+              <svg viewBox="0 0 24 24" class="wa-icon-unified support-icon" aria-hidden="true"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.894 11.892-1.99-.001-3.956-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.626.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path></svg>
+              Soporte
+            </a>
+          </div>
+          <div class="faq-item">
+            <h4>¿Cuál es el siguiente paso?</h4>
+            <p>Una vez confirmado el proceso, recibirás tus accesos y las indicaciones para comenzar a usar Posmovi.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ta-payment-success {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem;
+    background: linear-gradient(180deg, #000000 0%, #00081f 50%, #000000 100%);
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  .ta-particles-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(0, 212, 255, 0.04) 1px, transparent 1px),
+      radial-gradient(circle at 80% 60%, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 100px 100px, 150px 150px;
+    animation: ta-float-particles 40s infinite linear;
+    opacity: 0.8;
+  }
+
+  .ta-top-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 80%;
+    max-width: 800px;
+    height: 60%;
+    background: radial-gradient(circle, rgba(0, 122, 255, 0.08) 0%, transparent 60%);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    filter: blur(50px);
+    z-index: 1;
+  }
+
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background-color: #00d4ff;
+    z-index: 1;
+    pointer-events: none;
+    box-shadow: 0 0 8px 2px rgba(0, 212, 255, 0.5);
+  }
+
+  .star.pulse {
+    animation: pulse-star infinite ease-in-out;
+  }
+
+  .star.ping::before {
+    content: "";
+    position: absolute;
+    width: 300%;
+    height: 300%;
+    margin-left: -100%;
+    margin-top: -100%;
+    border-radius: 50%;
+    background-color: #00d4ff;
+    animation: ping-star infinite cubic-bezier(0.21, 0.61, 0.35, 1);
+    animation-duration: inherit;
+  }
+
+  @keyframes ta-float-particles {
+    0%,
+    100% {
+      transform: translateY(0px) translateX(0px);
+    }
+
+    50% {
+      transform: translateY(-20px) translateX(20px);
+    }
+  }
+
+  @keyframes pulse-star {
+    0%,
+    100% {
+      opacity: 0.4;
+      transform: scale(0.9);
+    }
+
+    50% {
+      opacity: 1;
+      transform: scale(1.2);
+    }
+  }
+
+  @keyframes ping-star {
+    0% {
+      transform: scale(0.2);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(3);
+      opacity: 0;
+    }
+  }
+
+  @keyframes stroke {
+    100% {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .unified-content-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .unified-glass-panel {
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 2.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-center {
+    text-align: center;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .success-icon-container {
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    color: #00d4ff;
+    flex-shrink: 0;
+  }
+
+  .checkmark-svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 3;
+    stroke: #00d4ff;
+    fill: none;
+    animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+  }
+
+  .checkmark-check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    stroke-width: 4;
+    stroke: #00d4ff;
+    animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+  }
+
+  .main-title {
+    color: #ffffff;
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin: 0;
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  .main-subtitle {
+    color: #94a3b8;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0 auto;
+    max-width: 600px;
+    text-align: center;
+  }
+
+  .panel-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 3rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .panel-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  .step-indicator {
+    display: inline-block;
+    background: rgba(0, 122, 255, 0.15);
+    color: #00d4ff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.3rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1rem;
+    text-align: left;
+    align-self: flex-start;
+  }
+
+  .step-indicator-secondary {
+    background: rgba(220, 38, 38, 0.15);
+    color: #f87171;
+  }
+
+  .section-title {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .section-text {
+    color: #94a3b8;
+    font-size: 1rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .wa-btn-unified,
+  .yt-btn-unified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: fit-content;
+    gap: 0.6rem;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.5rem 1.2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    margin: 0 auto 0 0;
+  }
+
+  .wa-btn-unified {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 5px 15px -5px rgba(16, 185, 129, 0.3);
+  }
+
+  .yt-btn-unified {
+    background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%);
+    box-shadow: 0 5px 15px -5px rgba(220, 38, 38, 0.3);
+  }
+
+  .wa-btn-unified:hover,
+  .yt-btn-unified:hover {
+    transform: translateY(-3px);
+    color: #ffffff;
+  }
+
+  .wa-btn-unified:hover {
+    box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+  }
+
+  .yt-btn-unified:hover {
+    box-shadow: 0 10px 20px -5px rgba(220, 38, 38, 0.4);
+  }
+
+  .wa-icon-unified,
+  .yt-icon-unified {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+  }
+
+  .app-downloads {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.1);
+    text-align: left;
+    width: 100%;
+  }
+
+  .small-title {
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin: 0 0 1rem 0;
+    text-align: left;
+  }
+
+  .badges-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+
+  .badge-image {
+    height: 48px;
+    width: auto;
+    opacity: 0.9;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .badge-image:hover {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+
+  .panel-footer-faq {
+    margin-top: 3.5rem;
+    padding-top: 3rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    width: 100%;
+  }
+
+  .faq-main-title {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-align: left;
+    margin: 0 0 2rem 0;
+  }
+
+  .faq-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: left;
+  }
+
+  .faq-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .faq-item h4 {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .faq-item p {
+    color: #94a3b8;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+    text-align: left;
+    width: 100%;
+  }
+
+  .support-btn-unified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #ffffff;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    width: fit-content;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 5px 15px -5px rgba(16, 185, 129, 0.3);
+  }
+
+  .support-btn-unified:hover {
+    background: linear-gradient(135deg, #10b981 0%, #047857 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -5px rgba(16, 185, 129, 0.4);
+  }
+
+  .support-icon {
+    width: 14px;
+    height: 14px;
+  }
+
+  @media (min-width: 768px) {
+    .unified-glass-panel {
+      padding: 3.5rem;
+    }
+
+    .success-icon-container {
+      width: 64px;
+      height: 64px;
+    }
+
+    .panel-grid {
+      grid-template-columns: 1fr 1.2fr;
+      gap: 4rem;
+    }
+
+    .faq-grid {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+const deadline = "2027-01-01T00:00:00-06:00";
+---
+
+<section class="christmas-offer" data-offer-banner data-deadline={deadline} aria-label="Oferta de Navidad Posmovi">
+  <div class="banner-snow" aria-hidden="true"><span>❄</span><span>✻</span><span>❄</span><span>✻</span><span>❄</span><span>✻</span><span>❄</span><span>✻</span><span>❄</span><span>✻</span></div>
+  <div class="christmas-offer__inner">
+    <div class="christmas-offer__message">
+      <span class="christmas-offer__star" aria-hidden="true">❄</span>
+      <div><p class="christmas-offer__eyebrow">Navidad POSMOVI</p><p class="christmas-offer__headline">Un mejor cierre para tu negocio</p></div>
+    </div>
+    <div class="christmas-offer__price"><span>Planes desde</span><strong>$42.75</strong><span>/mes</span></div>
+    <div class="christmas-offer__time">
+      <span class="christmas-offer__time-label">Termina el 31 de diciembre</span>
+      <div class="christmas-offer__clock" aria-label="Tiempo restante de la oferta">
+        <span><strong data-offer-days>—</strong> días</span><span><strong data-offer-hours>—</strong> h</span><span><strong data-offer-minutes>—</strong> min</span><span><strong data-offer-seconds>—</strong> s</span>
+      </div>
+    </div>
+    <a class="christmas-offer__cta" href="/navidad/">
+      Quiero la oferta
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M3 8h18v4H3zM12 8v12M12 8H8.5a2.5 2.5 0 1 1 2.3-3.5L12 8Zm0 0h3.5a2.5 2.5 0 1 0-2.3-3.5L12 8Z" /></svg>
+    </a>
+  </div>
+</section>
+
+<script>
+  import { initOfferBanners } from "../../utils/offerBanner";
+  document.addEventListener("astro:page-load", initOfferBanners);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initOfferBanners, { once: true });
+  else initOfferBanners();
+</script>
+
+<style>
+  .christmas-offer { position:relative; overflow:hidden; background:var(--color-brand-800); color:var(--color-white); font-family:var(--font-sans); }
+  .christmas-offer__inner { position:relative; z-index:1; }
+  .banner-snow { position:absolute; inset:0; overflow:hidden; pointer-events:none; color:#fff5e1; }
+  .banner-snow span { position:absolute; top:-25px; opacity:.48; animation:banner-snowfall 8s linear infinite; }
+  .banner-snow span:nth-child(1) { left:4%; animation-delay:-1s; } .banner-snow span:nth-child(2) { left:15%; animation-delay:-5s; font-size:.7rem; } .banner-snow span:nth-child(3) { left:26%; animation-delay:-3s; } .banner-snow span:nth-child(4) { left:36%; animation-delay:-7s; font-size:.7rem; } .banner-snow span:nth-child(5) { left:47%; animation-delay:-2s; } .banner-snow span:nth-child(6) { left:58%; animation-delay:-6s; font-size:.7rem; } .banner-snow span:nth-child(7) { left:68%; animation-delay:-4s; } .banner-snow span:nth-child(8) { left:78%; animation-delay:-.5s; font-size:.7rem; } .banner-snow span:nth-child(9) { left:88%; animation-delay:-5.5s; } .banner-snow span:nth-child(10) { left:97%; animation-delay:-2.5s; font-size:.7rem; }
+  @keyframes banner-snowfall { from { transform:translate3d(0,-10px,0) rotate(0deg); } to { transform:translate3d(20px,170px,0) rotate(180deg); } }
+  @media (prefers-reduced-motion:reduce) { .banner-snow span { animation:none; } }
+  .christmas-offer__inner { max-width: 1280px; min-height: 68px; margin:auto; padding: 9px 24px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+  .christmas-offer__message { display:flex; align-items:center; gap:10px; }
+  .christmas-offer__star { color:var(--color-brand-200); font-size:1.6rem; line-height:1; }
+  .christmas-offer__eyebrow { margin:0 0 2px; color:var(--color-brand-200); font-size:.65rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
+  .christmas-offer__headline { margin:0; font-size:.84rem; font-weight:600; line-height:1.2; }
+  .christmas-offer__price { display:flex; align-items:baseline; gap:4px; white-space:nowrap; font-size:.73rem; }
+  .christmas-offer__price strong { color:white; font-size:1.5rem; line-height:1; letter-spacing:-.03em; }
+  .christmas-offer__time { border-left:1px solid #ffffff40; padding-left:20px; }
+  .christmas-offer__time-label { display:block; margin-bottom:3px; color:var(--color-brand-100); font-size:.65rem; font-weight:600; }
+  .christmas-offer__clock { display:flex; gap:9px; white-space:nowrap; font-size:.67rem; font-variant-numeric:tabular-nums; }
+  .christmas-offer__clock strong { font-size:.95rem; }
+  .christmas-offer__cta { display:inline-flex; min-height:38px; align-items:center; justify-content:center; gap:7px; border:1px solid #ffffff80; border-radius:var(--corner-pill); background:#fff; padding:8px 19px; color:var(--color-brand-800); font-size:.75rem; font-weight:700; line-height:1; text-decoration:none; white-space:nowrap; transition:background-color var(--motion-fast) var(--motion-ease), color var(--motion-fast) var(--motion-ease); }
+  .christmas-offer__cta svg { width:16px; height:16px; flex:none; }
+  @media (hover:hover) and (pointer:fine) { .christmas-offer__cta:hover { background:var(--color-brand-100); } }
+  .christmas-offer__cta:focus-visible { outline:3px solid white; outline-offset:3px; }
+  @media (max-width:900px) { .christmas-offer__inner { flex-wrap:wrap; justify-content:center; gap:10px 20px; } }
+  @media (max-width:600px) { .christmas-offer__inner { display:grid; grid-template-columns:1fr auto; gap:8px 12px; padding:10px 16px; } .christmas-offer__star { font-size:1.35rem; }.christmas-offer__headline { font-size:.72rem; }.christmas-offer__eyebrow { font-size:.59rem; }.christmas-offer__price { justify-self:end; font-size:.62rem; }.christmas-offer__price strong { font-size:1.2rem; }.christmas-offer__time { border:0; padding:0; }.christmas-offer__clock { gap:7px; }.christmas-offer__clock strong { font-size:.83rem; }.christmas-offer__cta { justify-self:end; min-height:36px; padding:7px 16px; } }
+</style>

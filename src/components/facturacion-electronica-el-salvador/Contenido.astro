@@ -1,0 +1,232 @@
+---
+import { Picture } from "astro:assets";
+import facturacionWebImg from "@images/FacturacionElectronicaEntrada/facturacion-web.webp";
+import configuracionImg from "@images/FacturacionElectronicaEntrada/Configuracion-Facturacion-Electronica.png";
+import documentoImg from "@images/FacturacionElectronicaEntrada/Faactura-Electronica-Documento-Posmovi.png";
+import reenvioImg from "@images/FacturacionElectronicaEntrada/Reenvio-Facturas-FacturacionElectronica.png";
+import respuestaImg from "@images/FacturacionElectronicaEntrada/Respuesta-Hacienda-Posmovi.png";
+
+const slides = [
+  {
+    image: facturacionWebImg,
+    alt: "Software DTE para El Salvador en interfaz web Posmovi",
+    badge: "Operación central",
+    eyebrow: "Facturación desde una sola vista",
+    title: "Emite DTE desde una",
+    titleAccent: "pantalla más clara",
+    text: "Gestióna clientes, productos, impuestos y documentos tributarios electrónicos desde una interfaz preparada para operar con más orden y velocidad."
+  },
+  {
+    image: configuracionImg,
+    alt: "Configuración del sistema DTE Posmovi para El Salvador",
+    badge: "Configuración fiscal",
+    eyebrow: "Preparacion del emisor",
+    title: "Configura sucursales, datos y",
+    titleAccent: "parametros de emisión",
+    text: "Deja lista tu operación DTE con información tributaria, series y ajustes necesarios para trabajar con mayor control desde el inicio."
+  },
+  {
+    image: documentoImg,
+    alt: "Documento tributario electrónico generado con Posmovi",
+    badge: "Documento emitido",
+    eyebrow: "Comprobante listo para entregar",
+    title: "Genera documentos",
+    titleAccent: "listos para compartir",
+    text: "Entrega comprobantes con una presentacion profesional para correo, descarga, respaldo interno o seguimiento administrativo."
+  },
+  {
+    image: reenvioImg,
+    alt: "Reenvío de documentos electrónicos en Posmovi",
+    badge: "Seguimiento al cliente",
+    eyebrow: "Reenvío de comprobantes",
+    title: "Reenvia documentos con",
+    titleAccent: "menos fricción",
+    text: "Recupera comprobantes y vuelve a enviarlos cuando el cliente lo necesite sin salir del flujo operativo de la plataforma."
+  },
+  {
+    image: respuestaImg,
+    alt: "Respuesta tributaria y estado del documento en Posmovi",
+    badge: "Estado tributario",
+    eyebrow: "Trazabilidad del DTE",
+    title: "Consulta respuestas y",
+    titleAccent: "estado de tus envíos",
+    text: "Mantiene visibilidad sobre cada envío para revisar aceptaciones, respuestas y control documental en tu operación díaria."
+  }
+];
+---
+
+<section class="relative isolate w-full overflow-hidden bg-black py-12 text-white sm:py-14 lg:py-16" id="software-dte-el-salvador" aria-labelledby="dte-el-salvador-title">
+  <div class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,#000_0%,#020617_48%,#000_100%)]"></div>
+  <div class="pointer-events-none absolute left-[6%] top-[48%] -z-10 h-[190px] w-[190px] -translate-y-1/2 rounded-full bg-cyan-400/10 blur-[85px] sm:h-[260px] sm:w-[260px]"></div>
+  <div class="pointer-events-none absolute right-[7%] top-[56%] -z-10 h-[210px] w-[210px] -translate-y-1/2 rounded-full bg-sky-500/10 blur-[90px] sm:h-[280px] sm:w-[280px]"></div>
+
+  <div class="container relative z-10 mx-auto w-full px-4 sm:px-6 md:px-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col items-start text-left lg:items-center lg:text-center">
+      <span class="inline-flex rounded-full border border-cyan-300/20 bg-cyan-300/8 px-4 py-2 text-[0.75rem] font-bold uppercase tracking-[0.14em] text-cyan-200">
+        Software DTE para El Salvador
+      </span>
+      <h2 id="dte-el-salvador-title" class="mt-4 max-w-5xl text-2xl font-extrabold leading-tight tracking-normal text-white drop-shadow-xl sm:text-3xl md:text-[2rem] lg:text-[2.35rem] xl:text-[2.65rem]">
+        <span class="animate-text" style="--base-delay: 100ms;">Facturación electrónica para </span>
+        <span class="dte-title-accent animate-block inline-block" style="--base-delay: 380ms;">DTE en El Salvador</span>
+      </h2>
+      <p class="mt-4 max-w-4xl text-sm leading-7 text-slate-300 sm:text-base">
+        Posmovi te ayuda a emitir documentos tributarios electrónicos, configurar tu operación fiscal y dar seguimiento a cada comprobante desde un flujo más claro para ventas y administración.
+      </p>
+      <p class="mt-3 max-w-4xl text-sm leading-7 text-slate-300 sm:text-base">
+        Esta página se enfoca exclusivamente en DTE para El Salvador. Para conocer la solución comercial disponible en otros países, revisa el <a href="/software-facturacion-electronica/" class="font-semibold text-white underline decoration-cyan-300/70 underline-offset-4 transition hover:text-cyan-200">software de facturación electrónica para negocios</a> de POSMOVI.
+      </p>
+
+    </div>
+  </div>
+
+  <div class="animate-block relative z-10 mt-9 w-full pb-2 sm:mt-12" data-manual-slider style="--base-delay: 350ms;">
+    <div class="overflow-hidden">
+      <ul
+        class="dte-slider-track no-scrollbar flex list-none gap-4 overflow-x-auto scroll-smooth snap-x snap-mandatory px-[calc(50vw-min(42vw,34rem))] py-2 sm:gap-6 md:px-[calc(50vw-min(40vw,38rem))] lg:px-[calc(50vw-min(38vw,43rem))]"
+        data-manual-slider-track
+        aria-label="Funciones del sistema DTE Posmovi para El Salvador"
+      >
+        {slides.map((slide, index) => (
+          <li
+            class="relative h-[62vh] min-h-[29rem] max-h-[44rem] w-[84vw] max-w-[62rem] shrink-0 snap-center overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl shadow-black/40 sm:min-h-[33rem]"
+            data-manual-slider-slide
+          >
+            <span class="dte-feature-badge">{slide.badge}</span>
+            <Picture
+              src={slide.image}
+              alt={slide.alt}
+              formats={["avif", "webp"]}
+              fallbackFormat="webp"
+              class="h-full w-full object-contain pointer-events-none"
+              loading={index === 0 ? "eager" : "lazy"}
+              fetchpriority={index === 0 ? "high" : "auto"}
+              widths={[480, 640, 828, 1080, 1280, 1440]}
+              sizes="(min-width: 1024px) 76vw, 84vw"
+              quality={74}
+            />
+
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 z-10 p-5 text-left sm:p-8 md:p-10">
+              <p class="mb-3 text-sm font-bold uppercase tracking-[0.16em] text-cyan-300 sm:text-base">{slide.eyebrow}</p>
+              <h3 class="text-xl font-bold leading-tight text-white sm:text-2xl">
+                {slide.title} <span class="dte-title-accent">{slide.titleAccent}</span>
+              </h3>
+              <p class="mt-3 max-w-3xl text-sm leading-6 text-slate-200 sm:text-base">{slide.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-6 flex items-center justify-center px-4 pb-1">
+      <ul class="flex h-12 list-none items-center justify-center gap-3 rounded-full bg-white/10 px-5 backdrop-blur-md" aria-label="Navegación de facturación DTE">
+        {slides.map((_, index) => (
+          <li>
+            <button
+              type="button"
+              class:list={[
+                "h-2 rounded-full transition-all duration-300",
+                index === 0 ? "w-6 bg-white" : "w-2 bg-white/45"
+              ]}
+              data-manual-slider-dot
+              aria-label={`Ver función DTE ${index + 1}`}
+              aria-current={index === 0 ? "true" : "false"}
+            ></button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  import { initManualScrollSliders } from "../../utils/manualSlider";
+
+  const initFacturacionElectronicaElSalvador = () => {
+    initRevealAnimations();
+    initManualScrollSliders();
+  };
+
+  document.addEventListener("astro:page-load", initFacturacionElectronicaElSalvador);
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initFacturacionElectronicaElSalvador, { once: true });
+  } else {
+    initFacturacionElectronicaElSalvador();
+  }
+</script>
+
+<style>
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .dte-slider-track {
+    scroll-snap-type: x mandatory;
+  }
+
+  .dte-title-accent {
+    background-image: linear-gradient(90deg, #38bdf8 0%, #818cf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 800;
+  }
+
+  .dte-feature-badge {
+    position: absolute;
+    left: 1rem;
+    top: 1rem;
+    z-index: 10;
+    overflow: hidden;
+    border-radius: 9999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: white;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  .dte-feature-badge::before {
+    content: "";
+    position: absolute;
+    inset: -120%;
+    z-index: -2;
+    background: conic-gradient(transparent 70%, #38bdf8 90%, #818cf8 100%);
+    animation: rotateDteBadge 3s linear infinite;
+  }
+
+  .dte-feature-badge::after {
+    content: "";
+    position: absolute;
+    inset: 1.5px;
+    z-index: -1;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(10px);
+  }
+
+  @keyframes rotateDteBadge {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dte-slider-track {
+      scroll-behavior: auto;
+    }
+
+    .dte-feature-badge::before {
+      animation: none;
+    }
+  }
+</style>
