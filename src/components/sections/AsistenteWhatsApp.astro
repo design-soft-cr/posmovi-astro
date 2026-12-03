@@ -1,0 +1,219 @@
+---
+const pasos = ["Se lo pides por WhatsApp", "La IA trabaja en POSMOVI", "Tu clienta lo recibe", "Recibes la confirmación"];
+---
+<dialog class="demo" aria-labelledby="demo-titulo" data-demo-dialog>
+  <div class="demo__interior">
+    <header class="demo__header">
+      <h2 id="demo-titulo">Así funciona la IA</h2>
+      <button type="button" class="demo__close" data-demo-close aria-label="Cerrar demostración">×</button>
+    </header>
+    <div class="demo__progress" aria-hidden="true">{pasos.map(() => <span><i></i></span>)}</div>
+    <div class="demo__layout">
+      <nav class="demo__nav" aria-label="Pasos de la demostración">
+        <ol>{pasos.map((paso, i) => <li><button type="button" data-demo-step={i} aria-current={i === 0 ? "step" : "false"}><span>{i + 1}</span>{paso}</button></li>)}</ol>
+      </nav>
+      <div class="demo__stage">
+        <p class="demo__step-title" data-demo-title>{pasos[0]}</p>
+        <div class="phone">
+          <div class="scene" data-scene="0">
+            <div class="chat-head"><span aria-hidden="true">‹</span><b class="avatar">P</b><div><strong>Agente POSMOVI</strong><small data-status>en línea</small></div><span class="head-icons" aria-hidden="true">◉ ⋮</span></div>
+            <div class="chat-body">
+              <p class="bubble out" data-at="1200">Hazle una cotización a Daniela Arias por 2 blusas y envíasela.<small>10:24 <b>✓✓</b></small></p>
+              <p class="bubble typing" data-from="1800" data-until="2800" aria-hidden="true"><i></i><i></i><i></i></p>
+              <p class="bubble in" data-at="2800">Encontré a Daniela Arias: 2 blusas, total 36.00. ¿La envío?<small>10:24</small></p>
+              <p class="bubble out" data-at="4500">Sí, envíala.<small>10:25 <b>✓✓</b></small></p>
+            </div>
+            <div class="composer"><span aria-hidden="true">☺</span><span data-composer aria-hidden="true"></span><span aria-hidden="true">⌁ ◉</span></div>
+          </div>
+          <div class="scene" data-scene="1" hidden>
+            <div class="pos-head"><strong>POSMOVI</strong><small>Nueva cotización</small></div>
+            <div class="pos-body"><p class="ai-label">✦ La IA está haciendo el trabajo</p><div class="pos-field" data-at="400"><small>Cliente</small><strong data-client>Daniela Arias</strong><span class="cursor" aria-hidden="true">↖</span></div><div class="pos-table"><div>Producto <span>Cant.　 Importe</span></div><div data-at="1800">Blusa <span><b data-quantity>1</b>　　 <b data-amount>18.00</b></span></div><div class="total">Total <span data-total>0.00</span></div></div><div class="pos-buttons"><span data-at="3400">Generar cotización</span><span data-at="4300">Enviar por WhatsApp</span></div><ul class="tasks"><li data-at="1200">✓ Cliente encontrado</li><li data-at="2500">✓ Productos agregados</li><li data-at="3800">✓ Cotización generada</li><li data-at="4800">✓ Enviada por WhatsApp</li></ul></div>
+          </div>
+          <div class="scene" data-scene="2" hidden>
+            <div class="chat-head"><span aria-hidden="true">‹</span><b class="avatar">N</b><div><strong>Tu negocio</strong><small>en línea</small></div><span class="head-icons" aria-hidden="true">◉ ⋮</span></div>
+            <div class="chat-body"><p class="bubble typing" data-from="200" data-until="1000" aria-hidden="true"><i></i><i></i><i></i></p><p class="bubble in" data-at="1000">Hola Daniela, te compartimos tu cotización.<small>10:26</small></p><div class="bubble in document" data-at="2000"><div class="paper"><strong>Cotización</strong><p>Daniela Arias</p><p>Blusa × 2 <span>36.00</span></p><p><b>Total</b> <span>36.00</span></p></div><div class="file"><b>PDF</b><span>Cotización_Daniela_Arias.pdf<small>PDF · 124 kB</small></span><span aria-label="Descarga">↓</span></div><small>10:26</small></div><p class="bubble out" data-at="3700">¡Recibida, gracias!<small>10:27 <b>✓✓</b></small></p></div><div class="composer"><span>☺</span><span>Escribe un mensaje</span><span>⌁ ◉</span></div>
+          </div>
+          <div class="scene" data-scene="3" hidden>
+            <div class="chat-head"><span aria-hidden="true">‹</span><b class="avatar">P</b><div><strong>Agente POSMOVI</strong><small data-status>en línea</small></div><span class="head-icons" aria-hidden="true">◉ ⋮</span></div>
+            <div class="chat-body"><p class="bubble typing" data-from="200" data-until="1200" aria-hidden="true"><i></i><i></i><i></i></p><p class="bubble in" data-at="1200">Listo ✅ Se envió la cotización a Daniela Arias por WhatsApp.<small>10:27</small></p><div class="bubble in document" data-at="2000"><div class="file"><b>PDF</b><span>Cotización_Daniela_Arias.pdf<small>PDF · 124 kB</small></span><span aria-label="Descarga">↓</span></div><small>10:27</small></div><p class="bubble out" data-at="3500">Excelente, gracias.<small>10:28 <b>✓✓</b></small></p></div><div class="composer"><span>☺</span><span>Escribe un mensaje</span><span>⌁ ◉</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="demo__end" data-demo-end hidden><button type="button" data-demo-replay>Ver de nuevo</button><a href="https://demo.posmovi.com/" target="_blank" rel="noreferrer" data-track-event="click_demo" data-track-category="conversion" data-track-location="demo_modal" data-track-label="Probar demo gratis" data-track-text="Probar demo gratis">Probar demo gratis</a></div>
+    <div class="demo__controls"><button type="button" data-demo-prev>Anterior</button><button type="button" data-demo-toggle>Pausar</button><button type="button" data-demo-next>Siguiente</button></div>
+    <p class="demo__note">Ejemplo ilustrativo; datos de muestra.</p>
+  </div>
+</dialog>
+<script>
+  const cleanups = new Map<HTMLDialogElement, () => void>();
+  function iniciarDemo() {
+    document.querySelectorAll<HTMLDialogElement>('[data-demo-dialog]').forEach((dialogo) => {
+      if (cleanups.has(dialogo)) return;
+      const controller = new AbortController();
+      const { signal } = controller;
+      const escenas = Array.from(dialogo.querySelectorAll<HTMLElement>('[data-scene]'));
+      const pasos = Array.from(dialogo.querySelectorAll<HTMLButtonElement>('[data-demo-step]'));
+      const barras = Array.from(dialogo.querySelectorAll<HTMLElement>('.demo__progress i'));
+      const titulo = dialogo.querySelector<HTMLElement>('[data-demo-title]');
+      const toggle = dialogo.querySelector<HTMLButtonElement>('[data-demo-toggle]');
+      const final = dialogo.querySelector<HTMLElement>('[data-demo-end]');
+      const anterior = dialogo.querySelector<HTMLButtonElement>('[data-demo-prev]');
+      const siguiente = dialogo.querySelector<HTMLButtonElement>('[data-demo-next]');
+      if (!titulo || !toggle || !final || !anterior || !siguiente || escenas.length !== 4) return;
+      const duraciones = [6000, 6000, 5200, 5000];
+      const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let actual = 0, tiempo = 0, ultimo = 0, cuadro = 0;
+      let reproduciendo = !reducido;
+      let disparador: HTMLElement | null = null;
+      let overflow = '';
+      const pintar = () => {
+        const escena = escenas[actual];
+        escenas.forEach((item, i) => { item.hidden = i !== actual; });
+        pasos.forEach((item, i) => item.setAttribute('aria-current', i === actual ? 'step' : 'false'));
+        titulo.textContent = pasos[actual].textContent?.trim().replace(/^\d+\s*/, '') || '';
+        barras.forEach((barra, i) => { barra.style.transform = `scaleX(${i < actual ? 1 : i > actual ? 0 : Math.min(tiempo / duraciones[actual], 1)})`; });
+        escena.querySelectorAll<HTMLElement>('[data-at], [data-from]').forEach((item) => {
+          const visible = item.dataset.at !== undefined ? tiempo >= Number(item.dataset.at) : tiempo >= Number(item.dataset.from) && tiempo < Number(item.dataset.until);
+          item.classList.toggle('visible', visible);
+          item.hidden = !visible;
+        });
+        // En pantallas bajas, baja hasta el último mensaje solo cuando aparece uno nuevo.
+        const cuerpo = escena.querySelector<HTMLElement>('.chat-body, .pos-body');
+        if (cuerpo) {
+          const mostrados = String(escena.querySelectorAll('.visible').length);
+          if (cuerpo.dataset.mostrados !== mostrados) { cuerpo.dataset.mostrados = mostrados; cuerpo.scrollTop = cuerpo.scrollHeight; }
+        }
+        escena.querySelectorAll<HTMLElement>('[data-status]').forEach((item) => { item.textContent = escena.querySelector('.typing.visible') ? 'escribiendo…' : 'en línea'; });
+        const compositor = escena.querySelector<HTMLElement>('[data-composer]');
+        if (compositor) compositor.textContent = tiempo < 1200 ? 'Hazle una cotización a Daniela Arias por 2 blusas y envíasela.'.slice(0, Math.floor(tiempo / 1200 * 62)) : 'Escribe un mensaje';
+        const cliente = escena.querySelector<HTMLElement>('[data-client]');
+        if (cliente) cliente.textContent = 'Daniela Arias'.slice(0, Math.max(0, Math.floor((tiempo - 400) / 70)));
+        const cantidad = escena.querySelector<HTMLElement>('[data-quantity]');
+        const importe = escena.querySelector<HTMLElement>('[data-amount]');
+        const total = escena.querySelector<HTMLElement>('[data-total]');
+        if (cantidad) cantidad.textContent = tiempo >= 2600 ? '2' : '1';
+        if (importe) importe.textContent = tiempo >= 2600 ? '36.00' : '18.00';
+        if (total) total.textContent = tiempo >= 2600 ? '36.00' : tiempo >= 1800 ? '18.00' : '0.00';
+        final.hidden = !(actual === 3 && tiempo >= duraciones[3]);
+        anterior.disabled = actual === 0;
+        siguiente.disabled = actual === 3;
+        toggle.textContent = reproduciendo ? 'Pausar' : 'Reproducir';
+        dialogo.classList.toggle('esta-pausado', !reproduciendo || document.hidden);
+      };
+      const cambiar = (indice: number) => { actual = Math.max(0, Math.min(3, indice)); tiempo = reducido ? duraciones[actual] : 0; ultimo = 0; pintar(); };
+      const avanzar = (ahora: number) => {
+        if (!dialogo.open) return;
+        if (reproduciendo && !document.hidden) {
+          if (ultimo) tiempo += ahora - ultimo;
+          if (tiempo >= duraciones[actual]) {
+            if (actual < 3) cambiar(actual + 1);
+            else { tiempo = duraciones[3]; reproduciendo = false; }
+          }
+          pintar();
+          ultimo = ahora;
+        } else ultimo = 0;
+        cuadro = requestAnimationFrame(avanzar);
+      };
+      const cerrar = () => { cancelAnimationFrame(cuadro); document.body.style.overflow = overflow; ultimo = 0; disparador?.focus(); };
+      document.querySelectorAll<HTMLElement>('[data-demo-open]').forEach((boton) => {
+        boton.hidden = false;
+        boton.addEventListener('click', () => { if (dialogo.open) return; disparador = boton; overflow = document.body.style.overflow; document.body.style.overflow = 'hidden'; reproduciendo = !reducido; cambiar(0); dialogo.showModal(); cuadro = requestAnimationFrame(avanzar); }, { signal });
+      });
+      dialogo.querySelector('[data-demo-close]')?.addEventListener('click', () => dialogo.close(), { signal });
+      dialogo.addEventListener('click', (evento) => { if (evento.target === dialogo) dialogo.close(); }, { signal });
+      dialogo.addEventListener('close', cerrar, { signal });
+      document.addEventListener('visibilitychange', () => { ultimo = 0; pintar(); }, { signal });
+      pasos.forEach((boton, i) => boton.addEventListener('click', () => cambiar(i), { signal }));
+      anterior.addEventListener('click', () => cambiar(actual - 1), { signal });
+      siguiente.addEventListener('click', () => cambiar(actual + 1), { signal });
+      toggle.addEventListener('click', () => { if (reducido) return; if (actual === 3 && tiempo >= duraciones[3]) return; reproduciendo = !reproduciendo; ultimo = 0; pintar(); }, { signal });
+      toggle.hidden = reducido;
+      dialogo.querySelector('[data-demo-replay]')?.addEventListener('click', () => { reproduciendo = !reducido; cambiar(0); }, { signal });
+      cleanups.set(dialogo, () => { if (dialogo.open) { dialogo.close(); cerrar(); } cancelAnimationFrame(cuadro); controller.abort(); });
+    });
+  }
+  document.addEventListener('astro:before-swap', () => { cleanups.forEach((limpiar) => limpiar()); cleanups.clear(); });
+  document.addEventListener('astro:page-load', iniciarDemo);
+  iniciarDemo();
+</script>
+<style>
+  .demo { --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: auto; padding: 0; border: 0; background: #f4f7f8; color: #172b35; overscroll-behavior: contain; }
+  .demo:not([open]) { display: none; }
+  .demo::backdrop { background: rgb(7 22 29 / .72); }
+  .demo__interior { box-sizing: border-box; display: flex; flex-direction: column; height: 100%; min-height: 0; padding: max(.5rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) max(.5rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)); }
+  .demo__header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex: none; }
+  .demo__header h2 { margin: 0; font-size: 1.125rem; font-weight: 700; }
+  .demo button, .demo__end a { min-height: 44px; cursor: pointer; touch-action: manipulation; }
+  .demo button:focus-visible, .demo a:focus-visible { outline: 3px solid #005ba6; outline-offset: 2px; }
+  .demo button:active, .demo__end a:active { opacity: .7; }
+  .demo button:disabled { opacity: .45; cursor: default; }
+  .demo__close { width: 44px; border: 0; border-radius: 50%; background: transparent; color: #172b35; font-size: 2rem; line-height: 1; }
+  .demo__progress { display: flex; flex: none; gap: 4px; margin: .25rem 0 .45rem; }
+  .demo__progress span { flex: 1; height: 4px; overflow: hidden; border-radius: 4px; background: #c6d2d6; }
+  .demo__progress i { display: block; height: 100%; background: #08765e; transform: scaleX(0); transform-origin: left; }
+  .demo__layout { display: flex; flex: 1; min-height: 0; }
+  .demo__nav { display: none; }
+  .demo__stage { display: flex; flex: 1; flex-direction: column; align-items: center; min-height: 0; }
+  .demo__step-title { align-self: stretch; flex: none; margin: 0 0 .4rem; font-size: .875rem; font-weight: 700; }
+  .phone { display: flex; flex: 1; width: 100%; max-width: 390px; min-height: 0; overflow: hidden; border: 5px solid #25343a; border-radius: 17px; box-shadow: 0 8px 24px #172b3524; background: #e9e3da; }
+  .scene { display: flex; flex: 1; flex-direction: column; min-width: 0; min-height: 0; }
+  .scene[hidden], .demo__end[hidden], .demo button[hidden] { display: none; }
+  .chat-head { display: flex; align-items: center; gap: .55rem; flex: none; min-height: 54px; padding: .35rem .6rem; background: #075e54; color: white; font-size: .85rem; }
+  .chat-head > span:first-child { font-size: 1.7rem; line-height: 1; }
+  .chat-head strong, .chat-head small { display: block; }
+  .chat-head small { font-size: .7rem; color: #e4f5ef; }
+  .avatar { display: grid; flex: none; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #d1eae0; color: #075e54; }
+  .head-icons { margin-left: auto; font-size: 1.1rem; }
+  .chat-body { display: flex; flex: 1; flex-direction: column; align-items: flex-start; justify-content: safe end; gap: .4rem; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: .65rem; background-color: #e9e3da; background-image: radial-gradient(#c9c0b4 1px, transparent 1px), radial-gradient(#d1c9bd 1px, transparent 1px); background-size: 28px 28px, 35px 35px; background-position: 0 0, 13px 15px; }
+  .bubble { position: relative; flex: none; max-width: 88%; margin: 0; padding: .45rem .6rem .3rem; border-radius: 8px; box-shadow: 0 1px 2px #0002; background: white; color: #172b35; font-size: .8rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .bubble::before { position: absolute; top: 0; left: -5px; width: 10px; height: 10px; background: inherit; content: ''; transform: skew(30deg); }
+  .bubble.out { align-self: flex-end; background: #d9fdd3; }
+  .bubble.out::before { right: -5px; left: auto; transform: skew(-30deg); }
+  .bubble > small { display: block; margin-top: .15rem; color: #52645f; font-size: .62rem; text-align: right; }
+  .bubble small b { color: #007da5; }
+  .typing { display: flex; gap: 4px; padding: .7rem; }
+  .typing i { width: 5px; height: 5px; border-radius: 50%; background: #718781; }
+  .composer { display: flex; align-items: center; gap: .5rem; flex: none; min-height: 38px; margin: .3rem; padding: .35rem .65rem; border-radius: 20px; background: white; color: #52645f; font-size: .75rem; }
+  .composer span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .document { width: 85%; }
+  .paper { padding: .5rem; border: 1px solid #d8e0df; border-radius: 4px; background: #f7faf9; font-size: .7rem; }
+  .paper p { margin: .25rem 0 0; }.paper p span { float: right; }
+  .file { display: flex; align-items: center; gap: .4rem; margin-top: .3rem; font-size: .68rem; }
+  .file > b { padding: .45rem .25rem; border-radius: 3px; background: #b92525; color: white; }
+  .file > span:nth-child(2) { flex: 1; min-width: 0; overflow-wrap: anywhere; }.file small { display: block; color: #52645f; }
+  .pos-head { display: flex; justify-content: space-between; padding: .8rem; background: #124b79; color: white; font-size: .8rem; }
+  .pos-body { flex: 1; min-height: 0; overflow-y: auto; padding: .75rem; background: #f8fafc; font-size: .75rem; }
+  .ai-label { margin: 0 0 .6rem; color: #075c4b; font-weight: 700; }
+  .pos-field { position: relative; padding: .45rem; border: 2px solid #1986bf; border-radius: 5px; background: white; }.pos-field small, .pos-field strong { display: block; min-height: 1em; }.pos-field small { color: #52645f; }.cursor { position: absolute; right: .5rem; bottom: -.6rem; color: #095b8d; font-size: 1.4rem; }
+  .pos-table { margin-top: .6rem; }.pos-table > div { display: flex; justify-content: space-between; padding: .4rem 0; border-bottom: 1px solid #dce5e9; }.total { font-weight: 700; }
+  .pos-buttons { display: flex; gap: .3rem; margin-top: .5rem; }.pos-buttons span { padding: .35rem; border-radius: 4px; background: #075e54; color: white; font-size: .65rem; }
+  .tasks { display: grid; gap: .25rem; margin: .6rem 0 0; padding: 0; color: #075c4b; list-style: none; }
+  [data-at][hidden], [data-from][hidden] { display: none; }
+  [data-at], [data-from] { opacity: 0; pointer-events: none; }
+  [data-at].visible, [data-from].visible { opacity: 1; }
+  .demo__controls, .demo__end { display: flex; justify-content: center; gap: .4rem; flex: none; margin-top: .4rem; }
+  .demo__controls button, .demo__end button, .demo__end a { display: inline-flex; align-items: center; justify-content: center; padding: .4rem .7rem; border: 1px solid #9aafb6; border-radius: 8px; background: white; color: #173b49; font-size: .8rem; font-weight: 600; text-decoration: none; }
+  .demo__end a { border-color: #075e54; background: #075e54; color: white; }
+  .demo__note { flex: none; margin: .2rem 0 0; color: #455b63; font-size: .7rem; text-align: center; }
+  @media (hover: hover) and (pointer: fine) { .demo button:hover:not(:disabled), .demo__end a:hover { filter: brightness(.92); } }
+  @media (min-width: 768px) {
+    .demo { width: min(960px, 94vw); height: min(720px, 92dvh); border-radius: 18px; }
+    .demo__interior { padding: 1.25rem 1.5rem; }
+    .demo__layout { gap: 2rem; }.demo__nav { display: block; flex: 1; align-self: center; }.demo__nav ol { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }.demo__nav button { display: flex; align-items: center; gap: .75rem; width: 100%; padding: .6rem; border: 0; border-radius: 9px; background: transparent; color: #314e59; text-align: left; }.demo__nav button[aria-current="step"] { background: #dceee8; color: #075e54; font-weight: 700; }.demo__nav button span { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: #075e54; color: white; }.demo__stage { flex: 1; }.demo__step-title { display: none; }
+  }
+  .esta-pausado .bubble { animation-play-state: paused; }
+  @media (prefers-reduced-motion: no-preference) {
+    .demo[open] { animation: entrada-movil 280ms var(--ease-out) both; }
+    .bubble.visible { animation: burbuja 220ms var(--ease-out) both; }
+    .typing.visible i { animation: punto 600ms var(--ease-in-out) infinite alternate; }
+    .typing.visible i:nth-child(2) { animation-delay: 150ms; }
+    .typing.visible i:nth-child(3) { animation-delay: 300ms; }.bubble.out.visible { animation-name: burbuja-salida; }
+    @media (min-width: 768px) { .demo[open] { animation-name: entrada-escritorio; } }
+  }
+  @keyframes punto { from { opacity: .3; transform: translateY(0); } to { opacity: 1; transform: translateY(-3px); } }
+  @keyframes entrada-movil { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes entrada-escritorio { from { opacity: 0; transform: scale(.96); } to { opacity: 1; transform: scale(1); } }
+  @keyframes burbuja { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes burbuja-salida { from { opacity: 0; transform: translateX(8px); } to { opacity: 1; transform: translateX(0); } }
+</style>
