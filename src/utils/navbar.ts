@@ -69,6 +69,7 @@ export const navbarItems: NavbarItem[] = [
           { label: "Jugueterías", href: "/software-para-jugueteria/", icon: "business-toy-store" },
           { label: "Mueblerías", href: "/software-pos-muebleria/", icon: "business-furniture-store" },
           { label: "Tiendas de Abarrotes", href: "/software-pos-tienda-abarrotes/", icon: "business-grocery-store" },
+          { label: "Panaderías", href: "/software-pos-panaderias/", icon: "business-grocery-store" },
           { label: "Zapateros y fabricantes de calzado", href: "/software-pos-zapaterias-y-fabricantes/", icon: "business-footwear" }
         ]
       },
