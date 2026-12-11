@@ -1,0 +1,22 @@
+---
+import { inventorySlides } from "../../data/modules/inventory";
+import { warehouseSlides } from "../../data/modules/warehouses";
+import { routeSlides } from "../../data/modules/routing";
+import Mosaic from "./Mosaic.astro";
+import "../../styles/home.css";
+interface Props { inventory: string; warehouses: string; routing: string; inventoryLink: { href: string; label: string }; warehousesLink: { href: string; label: string } }
+const { inventory, warehouses, routing, inventoryLink, warehousesLink } = Astro.props;
+const modules = [
+  { id: "inventario", headingId: "inventario-title", accent: "Inventario", intro: inventory, link: inventoryLink, views: inventorySlides, layout: "inventory" },
+  { id: "software-traslado-bodegas", headingId: "bodegas-title", accent: "Traslado de Bodegas", intro: warehouses, link: warehousesLink, views: warehouseSlides, layout: "warehouses" },
+  { id: "software-ruteo-entregas", headingId: "ruteo-title", accent: "Ruteo y Entregas", intro: routing, views: routeSlides, layout: "routing" }
+];
+---
+<div class="home-band home-band--gray home-control">
+  {modules.map((module) => <section class="home-container home-control-section" id={module.id} aria-labelledby={module.headingId}>
+    <h2 id={module.headingId} class="section-heading">Software de <span class="title-accent">{module.accent}</span></h2>
+    <p class="body-text home-intro">{module.intro}</p>
+    {module.link && <p class="home-detail"><a href={module.link.href} class="link-brand small-text">{module.link.label} <span aria-hidden="true">→</span></a></p>}
+    <div class="home-section-content"><Mosaic views={module.views} layout={module.layout} /></div>
+  </section>)}
+</div>

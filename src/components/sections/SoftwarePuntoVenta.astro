@@ -1,79 +1,14 @@
 ---
 import { Picture, Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import appStoreImg from "@images/download-on-the-apple-app-store.webp";
 import googlePlayImg from "@images/download-on-the-google-play-store.webp";
-import posAppImg from "@images/SoftwarePuntoVenta/SistemaPos-App.png";
-import posTabletImg from "@images/SoftwarePuntoVenta/SistemaPos-Tablet.png";
-import posWebImg from "@images/SoftwarePuntoVenta/SistemaPos.png";
-import posVideo from "@videos/SoftwarePuntoVenta/Posmovi-Facturacion.mp4";
+import { posSlides } from "../../data/modules/point-of-sale";
 import { adaptSlides, type SectionAdapt } from "../../utils/regionalCopy";
-
-type PosSlide = {
-  alt: string;
-  badge: string;
-  eyebrow: string;
-  title: string;
-  titleAccent: string;
-  text: string;
-  position: string;
-  showStores?: boolean;
-} & (
-  | { type: "image"; image: ImageMetadata }
-  | { type: "video"; video: string }
-);
 
 const googlePlayUrl = "https://play.google.com/store/apps/details?id=com.posmoviapprn&hl=es&gl=US";
 const appStoreUrl = "https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB";
 
-const posSlides: PosSlide[] = [
-  {
-    type: "image",
-    image: posAppImg,
-    alt: "App móvil Posmovi para vender y facturar desde el teléfono celular",
-    badge: "Punto de venta móvil",
-    eyebrow: "Aplicación móvil POS",
-    title: "Tu negocio",
-    titleAccent: "en tu bolsillo",
-    text: "Vende desde tu teléfono celular en pasillos, eventos o entregas, con información sincronizada en tiempo real.",
-    position: "object-center",
-    showStores: true
-  },
-  {
-    type: "image",
-    image: posTabletImg,
-    alt: "Software de punto de venta Posmovi adaptable para tablets",
-    badge: "Experiencia táctil",
-    eyebrow: "Punto de venta en tablets",
-    title: "Mostrador",
-    titleAccent: "lento y saturado?",
-    text: "Ahorra espacio y agiliza la atención con un sistema fluido, moderno y adaptable a pantallas táctiles.",
-    position: "object-center",
-    showStores: true
-  },
-  {
-    type: "image",
-    image: posWebImg,
-    alt: "Módulo principal del sistema POS Posmovi para control de ventas y facturación",
-    badge: "Módulo de punto de venta",
-    eyebrow: "Ventas de mostrador",
-    title: "Cobros rápidos y",
-    titleAccent: "facturación sin errores",
-    text: "Acelera tus ventas y gestiona tu negocio con seguridad, rapidez y respaldo automático en la nube.",
-    position: "object-center"
-  },
-  {
-    type: "video",
-    video: posVideo,
-    alt: "Video del proceso de facturación y venta en Posmovi",
-    badge: "Proceso de compra",
-    eyebrow: "Facturación en segundos",
-    title: "Completa ventas en",
-    titleAccent: "tiempo récord",
-    text: "Emite comprobantes en segundos, evita filas largas y mantiene tu operación siempre conectada.",
-    position: "object-center"
-  }
-];
+
 
 interface Props {
   adapt?: SectionAdapt;

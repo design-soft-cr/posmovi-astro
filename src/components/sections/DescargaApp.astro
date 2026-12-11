@@ -2,15 +2,13 @@
 import { Image, Picture } from "astro:assets";
 import appStoreImg from "@images/download-on-the-apple-app-store.webp";
 import googlePlayImg from "@images/download-on-the-google-play-store.webp";
-import appleSlideImg from "@images/DescargaApp/DescargaAppApple.png";
-import googleSlideImg from "@images/DescargaApp/DescargaAppGooglePlay.png";
-import webSlideImg from "@images/DescargaApp/LoginWebPM.png";
 import androidIcon from "@icons/android.svg?raw";
 import appleIcon from "@icons/apple.svg?raw";
 import chromeIcon from "@icons/chrome.svg?raw";
 import edgeIcon from "@icons/edge.svg?raw";
 import firefoxIcon from "@icons/firefox.svg?raw";
 import safariIcon from "@icons/safari.svg?raw";
+import { downloadSlides } from "../../data/modules/apps";
 import { adaptSlides, type SectionAdapt } from "../../utils/regionalCopy";
 
 const appStoreUrl = "https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB";
@@ -24,41 +22,6 @@ const browserItems = [
   { label: "Safari", icon: safariIcon }
 ];
 
-const downloadSlides = [
-  {
-    image: appleSlideImg,
-    alt: "Descarga de la app Posmovi en App Store",
-    badge: "App Store",
-    eyebrow: "Descarga para iPhone",
-    title: "Descarga Posmovi",
-    titleAccent: "en App Store",
-    text: "Instala la app de Posmovi en dispositivos Apple para vender, facturar y consultar tu negocio desde el celular.",
-    position: "object-center",
-    type: "apple"
-  },
-  {
-    image: googleSlideImg,
-    alt: "Descarga de la app Posmovi en Google Play",
-    badge: "Google Play",
-    eyebrow: "Descarga para Android",
-    title: "Lleva Posmovi",
-    titleAccent: "en Android",
-    text: "Usa la app móvil de Posmovi para gestionar ventas, clientes y operaciones desde cualquier lugar.",
-    position: "object-center",
-    type: "google"
-  },
-  {
-    image: webSlideImg,
-    alt: "Acceso web de Posmovi desde navegador",
-    badge: "Acceso Web",
-    eyebrow: "Compatible con navegadores",
-    title: "Accede desde",
-    titleAccent: "tu navegador",
-    text: "Posmovi funciona en Chrome, Edge, Firefox y Safari. Es compatible con todos los navegadores modernos, pero recomendamos Firefox.",
-    position: "object-center",
-    type: "web"
-  }
-];
 
 interface Props {
   adapt?: SectionAdapt;

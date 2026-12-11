@@ -1,0 +1,59 @@
+---
+import { accountingSlides } from "../../data/modules/accounting";
+import { rrhhSlides } from "../../data/modules/hr";
+import { marcadasSlides } from "../../data/modules/attendance";
+import FeatureTabs from "./FeatureTabs.astro";
+import "../../styles/home.css";
+interface Props { accounting: string; hr: string; attendance: string; accountingLink: { href: string; label: string }; hrLink: { href: string; label: string }; attendanceLink: { href: string; label: string } }
+const { accounting, hr, attendance, accountingLink, hrLink, attendanceLink } = Astro.props;
+const modules = [
+  { id: "software-contabilidad", headingId: "contabilidad-title", name: "Contabilidad", intro: accounting, link: accountingLink, views: accountingSlides, prefix: "home-accounting" },
+  { id: "software-rrhh", headingId: "rrhh-title", name: "Recursos Humanos", intro: hr, link: hrLink, views: rrhhSlides, prefix: "home-hr" },
+  { id: "software-marcadas", headingId: "marcadas-title", name: "Marcadas", intro: attendance, link: attendanceLink, views: marcadasSlides, prefix: "home-attendance" }
+];
+---
+<div class="home-band home-band--gray"><div class="home-container" data-admin-root>
+  <div class="home-admin-tabs" data-admin-list hidden>{modules.map((module, i) => <button type="button" id={`admin-tab-${i}`} data-admin-tab>{module.name}</button>)}</div>
+  {modules.map((module) => <section id={module.id} aria-labelledby={module.headingId} class="home-admin-panel" data-admin-panel>
+    <h2 id={module.headingId} class="section-heading">Software de <span class="title-accent">{module.name}</span></h2>
+    <p class="body-text home-intro">{module.intro}</p><p class="home-detail"><a href={module.link.href} class="link-brand small-text">{module.link.label} <span aria-hidden="true">→</span></a></p>
+    <div class="home-section-content"><FeatureTabs views={module.views.map((slide) => ({ ...slide, type: "image" as const }))} label={`Vistas del software de ${module.name} Posmovi`} idPrefix={module.prefix} /></div>
+  </section>)}
+</div></div>
+<script>
+  const cleanups = new WeakMap<Element, () => void>();
+  const init = () => document.querySelectorAll<HTMLElement>('[data-admin-root]').forEach((root) => {
+    if (cleanups.has(root)) return;
+    const list = root.querySelector<HTMLElement>('[data-admin-list]');
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-admin-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-admin-panel]'));
+    if (!list || !tabs.length || tabs.length !== panels.length) return;
+    const controller = new AbortController();
+    const select = (index: number, focus = false) => {
+      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; panels[i].hidden = i !== index; });
+      if (focus) tabs[index].focus();
+    };
+    const fromHash = () => { const index = panels.findIndex((panel) => `#${panel.id}` === location.hash); if (index >= 0) { select(index); requestAnimationFrame(() => panels[index].scrollIntoView({ block: 'start' })); } };
+    list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Módulos administrativos');
+    tabs.forEach((tab, i) => {
+      tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', panels[i].id);
+      panels[i].setAttribute('role', 'tabpanel'); panels[i].setAttribute('aria-labelledby', `${panels[i].getAttribute('aria-labelledby')} ${tab.id}`);
+      tab.addEventListener('click', () => select(i), { signal: controller.signal });
+      tab.addEventListener('keydown', (event) => {
+        let next = i;
+        if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') next = 0;
+        else if (event.key === 'End') next = tabs.length - 1;
+        else return;
+        event.preventDefault(); select(next, true);
+      }, { signal: controller.signal });
+    });
+    select(0); fromHash(); list.hidden = false;
+    window.addEventListener('hashchange', fromHash, { signal: controller.signal });
+    cleanups.set(root, () => { controller.abort(); cleanups.delete(root); });
+  });
+  document.addEventListener('astro:before-swap', () => document.querySelectorAll('[data-admin-root]').forEach((root) => cleanups.get(root)?.()));
+  document.addEventListener('astro:page-load', init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+</script>
