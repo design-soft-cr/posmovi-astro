@@ -1,0 +1,56 @@
+---
+import { Picture } from "astro:assets";
+import appStoreImg from "@images/download-on-the-apple-app-store.webp";
+import googlePlayImg from "@images/download-on-the-google-play-store.webp";
+import { posSlides } from "../../data/modules/point-of-sale";
+import SplitShowcase from "./SplitShowcase.astro";
+import "../../styles/home.css";
+interface Props { intro?: string; detailLink?: { href: string; label: string } }
+const { intro, detailLink } = Astro.props;
+---
+<section class="home-band" id="software-punto-venta" aria-labelledby="software-pos-title">
+  <div class="home-container"><SplitShowcase>
+    <div slot="heading">
+      <h2 id="software-pos-title" class="section-heading"><span class="animate-text" style="--base-delay: 100ms;">Software de </span><span class="title-accent animate-block inline-block" style="--base-delay: 380ms;">Punto de Venta</span></h2>
+      {intro && <p class="animate-block body-text home-intro" style="--base-delay: 420ms;">{intro}</p>}
+      {detailLink && <p class="home-detail"><a href={detailLink.href} class="link-brand small-text">{detailLink.label} <span aria-hidden="true">→</span></a></p>}
+    </div>
+    {posSlides.map((slide) => <figure class="home-feature animate-block">
+      <div class="home-media">{slide.type === 'video' ? <video data-src={slide.video} loop muted playsinline preload="none" aria-label={slide.alt} class="js-home-pos-video"></video> : <Picture src={slide.image} alt={slide.alt} class={slide.position} formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080]} sizes="(min-width: 1024px) 28vw, 92vw" quality={74} />}</div>
+      <figcaption class="home-feature-copy"><span class="home-badge">{slide.badge}</span><p class="home-eyebrow">{slide.eyebrow}</p><h3 class="card-heading">{slide.title} <span>{slide.titleAccent}</span></h3><p class="body-text">{slide.text}</p>
+      {slide.showStores && <div class="home-stores"><a href="https://play.google.com/store/apps/details?id=com.posmoviapprn&hl=es&gl=US" target="_blank" rel="noopener noreferrer"><Picture src={googlePlayImg} alt="Descargar Posmovi en Google Play" formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[120, 160, 200, 240]} sizes="(min-width: 640px) 10rem, 8rem" quality={88} /></a><a href="https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB" target="_blank" rel="noopener noreferrer"><Picture src={appStoreImg} alt="Descargar Posmovi en App Store" formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[120, 160, 200, 240]} sizes="(min-width: 640px) 10rem, 8rem" quality={88} /></a></div>}</figcaption>
+    </figure>)}
+  </SplitShowcase></div>
+</section>
+<script>
+  import { initRevealAnimations } from "../../utils/animations";
+  const cleanups = new WeakMap<HTMLVideoElement, () => void>();
+  const init = () => {
+    initRevealAnimations();
+    document.querySelectorAll<HTMLVideoElement>('.js-home-pos-video').forEach((video) => {
+      if (cleanups.has(video)) return;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          if (video.dataset.src && !video.getAttribute('src')) { video.src = video.dataset.src; video.load(); }
+          if (!reduced.matches && video.dataset.userPaused !== '1') video.play().catch(() => {});
+        } else video.pause();
+      }), { threshold: 0.35 });
+      const change = () => { video.controls = reduced.matches; if (reduced.matches) video.pause(); };
+      const button = document.createElement('button');
+      button.type = 'button'; button.className = 'home-video-toggle'; button.textContent = 'Pausar'; button.setAttribute('aria-label', 'Pausar video');
+      button.addEventListener('click', () => {
+        const pause = video.dataset.userPaused !== '1';
+        video.dataset.userPaused = pause ? '1' : '0';
+        button.textContent = pause ? 'Reproducir' : 'Pausar'; button.setAttribute('aria-label', pause ? 'Reproducir video' : 'Pausar video');
+        if (pause) video.pause(); else video.play().catch(() => {});
+      });
+      video.parentElement?.appendChild(button);
+      change(); reduced.addEventListener('change', change); observer.observe(video);
+      cleanups.set(video, () => { observer.disconnect(); reduced.removeEventListener('change', change); video.pause(); button.remove(); cleanups.delete(video); });
+    });
+  };
+  document.addEventListener('astro:before-swap', () => document.querySelectorAll<HTMLVideoElement>('.js-home-pos-video').forEach((video) => cleanups.get(video)?.()));
+  document.addEventListener('astro:page-load', init);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+</script>

@@ -3,7 +3,7 @@
 // Precios y alcance por plan: deben coincidir con PricingPlans.astro y PricingComparison.astro.
 export const homeMeta = {
   lang: "es-CR",
-  title: "POSMOVI: Software POS y Facturación en Costa Rica",
+  title: "Software POS y Facturación en Costa Rica",
   description:
     "Software POS en Costa Rica con factura electrónica 4.4, inventario, caja y POS móvil. Planes desde $45 USD al mes. Prueba la demo de POSMOVI.",
   reviewedDate: "2026-12-03"

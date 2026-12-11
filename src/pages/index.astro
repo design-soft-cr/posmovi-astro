@@ -1,21 +1,18 @@
 ---
-import Bodegas from "@components/sections/Bodegas.astro";
-import CRM from "@components/sections/CRM.astro";
-import Contabilidad from "@components/sections/Contabilidad.astro";
-import DashboardGeneral from "@components/sections/DashboardGeneral.astro";
-import DescargaApp from "@components/sections/DescargaApp.astro";
-import FacturacionElectronica from "@components/sections/FacturacionElectronica.astro";
-import GestionarNegocio from "@components/sections/GestionarNegocio.astro";
+import HomeInvoicing from "@components/home/HomeInvoicing.astro";
+import HomeBusinessTypes from "@components/home/HomeBusinessTypes.astro";
 import Hero from "@components/sections/Hero.astro";
 import HomeFaq from "@components/sections/HomeFaq.astro";
-import Inventario from "@components/sections/Inventario.astro";
-import Marcadas from "@components/sections/Marcadas.astro";
 import OfferBanner from "@components/sections/OfferBanner.astro";
-import RRHH from "@components/sections/RRHH.astro";
-import RuteoEntregas from "@components/sections/RuteoEntregas.astro";
-import Reportes from "@components/sections/Reportes.astro";
-import SoftwarePuntoVenta from "@components/sections/SoftwarePuntoVenta.astro";
-import TiendaLinea from "@components/sections/TiendaLinea.astro";
+import HomePointOfSale from "@components/home/HomePointOfSale.astro";
+import HomeOnlineStore from "@components/home/HomeOnlineStore.astro";
+import HomeControl from "@components/home/HomeControl.astro";
+import HomeCRM from "@components/home/HomeCRM.astro";
+import HomeAdmin from "@components/home/HomeAdmin.astro";
+import HomeReports from "@components/home/HomeReports.astro";
+import HomeApps from "@components/home/HomeApps.astro";
+import HomeDashboard from "@components/home/HomeDashboard.astro";
+import "../styles/home.css";
 import MainLayout from "@layouts/MainLayout.astro";
 import { homeMeta, homeModuleIntros as intros, homePlans } from "../data/home-cr";
 import { homeFaqItems } from "../data/home-faq";
@@ -79,6 +76,7 @@ const homeFaqSchema = {
   theme="light"
   lang={homeMeta.lang}
   title={homeMeta.title}
+  appendSiteName={false}
   description={homeMeta.description}
   modifiedTime={homeMeta.reviewedDate}
   keywords="software para negocios Costa Rica, sistema POS Costa Rica, POS móvil, factura electrónica 4.4, facturación electrónica Costa Rica, control de inventario, control de caja"
@@ -87,21 +85,17 @@ const homeFaqSchema = {
 >
   <OfferBanner />
   <Hero />
-  <GestionarNegocio tone="sky-muted" />
-  <SoftwarePuntoVenta tone="surface" intro={intros.pointOfSale} detailLink={{ href: "/sistema-pos-para-negocios/", label: "Conocer el sistema POS" }} />
-  <Inventario tone="sky-light" intro={intros.inventory} detailLink={{ href: "/control-de-inventario/", label: "Ver el control de inventario" }} />
-  <TiendaLinea tone="gray" intro={intros.onlineStore} detailLink={{ href: "/tienda-en-linea/", label: "Ver la tienda en línea" }} />
-  <CRM tone="sky" intro={intros.crm} />
-  <Contabilidad tone="surface" intro={intros.accounting} detailLink={{ href: "/contabilidad/", label: "Conocer el módulo contable" }} />
-  <RRHH tone="ice" intro={intros.hr} detailLink={{ href: "/rrhh/", label: "Ver el software de recursos humanos" }} />
-  <Marcadas tone="sky-light" intro={intros.attendance} detailLink={{ href: "/control-asistencia/", label: "Conocer el control de asistencia" }} />
-  <DescargaApp tone="sky-strong" intro={intros.apps} />
-  <Bodegas tone="surface" intro={intros.warehouses} detailLink={{ href: "/control-de-inventario/", label: "Ver el inventario entre bodegas" }} />
-  <FacturacionElectronica tone="sky-muted" intro={intros.invoicing} emissionText={intros.invoicingSlide} detailLink={{ href: "/software-facturacion-electronica/", label: "Ver el software de facturación electrónica" }} />
-  <RuteoEntregas tone="gray" intro={intros.routing} />
-  <Reportes tone="sky" intro={intros.reports} detailLink={{ href: "/reportes-y-utilidades/", label: "Ver reportes y utilidades" }} />
-  <DashboardGeneral tone="dark" description={intros.dashboard} pricingLink />
-  <HomeFaq tone="sky-light" />
+  <HomeBusinessTypes />
+  <HomePointOfSale intro={intros.pointOfSale} detailLink={{ href: "/sistema-pos-para-negocios/", label: "Conocer el sistema POS" }} />
+  <HomeInvoicing intro={intros.invoicing} emissionText={intros.invoicingSlide} detailLink={{ href: "/software-facturacion-electronica/", label: "Ver el software de facturación electrónica" }} />
+  <HomeOnlineStore intro={intros.onlineStore} detailLink={{ href: "/tienda-en-linea/", label: "Ver la tienda en línea" }} />
+  <HomeControl inventory={intros.inventory} warehouses={intros.warehouses} routing={intros.routing} inventoryLink={{ href: "/control-de-inventario/", label: "Ver el control de inventario" }} warehousesLink={{ href: "/control-de-inventario/", label: "Ver el inventario entre bodegas" }} />
+  <HomeCRM intro={intros.crm} />
+  <HomeAdmin accounting={intros.accounting} hr={intros.hr} attendance={intros.attendance} accountingLink={{ href: "/contabilidad/", label: "Conocer el módulo contable" }} hrLink={{ href: "/rrhh/", label: "Ver el software de recursos humanos" }} attendanceLink={{ href: "/control-asistencia/", label: "Conocer el control de asistencia" }} />
+  <HomeReports intro={intros.reports} detailLink={{ href: "/reportes-y-utilidades/", label: "Ver reportes y utilidades" }} />
+  <HomeApps intro={intros.apps} />
+  <HomeDashboard description={intros.dashboard} />
+  <div class="home-faq-split"><HomeFaq tone="surface" /></div>
 </MainLayout>
 
 <!-- Hecho con Astro y desarrollado por Giancarlo Arias -->

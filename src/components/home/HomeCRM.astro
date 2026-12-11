@@ -1,0 +1,12 @@
+---
+import { crmSlides } from "../../data/modules/crm";
+import Mosaic from "./Mosaic.astro";
+import "../../styles/home.css";
+interface Props { intro: string }
+const { intro } = Astro.props;
+---
+<section class="home-band" id="crm" aria-labelledby="crm-title"><div class="home-container">
+  <h2 id="crm-title" class="section-heading">Software <span class="title-accent">CRM</span></h2>
+  <p class="body-text home-intro">{intro}</p>
+  <div class="home-section-content"><Mosaic views={crmSlides} layout="crm" /></div>
+</div></section>

@@ -1,0 +1,16 @@
+---
+import { Picture } from "astro:assets";
+import dashboardImg from "@images/Dashboard-Posmovi-Devices.webp";
+import whatsappIcon from "@icons/whatsapp.svg?raw";
+import "../../styles/home.css";
+interface Props { description: string }
+const { description } = Astro.props;
+const whatsappUrl = `https://wa.me/50670243401?text=${encodeURIComponent("Hola, vengo del sitio web de Posmovi y quiero contactar a ventas.")}`;
+---
+<section class="home-band" id="dashboard-general" aria-labelledby="dashboard-general-title"><div class="home-container"><div class="home-dashboard">
+  <div><p class="home-dashboard-eyebrow">Dashboard Gerencial</p><h2 id="dashboard-general-title" class="section-heading">Dashboard General de tu <span class="title-accent">Negocio</span></h2><p class="lead-text home-intro">{description}</p>
+    <div class="home-dashboard-actions"><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary"><span class="home-app-icon" set:html={whatsappIcon}></span>Contactar a Ventas</a>
+      <a href="/precios/" class="button-secondary" data-track-event="click_pricing" data-track-category="conversion" data-track-location="home_dashboard" data-track-label="Ver precios" data-track-text="Ver precios"><svg class="home-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.25" fill="currentColor"></circle></svg>Ver precios</a></div>
+    <ul class="home-dashboard-features"><li>Reportes automatizados</li><li>Ventas en vivo</li><li>Multi-sucursal</li></ul>
+  </div><div class="home-dashboard-media"><Picture src={dashboardImg} alt="Dashboard general Posmovi en varios dispositivos" formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080]} sizes="(min-width: 1024px) 42vw, 88vw" quality={78} /></div>
+</div></div></section>
