@@ -1,0 +1,32 @@
+---
+import { Picture } from "astro:assets";
+import inventarioImg from "@images/Inventario/Inventario-web.png";
+import tiendaImg from "@images/TiendaLinea/TiendaLinea.png";
+---
+
+<section class="overflow-hidden bg-black px-4 py-16 text-white sm:px-6 lg:py-24" aria-labelledby="funciones-panaderia-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="grid items-center gap-10 lg:grid-cols-2">
+      <div>
+        <p class="text-sm font-bold uppercase tracking-[.18em] text-cyan-300">Productos bajo control</p>
+        <h2 id="funciones-panaderia-title" class="mt-4 text-3xl font-black leading-tight sm:text-4xl">Inventario para tu panadería</h2>
+        <p class="mt-5 text-lg leading-8 text-slate-300">Consulta las existencias y los movimientos de cada producto. Cada venta registrada descuenta existencias del inventario.</p>
+        <ul class="mt-6 space-y-3 text-slate-200">
+          <li>• Consulta de productos y existencias.</li>
+          <li>• Registro de entradas y salidas.</li>
+          <li>• Consulta de movimientos por producto.</li>
+        </ul>
+      </div>
+      <Picture src={inventarioImg} alt="Pantalla de inventario de POSMOVI para consultar existencias" formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 828, 1080, 1440]} sizes="(min-width:1024px) 50vw, 100vw" quality={78} loading="lazy" class="w-full rounded-3xl border border-white/10 shadow-2xl shadow-black/40" />
+    </div>
+
+    <div class="mt-20 grid items-center gap-10 lg:grid-cols-2">
+      <Picture src={tiendaImg} alt="Pantalla de tienda en línea de POSMOVI" formats={["avif", "webp"]} fallbackFormat="webp" widths={[640, 828, 1080, 1440]} sizes="(min-width:1024px) 50vw, 100vw" quality={78} loading="lazy" class="w-full rounded-3xl border border-white/10 bg-white p-3 shadow-2xl shadow-black/40 lg:order-1" />
+      <div class="lg:order-2">
+        <p class="text-sm font-bold uppercase tracking-[.18em] text-cyan-300">Más canales de venta</p>
+        <h2 class="mt-4 text-3xl font-black leading-tight sm:text-4xl">Una tienda en línea para tu negocio</h2>
+        <p class="mt-5 text-lg leading-8 text-slate-300">Complementa las ventas de tu panadería con la tienda en línea, que forma parte del ecosistema de POSMOVI.</p>
+      </div>
+    </div>
+  </div>
+</section>

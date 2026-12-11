@@ -1,0 +1,37 @@
+---
+import Hero from "@components/panaderias/Hero.astro";
+import Operacion from "@components/panaderias/Operacion.astro";
+import Funciones from "@components/panaderias/Funciones.astro";
+import Cierre from "@components/panaderias/Cierre.astro";
+import MainLayout from "@layouts/MainLayout.astro";
+
+const pageUrl = "https://posmovi.com/software-pos-panaderias/";
+const description = "Software POS para panaderías con cobros, inventario, caja, facturación electrónica, reportes y tienda en línea en POSMOVI.";
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "POSMOVI para Panaderías",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Software POS para panaderías",
+  operatingSystem: "Web, iOS, Android",
+  url: pageUrl,
+  description,
+  provider: { "@type": "Organization", name: "POSMOVI", url: "https://posmovi.com/" }
+};
+---
+
+<MainLayout
+  title="Software POS para Panaderías | POSMOVI"
+  description={description}
+  keywords="software POS para panaderías, sistema POS para panaderías, punto de venta para panaderías, inventario para panaderías, facturación electrónica para panaderías"
+  canonical="/software-pos-panaderias/"
+  ogImage="/og/posmovi-software-para-negocios.webp"
+  ogImageAlt="Software POS de POSMOVI para panaderías"
+  breadcrumbs={[{ name: "Inicio", item: "/" }, { name: "Software POS para Panaderías", item: "/software-pos-panaderias/" }]}
+  structuredData={softwareSchema}
+>
+  <Hero />
+  <Operacion />
+  <Funciones />
+  <Cierre />
+</MainLayout>

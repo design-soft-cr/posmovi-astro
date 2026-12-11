@@ -1,0 +1,22 @@
+<section class="bg-black px-4 py-16 text-white sm:px-6 lg:py-24" aria-labelledby="operacion-panaderia-title">
+  <div class="mx-auto max-w-6xl">
+    <div class="max-w-3xl">
+      <p class="text-sm font-bold uppercase tracking-[.18em] text-cyan-300">Una operación más ordenada</p>
+      <h2 id="operacion-panaderia-title" class="mt-4 text-3xl font-black leading-tight sm:text-4xl">Un punto de venta para panaderías que conecta cada cobro con el negocio</h2>
+      <p class="mt-5 text-lg leading-8 text-slate-300">POSMOVI es un <a href="/" class="text-cyan-300 underline decoration-cyan-300/50 underline-offset-4 hover:text-cyan-200">sistema POS en Costa Rica</a> que permite registrar ventas, controlar la caja y consultar información para administrar la panadería.</p>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+      {[
+        ["Cobros", "Registra ventas en el mostrador, desde una tablet o un celular."],
+        ["Caja", "Consulta cobros y cierres con medios de pago como efectivo, tarjeta o SINPE Móvil."],
+        ["Facturación electrónica", "Emite comprobantes electrónicos con la versión 4.4 de Costa Rica."],
+        ["Reportes", "Consulta reportes de ventas y productos desde la plataforma."]
+      ].map(([title, text]) => (
+        <article class="rounded-2xl border border-white/10 bg-white/[.045] p-6">
+          <h3 class="text-lg font-black text-white">{title}</h3>
+          <p class="mt-3 text-sm leading-6 text-slate-300">{text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

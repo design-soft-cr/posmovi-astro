@@ -50,6 +50,7 @@ Para Panamá, México, Colombia y Perú los precios publicados son en USD (Bási
 - [Sistema POS para supermercados](https://posmovi.com/sistema-pos-supermercados/)
 - [Sistema POS para tiendas de ropa](https://posmovi.com/sistema-pos-tienda-ropa/)
 - [Software POS para barberías](https://posmovi.com/software-pos-barberias/)
+- [Software POS para panaderías](https://posmovi.com/software-pos-panaderias/)
 - [Software POS para ferreterías](https://posmovi.com/software-pos-ferreterias/)
 - [Software POS para farmacias](https://posmovi.com/software-pos-farmacias/)
 - [Software POS para tiendas de tecnología](https://posmovi.com/software-pos-tiendas-tecnologia/)
