@@ -12,7 +12,7 @@ imageAlt: "Control de inventario y movimientos de productos en POSMOVI"
 featured: true
 ---
 
-Hacer un inventario no es solamente contar productos. Es registrar cuánto tienes, dónde está cada unidad, cuánto cuesta y por qué cambia. Con esa información puedes evitar faltantes, compras innecesarias y diferencias entre la bodega y el registro.
+Hacer un inventario no es solamente contar productos. Es registrar cuánto tienes, dónde está cada unidad, cuánto cuesta y por qué cambia. Con esa información puedes evitar faltantes, compras innecesarias y diferencias entre la bodega y el registro. Un [sistema POS](/) puede apoyar el control del inventario.
 
 ## ¿Qué es un inventario y por qué debes mantenerlo actualizado?
 

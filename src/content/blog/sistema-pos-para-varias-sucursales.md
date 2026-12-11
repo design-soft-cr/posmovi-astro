@@ -13,7 +13,7 @@ imageAlt: "Traslado de productos entre sucursales en POSMOVI"
 featured: true
 ---
 
-Un sistema POS para varias sucursales permite operar cada local de forma independiente y, al mismo tiempo, consultar ventas, inventario, cajas y usuarios desde una administración central.
+Un [sistema POS para varias sucursales](/) permite operar cada local de forma independiente y, al mismo tiempo, consultar ventas, inventario, cajas y usuarios desde una administración central.
 
 El objetivo no es mezclar toda la información. Es conservar el detalle por ubicación y obtener una visión consolidada para tomar decisiones.
 

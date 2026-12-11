@@ -13,7 +13,7 @@ imageAlt: "POSMOVI en computadora, celular y tablet para negocios en Costa Rica"
 featured: true
 ---
 
-**Respuesta corta:** Alegra es una plataforma multipaís reconocida por su ecosistema contable y un POS orientado a operar desde el navegador. POSMOVI integra punto de venta con herramientas operativas para negocios de Costa Rica y Latinoamérica, incluyendo configuraciones por actividad, contabilidad, CRM, Recursos Humanos, control de asistencia, ruteo y aplicación móvil.
+**Respuesta corta:** Alegra es una plataforma multipaís reconocida por su ecosistema contable y un POS orientado a operar desde el navegador. [POSMOVI](/) integra punto de venta con herramientas operativas para negocios de Costa Rica y Latinoamérica, incluyendo configuraciones por actividad, contabilidad, CRM, Recursos Humanos, control de asistencia, ruteo y aplicación móvil.
 
 Ambas alternativas pueden resolver ventas, inventario y facturación electrónica. La diferencia está en qué procesos quieres administrar alrededor del POS.
 

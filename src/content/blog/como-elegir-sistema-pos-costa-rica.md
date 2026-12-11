@@ -13,7 +13,7 @@ imageAlt: "POSMOVI en computadora, tablet y celular para administrar un negocio"
 featured: true
 ---
 
-Elegir un sistema POS en Costa Rica no consiste únicamente en encontrar una pantalla para cobrar. La decisión correcta debe conectar ventas, facturación electrónica, inventario, caja y reportes sin complicar el trabajo diario.
+Elegir un [sistema POS en Costa Rica](/) no consiste únicamente en encontrar una pantalla para cobrar. La decisión correcta debe conectar ventas, facturación electrónica, inventario, caja y reportes sin complicar el trabajo diario.
 
 **Respuesta corta:** primero define cómo vende tu negocio, cuántas cajas y sucursales utiliza y qué información necesita controlar. Después comprueba que el sistema cumpla con la facturación electrónica aplicable, funcione con tus equipos, mantenga el inventario actualizado y ofrezca soporte durante la implementación.
 

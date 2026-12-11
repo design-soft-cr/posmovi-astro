@@ -12,7 +12,7 @@ imageAlt: "Sistema POS de POSMOVI configurado en distintos dispositivos"
 featured: true
 ---
 
-Implementar un sistema POS es ordenar la operación antes de empezar a cobrar con una herramienta nueva. Una buena puesta en marcha conecta productos, inventario, caja, facturación y usuarios; una implementación apresurada solo traslada los errores anteriores a otra plataforma.
+Implementar un [sistema POS](/) es ordenar la operación antes de empezar a cobrar con una herramienta nueva. Una buena puesta en marcha conecta productos, inventario, caja, facturación y usuarios; una implementación apresurada solo traslada los errores anteriores a otra plataforma.
 
 ## 1. Documenta el flujo de venta
 
