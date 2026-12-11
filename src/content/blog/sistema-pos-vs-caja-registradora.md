@@ -13,7 +13,7 @@ imageAlt: "Sistema POS de POSMOVI en un punto de venta"
 featured: true
 ---
 
-Una caja registradora y un sistema POS permiten registrar ventas, pero no resuelven el mismo problema. La caja ayuda a cobrar; un sistema POS conecta ese cobro con inventario, clientes, facturación electrónica, caja y reportes. La elección depende de la complejidad de tu operación y de cuánto control necesitas tener cada día.
+Una caja registradora y un [sistema POS](/) permiten registrar ventas, pero no resuelven el mismo problema. La caja ayuda a cobrar; un sistema POS conecta ese cobro con inventario, clientes, facturación electrónica, caja y reportes. La elección depende de la complejidad de tu operación y de cuánto control necesitas tener cada día.
 
 ## ¿Qué es una caja registradora?
 

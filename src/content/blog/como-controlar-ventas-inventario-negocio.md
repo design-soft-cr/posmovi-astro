@@ -15,7 +15,7 @@ featured: true
 
 Cuando las ventas se registran en un sistema, el inventario en Excel y la caja en papel, cada cierre requiere comparar datos que deberían estar conectados desde el inicio. El resultado suele ser el mismo: productos agotados sin aviso, diferencias de caja, compras innecesarias y reportes que no reflejan la realidad del negocio.
 
-Un sistema de ventas e inventario permite registrar la operación diaria en un solo lugar. Así, cada venta actualiza existencias, registra el pago, genera el comprobante cuando corresponde y alimenta los reportes para tomar decisiones con datos actuales.
+Un [sistema de ventas e inventario](/) permite registrar la operación diaria en un solo lugar. Así, cada venta actualiza existencias, registra el pago, genera el comprobante cuando corresponde y alimenta los reportes para tomar decisiones con datos actuales.
 
 ## ¿Por qué ventas e inventario deben estar conectados?
 

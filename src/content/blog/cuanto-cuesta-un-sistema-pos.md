@@ -13,7 +13,7 @@ imageAlt: "Sistema POS de POSMOVI para ventas, inventario y facturación electr�
 featured: true
 ---
 
-Un sistema POS con facturación electrónica puede variar según la cantidad de usuarios, sucursales y módulos que necesite el negocio. POSMOVI ofrece planes desde **USD 45 al mes** y esta guía muestra su **equivalente aproximado en colones**, actualizado con el tipo de cambio diario disponible.
+Un [sistema POS con facturación electrónica](/) puede variar según la cantidad de usuarios, sucursales y módulos que necesite el negocio. POSMOVI ofrece planes desde **USD 45 al mes** y esta guía muestra su **equivalente aproximado en colones**, actualizado con el tipo de cambio diario disponible.
 
 Antes de comparar precios, revisa qué incluye un [sistema de punto de venta para negocios](/sistema-pos-para-negocios/) y cuáles funciones necesita realmente tu operación.
 
