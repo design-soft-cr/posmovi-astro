@@ -31,6 +31,7 @@ export const co: RegionHome = {
     sales: "Del producto en el mostrador al cierre de caja: ventas, clientes, pagos e inventario quedan conectados. Emite la factura electrónica ante la DIAN en el mismo flujo.",
     routing: "Organiza direcciones, pedidos y domicilios de tu equipo fuera del local. El ruteo está disponible desde el plan Premium.",
     reports: "Consulta ventas, cierres de caja, cartera por cobrar, utilidad y rotación. La cantidad de reportes depende del plan.",
+    dashboardText: "Consulta ventas, inventario, caja y equipo de tu negocio en Colombia desde un solo panel accesible.",
     dashboard: "Revisa en un panel las ventas, la rotación y el desempeño del equipo, desde el computador o el celular."
   },
   terms: {

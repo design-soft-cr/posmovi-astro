@@ -11,6 +11,8 @@ export const downloadSlides = [
     title: "Descarga Posmovi",
     titleAccent: "en App Store",
     text: "Instala la app de Posmovi en dispositivos Apple para vender, facturar y consultar tu negocio desde el celular.",
+    homeTitle: "App POSMOVI para iPhone",
+    homeText: "Instala POSMOVI en dispositivos Apple para vender, facturar y consultar tu negocio desde el celular.",
     position: "object-center",
     type: "apple"
   },
@@ -22,6 +24,8 @@ export const downloadSlides = [
     title: "Lleva Posmovi",
     titleAccent: "en Android",
     text: "Usa la app móvil de Posmovi para gestionar ventas, clientes y operaciones desde cualquier lugar.",
+    homeTitle: "App POSMOVI para Android",
+    homeText: "Usa POSMOVI en Android para gestionar ventas, clientes y operaciones desde tu dispositivo móvil.",
     position: "object-center",
     type: "google"
   },
@@ -33,6 +37,8 @@ export const downloadSlides = [
     title: "Accede desde",
     titleAccent: "tu navegador",
     text: "Posmovi funciona en Chrome, Edge, Firefox y Safari. Es compatible con todos los navegadores modernos, pero recomendamos Firefox.",
+    homeTitle: "Acceso web a POSMOVI",
+    homeText: "Accede a POSMOVI desde Chrome, Edge, Firefox o Safari para gestionar tu negocio en el navegador.",
     position: "object-center",
     type: "web"
   }

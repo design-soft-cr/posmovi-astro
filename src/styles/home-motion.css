@@ -1,0 +1,19 @@
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-band .link-brand > span[aria-hidden="true"] {
+    display: inline-block;
+    transition: transform .3s cubic-bezier(.23, 1, .32, 1);
+  }
+  .home-band .link-brand:hover > span[aria-hidden="true"] { transform: translateX(.25rem); }
+  .home-dashboard-actions a {
+    transition: transform .3s cubic-bezier(.23, 1, .32, 1);
+  }
+  .home-dashboard-actions a:hover { transform: translateY(-2px); }
+}
+
+/* El Dashboard tiene su propio sistema; el foco nunca debe quedar oculto. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js:not(.reveal-off) #dashboard-general [data-split] { visibility: visible; }
+  html.js:not(.reveal-off) #dashboard-general [data-reveal] { opacity: 1; transform: none; }
+  html.js:not(.reveal-off) [data-reveal]:focus-within { opacity: 1 !important; transform: none !important; }
+  html.js:not(.reveal-off) .home-store-row:focus-within .home-feature-copy > * { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+}

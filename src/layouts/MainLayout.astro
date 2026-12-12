@@ -6,6 +6,7 @@ import { salesPhone, socialProfiles, supportEmail } from "../utils/siteLinks";
 import Footer from "@components/layout/Footer.astro";
 import { findHomeRegion, findPathRegion, findLocalizedPage, indexedPages, pageAlternates, homeAlternates, homeRegions } from "../data/homeRegions.mjs";
 import whatsappIcon from "@icons/whatsapp.svg?raw";
+import { detectCountry } from "../utils/countryDetect";
 
 interface Props {
   title?: string;
@@ -30,6 +31,21 @@ interface Props {
 }
 
 const currentUrl = Astro.url;
+// La función no depende de variables externas y se comparte con countryMemory.
+const countryRedirectScript = `(()=>{
+  if(location.pathname!=="/"||navigator.webdriver||/bot|crawler|spider|crawling|slurp|bingpreview|facebookexternalhit|headless|google|lighthouse|inspection|storebot|googleother/i.test(navigator.userAgent))return;
+  let stopped=false;
+  for(const name of ["localStorage","sessionStorage"]){try{const s=window[name];if(s.getItem("posmovi-country-choice")!==null||s.getItem("posmovi-country-detected")!==null)stopped=true}catch{}}
+  if(stopped)return;
+  let zone="";try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone}catch{}
+  const country=(${detectCountry.toString()})(zone,navigator.languages||[navigator.language]);
+  for(const name of ["localStorage","sessionStorage"]){try{window[name].setItem("posmovi-country-detected","1")}catch{}}
+  if(country){
+    try{sessionStorage.setItem("posmovi-referrer",document.referrer)}catch{}
+    window.__posmoviRedirecting=true;
+    location.replace("/"+country+"/"+location.search+location.hash);
+  }
+})();`;
 const site = Astro.site ?? new URL(currentUrl.origin);
 const hasSite = Boolean(Astro.site);
 const siteName = "POSMOVI";
@@ -150,7 +166,7 @@ const siteStructuredData = [
     telephone: salesPhone,
     email: supportEmail,
     sameAs: socialProfiles.map((profile) => profile.href),
-    areaServed: [...homeRegions.map((region) => region.name), "El Salvador"].map((name) => ({ "@type": "Country", name })),
+    areaServed: homeRegions.map((region) => region.name).map((name) => ({ "@type": "Country", name })),
     contactPoint: ["sales", "customer support"].map((contactType) => ({
       "@type": "ContactPoint",
       contactType,
@@ -196,9 +212,11 @@ const siteStructuredData = [
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js");if(!window.__posmoviSwapJsListener){window.__posmoviSwapJsListener=true;document.addEventListener("astro:after-swap",()=>document.documentElement.classList.add("js"))}setTimeout(()=>{if(!document.documentElement.classList.contains("reveal-ready"))document.documentElement.classList.add("reveal-off")},4000);</script>
+    {currentUrl.pathname === "/" && <script is:inline set:html={countryRedirectScript} />}
     {googleTagId && (
       <>
-        <script async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`}></script>
+        <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`}></script>
         <script is:inline define:vars={{ googleTagId }}>
           window.dataLayer = window.dataLayer || [];
           function gtag() {
@@ -206,7 +224,12 @@ const siteStructuredData = [
           }
           window.gtag = window.gtag || gtag;
           window.gtag("js", new Date());
-          window.gtag("config", googleTagId);
+          if (!window.__posmoviRedirecting) {
+            let referrer = null;
+            try { referrer = sessionStorage.getItem("posmovi-referrer"); sessionStorage.removeItem("posmovi-referrer"); } catch {}
+            if (referrer !== null) window.gtag("config", googleTagId, { page_referrer: referrer });
+            else window.gtag("config", googleTagId);
+          }
 
           let hasTrackedInitialPage = false;
           document.addEventListener("astro:page-load", () => {
@@ -215,6 +238,7 @@ const siteStructuredData = [
               return;
             }
 
+            if (window.__posmoviRedirecting) return;
             window.gtag("config", googleTagId, {
               page_title: document.title,
               page_path: `${window.location.pathname}${window.location.search}`,
@@ -233,10 +257,10 @@ const siteStructuredData = [
           if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
           n.queue=[];t=b.createElement(e);t.async=!0;
           t.src=v;s=b.getElementsByTagName(e)[0];
-          s.parentNode.insertBefore(t,s)}(window, document,'script',
+          s.parentNode.insertBefore(t,s)}(/** @type {Window & typeof globalThis & { _fbq?: typeof window.fbq }} */ (window), document,'script',
           'https://connect.facebook.net/en_US/fbevents.js');
           window.fbq('init', metaPixelId);
-          window.fbq('track', 'PageView');
+          if (!window.__posmoviRedirecting) window.fbq('track', 'PageView');
 
           let hasTrackedInitialMetaPageView = false;
           document.addEventListener("astro:page-load", () => {
@@ -245,7 +269,7 @@ const siteStructuredData = [
               return;
             }
 
-            window.fbq('track', 'PageView');
+            if (!window.__posmoviRedirecting) window.fbq('track', 'PageView');
           });
         </script>
         <noscript>
@@ -306,7 +330,7 @@ const siteStructuredData = [
     <meta name="twitter:image:alt" content={normalizedOgImageAlt} />
 
     {siteStructuredData.map((schema) => (
-      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
 
     <ClientRouter />

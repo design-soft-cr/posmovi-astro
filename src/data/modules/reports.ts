@@ -16,6 +16,8 @@ export const reportSlides = [
     title: "Visión financiera",
     titleAccent: "en tiempo real",
     text: "Consulta ingresos, egresos e indicadores clave para entender la salud financiera de tu negocio desde un panel claro y actualizado.",
+    homeTitle: "Reporte financiero",
+    homeText: "Consulta ingresos, egresos e indicadores financieros en un panel actualizado para entender el estado del negocio.",
     position: "object-top"
   },
   {
@@ -26,6 +28,8 @@ export const reportSlides = [
     title: "Analiza el crecimiento de",
     titleAccent: "tus ventas",
     text: "Visualiza tendencias, resultados y comportamiento comercial con gráficos fáciles de interpretar para tomar mejores decisiones.",
+    homeTitle: "Reporte de ventas",
+    homeText: "Visualiza tendencias y resultados comerciales en gráficos para analizar las ventas y tomar decisiones.",
     position: "object-top"
   },
   {
@@ -36,6 +40,8 @@ export const reportSlides = [
     title: "Cuadre perfecto",
     titleAccent: "al final del día",
     text: "Controla efectivo, tarjetas y transferencias para validar cierres de caja sin errores, faltantes ni dudas operativas.",
+    homeTitle: "Reporte de cierre de caja",
+    homeText: "Consulta efectivo, tarjetas y transferencias para validar los cierres de caja y detectar diferencias operativas.",
     position: "object-top"
   },
   {
@@ -46,6 +52,8 @@ export const reportSlides = [
     title: "Control total de",
     titleAccent: "saldos y morosidad",
     text: "Consulta clientes morosos, saldos actuales, montos facturados y abonos para mantener tus cuentas por cobrar bajo control.",
+    homeTitle: "Estado de cuenta de clientes",
+    homeText: "Consulta saldos, morosidad, montos facturados y abonos para dar seguimiento a las cuentas por cobrar.",
     position: "object-top"
   },
   {
@@ -56,6 +64,8 @@ export const reportSlides = [
     title: "Historial detallado",
     titleAccent: "de transacciones",
     text: "Revisa cada factura emitida, filtra por fechas o clientes y conserva un historial comercial listo para auditoría o seguimiento.",
+    homeTitle: "Reporte de ventas detalladas",
+    homeText: "Revisa facturas y filtra por fecha o cliente para mantener un historial comercial útil para auditoría.",
     position: "object-top"
   },
   {
@@ -66,6 +76,8 @@ export const reportSlides = [
     title: "Conoce tu",
     titleAccent: "margen de ganancia",
     text: "Analiza la rentabilidad real comparando costo, precio de venta y utilidad para mejorar compras, precios y promociones.",
+    homeTitle: "Reporte de utilidad",
+    homeText: "Compara costo, precio de venta y utilidad para analizar el margen de ganancia y ajustar decisiones comerciales.",
     position: "object-top"
   },
   {
@@ -76,6 +88,8 @@ export const reportSlides = [
     title: "Descubre qué productos",
     titleAccent: "venden más",
     text: "Identifica productos estrella, artículos de baja rotación y oportunidades para optimizar inventario y abastecimiento.",
+    homeTitle: "Reporte de productos",
+    homeText: "Identifica productos más vendidos y artículos de baja rotación para optimizar inventario y abastecimiento.",
     position: "object-top"
   },
   {
@@ -86,6 +100,8 @@ export const reportSlides = [
     title: "Supervisa cierres",
     titleAccent: "desde la nube",
     text: "Accede al historial de cierres por sucursal, turno y periodo para asegurar trazabilidad completa del dinero.",
+    homeTitle: "Dashboard de cierres de caja",
+    homeText: "Consulta cierres por sucursal, turno y periodo para dar seguimiento al historial de caja.",
     position: "object-top"
   }
 ];

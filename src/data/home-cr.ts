@@ -37,7 +37,7 @@ export const homeModuleIntros = {
   reports:
     "Revisa ventas, cierres de caja, cuentas por cobrar, utilidad y rotación de productos. La cantidad de reportes disponibles aumenta según el plan.",
   dashboard:
-    "Consulta en un mismo panel las ventas, la rotación de productos y el rendimiento del equipo para decidir con la información de tu negocio, desde la web o el celular."
+    "Consulta en tu dashboard las ventas, la rotación de productos y el rendimiento del equipo."
 };
 
 export const homePlans = [

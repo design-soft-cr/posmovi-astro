@@ -15,6 +15,8 @@ export const rrhhSlides = [
     title: "Control total de tu",
     titleAccent: "equipo de trabajo",
     text: "Administra expedientes, permisos, vacaciones y el rendimiento de tus empleados desde un panel centralizado y fácil de usar.",
+    homeTitle: "Gestión de personal",
+    homeText: "Administra expedientes, permisos, vacaciones y rendimiento de empleados desde un panel de recursos humanos centralizado.",
     position: "object-top"
   },
   {
@@ -25,6 +27,7 @@ export const rrhhSlides = [
     title: "Automatiza el",
     titleAccent: "pago de nóminas",
     text: "Calcula salarios, horas extras, deducciones y comisiones sin errores, ahorrando horas de trabajo administrativo cada mes.",
+    homeTitle: "Cálculo de planillas",
     position: "object-top"
   },
   {
@@ -35,6 +38,8 @@ export const rrhhSlides = [
     title: "Historial y",
     titleAccent: "reportes exactos",
     text: "Genera reportes detallados de todos los pagos realizados a tus empleados y mantén un historial transparente para tu contabilidad.",
+    homeTitle: "Reportes de planilla",
+    homeText: "Genera reportes de pagos a empleados para mantener un historial de planilla disponible para contabilidad.",
     position: "object-top"
   },
   {
@@ -45,6 +50,8 @@ export const rrhhSlides = [
     title: "Monitorea faltas y",
     titleAccent: "llegadas tardías",
     text: "Visualiza rápidamente el registro de asistencia, permisos y ausencias de cada empleado para tomar decisiones de forma oportuna.",
+    homeTitle: "Reporte de ausencias",
+    homeText: "Consulta asistencia, permisos, faltas y llegadas tardías de cada empleado para tomar decisiones oportunas.",
     position: "object-top"
   },
   {
@@ -55,6 +62,7 @@ export const rrhhSlides = [
     title: "Cálculo exacto de",
     titleAccent: "liquidaciones",
     text: "Genera el cálculo de cesantía, vacaciones, aguinaldo y preaviso automáticamente cumpliendo con la ley laboral.",
+    homeTitle: "Liquidaciones laborales",
     position: "object-top"
   },
   {
@@ -65,6 +73,8 @@ export const rrhhSlides = [
     title: "Administra préstamos y",
     titleAccent: "adelantos",
     text: "Lleva el control de los préstamos otorgados a tu personal y programa deducciones automáticas en su próxima planilla.",
+    homeTitle: "Préstamos y adelantos",
+    homeText: "Controla préstamos al personal y programa deducciones automáticas en la próxima planilla de pago.",
     position: "object-top"
   },
   {
@@ -75,6 +85,8 @@ export const rrhhSlides = [
     title: "Gestión de",
     titleAccent: "marcadas en web",
     text: "Supervisa los registros de entradas y salidas de todo tu personal de forma centralizada y accesible desde cualquier navegador.",
+    homeTitle: "Marcadas en web",
+    homeText: "Supervisa entradas y salidas del personal desde un navegador para centralizar el control de horarios.",
     position: "object-top"
   }
 ];

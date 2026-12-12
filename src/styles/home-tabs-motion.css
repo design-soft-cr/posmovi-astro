@@ -1,0 +1,27 @@
+/* El contenido permanece en flujo hasta que las pestañas se inicializan. */
+.home-tabs[data-ready] .home-tabs-panels { gap: 0; }
+.home-tabs[data-ready] .home-feature { grid-area: 1 / 1; min-width: 0; }
+.home-tabs[data-ready] .home-feature[aria-hidden="true"] { visibility: hidden; pointer-events: none; }
+.home-tabs .home-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 1.5rem;
+  isolation: isolate;
+  background: linear-gradient(135deg, #e4edf5, #cddde9);
+}
+.home-tabs .home-media picture { position: absolute; inset: 0; display: block; }
+.home-tabs .home-feature .home-media img,
+.home-tabs .home-feature .home-media video { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
+.home-tabs .home-feature .home-media .object-top { object-position: top; }
+.home-tabs .home-feature-copy {
+  position: relative;
+  gap: .7rem;
+  margin-top: 1rem;
+  padding: clamp(1.4rem, 3vw, 2rem);
+  border: 1px solid #dce5ec;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 12px 36px rgb(13 40 64 / 8%);
+}
+.home-tabs .home-feature-step { color: #526b7d; font-size: .8rem; font-weight: 700; }
+.home-tabs .home-feature-copy h3, .home-tabs .home-feature-copy .body-text { margin: 0; }
+.home-tabs .home-video-toggle[hidden] { display: none; }

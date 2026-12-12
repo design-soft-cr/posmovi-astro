@@ -1,22 +1,39 @@
 ---
+import { adaptHomeSlides } from "../../utils/regionalCopy";
 import { inventorySlides } from "../../data/modules/inventory";
 import { warehouseSlides } from "../../data/modules/warehouses";
 import { routeSlides } from "../../data/modules/routing";
 import Mosaic from "./Mosaic.astro";
+import WarehouseStory from "./WarehouseStory.astro";
+import RouteFlow from "./RouteFlow.astro";
 import "../../styles/home.css";
-interface Props { inventory: string; warehouses: string; routing: string; inventoryLink: { href: string; label: string }; warehousesLink: { href: string; label: string } }
-const { inventory, warehouses, routing, inventoryLink, warehousesLink } = Astro.props;
-const modules = [
-  { id: "inventario", headingId: "inventario-title", accent: "Inventario", intro: inventory, link: inventoryLink, views: inventorySlides, layout: "inventory" },
-  { id: "software-traslado-bodegas", headingId: "bodegas-title", accent: "Traslado de Bodegas", intro: warehouses, link: warehousesLink, views: warehouseSlides, layout: "warehouses" },
-  { id: "software-ruteo-entregas", headingId: "ruteo-title", accent: "Ruteo y Entregas", intro: routing, views: routeSlides, layout: "routing" }
-];
+interface Props { adapt?: (text: string) => string; warehouseAdapt?: (text: string) => string; warehouseHeading?: string; inventory: string; warehouses: string; routing: string; inventoryLink: { href: string; label: string }; warehousesLink: { href: string; label: string } }
+const { inventory, warehouses, routing, inventoryLink, warehousesLink, adapt = (text: string) => text, warehouseAdapt = adapt, warehouseHeading = "Traslado de Bodegas" } = Astro.props;
 ---
-<div class="home-band home-band--gray home-control">
-  {modules.map((module) => <section class="home-container home-control-section" id={module.id} aria-labelledby={module.headingId}>
-    <h2 id={module.headingId} class="section-heading">Software de <span class="title-accent">{module.accent}</span></h2>
-    <p class="body-text home-intro">{module.intro}</p>
-    {module.link && <p class="home-detail"><a href={module.link.href} class="link-brand small-text">{module.link.label} <span aria-hidden="true">→</span></a></p>}
-    <div class="home-section-content"><Mosaic views={module.views} layout={module.layout} /></div>
-  </section>)}
+<div class="home-band home-control">
+  <section class="home-control-section" id="inventario" aria-labelledby="inventario-title">
+    <div class="home-container">
+    <h2 id="inventario-title" class="section-heading" data-split>Software de <span class="title-accent">Inventario</span></h2>
+    <p class="body-text home-intro" data-reveal>{inventory}</p>
+    <p class="home-detail" data-reveal><a href={inventoryLink.href} class="link-brand small-text">{inventoryLink.label} <span aria-hidden="true">→</span></a></p>
+    <div class="home-section-content"><Mosaic views={adaptHomeSlides(inventorySlides, adapt)} layout="inventory" /></div>
+    </div>
+  </section>
+  <section class="home-control-section" id="software-traslado-bodegas" aria-labelledby="bodegas-title">
+    <div class="home-container">
+    <div data-warehouse-pin>
+      <h2 id="bodegas-title" class="section-heading" data-split>Software de <span class="title-accent">{warehouseHeading}</span></h2>
+      <p class="body-text home-intro" data-reveal>{warehouses}</p>
+      <p class="home-detail" data-reveal><a href={warehousesLink.href} class="link-brand small-text">{warehousesLink.label} <span aria-hidden="true">→</span></a></p>
+      <div class="home-section-content"><WarehouseStory views={adaptHomeSlides(warehouseSlides, warehouseAdapt)} /></div>
+    </div>
+    </div>
+  </section>
+  <section class="home-control-section" id="software-ruteo-entregas" aria-labelledby="ruteo-title">
+    <div class="home-container">
+    <h2 id="ruteo-title" class="section-heading" data-split>Software de <span class="title-accent">Ruteo y Entregas</span></h2>
+    <p class="body-text home-intro" data-reveal>{routing}</p>
+    <div class="home-section-content"><RouteFlow views={adaptHomeSlides(routeSlides, adapt)} /></div>
+    </div>
+  </section>
 </div>

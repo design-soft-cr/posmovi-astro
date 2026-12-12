@@ -1,37 +1,62 @@
 ---
+import { adaptHomeSlides, type SectionAdapt } from "../../utils/regionalCopy";
 import { accountingSlides } from "../../data/modules/accounting";
 import { rrhhSlides } from "../../data/modules/hr";
 import { marcadasSlides } from "../../data/modules/attendance";
 import FeatureTabs from "./FeatureTabs.astro";
+import AccountingShowcase from "./AccountingShowcase.astro";
 import "../../styles/home.css";
-interface Props { accounting: string; hr: string; attendance: string; accountingLink: { href: string; label: string }; hrLink: { href: string; label: string }; attendanceLink: { href: string; label: string } }
-const { accounting, hr, attendance, accountingLink, hrLink, attendanceLink } = Astro.props;
+import "../../styles/home-tabs.css";
+interface Props { adapt?: (text: string) => string; hrAdapt?: (text: string) => string; attendanceAdapt?: (text: string) => string; hrOverrides?: SectionAdapt["slides"]; attendanceHeading?: string; accounting: string; hr: string; attendance: string; accountingLink: { href: string; label: string }; hrLink: { href: string; label: string }; attendanceLink: { href: string; label: string } }
+const { accounting, hr, attendance, accountingLink, hrLink, attendanceLink, adapt = (text: string) => text, hrAdapt = adapt, attendanceAdapt = adapt, hrOverrides, attendanceHeading = "Marcadas" } = Astro.props;
+const hrViews = adaptHomeSlides(rrhhSlides, hrAdapt).map((slide, index) => {
+  const override = hrOverrides?.[index];
+  return override ? { ...slide, ...override, ...(override.text ? { homeText: override.text } : {}), ...(override.title ? { homeTitle: `${override.title} ${override.titleAccent ?? ""}`.trim() } : {}) } : slide;
+});
 const modules = [
-  { id: "software-contabilidad", headingId: "contabilidad-title", name: "Contabilidad", intro: accounting, link: accountingLink, views: accountingSlides, prefix: "home-accounting" },
-  { id: "software-rrhh", headingId: "rrhh-title", name: "Recursos Humanos", intro: hr, link: hrLink, views: rrhhSlides, prefix: "home-hr" },
-  { id: "software-marcadas", headingId: "marcadas-title", name: "Marcadas", intro: attendance, link: attendanceLink, views: marcadasSlides, prefix: "home-attendance" }
+  { id: "software-contabilidad", headingId: "contabilidad-title", name: "Contabilidad", intro: accounting, link: accountingLink, views: adaptHomeSlides(accountingSlides, adapt), prefix: "home-accounting" },
+  { id: "software-rrhh", headingId: "rrhh-title", name: "Recursos Humanos", intro: hr, link: hrLink, views: hrViews, prefix: "home-hr" },
+  { id: "software-marcadas", headingId: "marcadas-title", name: attendanceHeading, intro: attendance, link: attendanceLink, views: adaptHomeSlides(marcadasSlides, attendanceAdapt), prefix: "home-attendance" }
 ];
 ---
 <div class="home-band home-band--gray"><div class="home-container" data-admin-root>
-  <div class="home-admin-tabs" data-admin-list hidden>{modules.map((module, i) => <button type="button" id={`admin-tab-${i}`} data-admin-tab>{module.name}</button>)}</div>
+  <div class="home-admin-tabs" data-admin-list hidden><span class="home-admin-tabs-thumb" data-admin-thumb aria-hidden="true"></span>{modules.map((module, i) => <button type="button" id={`admin-tab-${i}`} data-admin-tab>{module.name}</button>)}</div>
   {modules.map((module) => <section id={module.id} aria-labelledby={module.headingId} class="home-admin-panel" data-admin-panel>
-    <h2 id={module.headingId} class="section-heading">Software de <span class="title-accent">{module.name}</span></h2>
+    <h2 id={module.headingId} class="section-heading" data-split>Software de <span class="title-accent">{module.name}</span></h2>
     <p class="body-text home-intro">{module.intro}</p><p class="home-detail"><a href={module.link.href} class="link-brand small-text">{module.link.label} <span aria-hidden="true">→</span></a></p>
-    <div class="home-section-content"><FeatureTabs views={module.views.map((slide) => ({ ...slide, type: "image" as const }))} label={`Vistas del software de ${module.name} Posmovi`} idPrefix={module.prefix} /></div>
+    <div class="home-section-content">{module.id === "software-contabilidad" ? <AccountingShowcase adapt={adapt} /> : <FeatureTabs views={module.views.map((slide) => ({ ...slide, type: "image" as const }))} label={`Vistas del software de ${module.name} Posmovi`} idPrefix={module.prefix} />}</div>
   </section>)}
 </div></div>
 <script>
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+  import { createTabsMotion } from "../../utils/tabsMotion";
   const cleanups = new WeakMap<Element, () => void>();
   const init = () => document.querySelectorAll<HTMLElement>('[data-admin-root]').forEach((root) => {
     if (cleanups.has(root)) return;
     const list = root.querySelector<HTMLElement>('[data-admin-list]');
+    const thumb = root.querySelector<HTMLElement>('[data-admin-thumb]');
     const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-admin-tab]'));
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-admin-panel]'));
-    if (!list || !tabs.length || tabs.length !== panels.length) return;
+    if (!list || !thumb || !tabs.length || tabs.length !== panels.length) return;
     const controller = new AbortController();
+    const motion = createTabsMotion();
+    let active = -1;
+    let initialized = false;
+    const positionThumb = () => {
+      const tab = tabs[active];
+      if (!tab || !tab.offsetWidth) return;
+      thumb.style.width = `${tab.offsetWidth}px`;
+      thumb.style.transform = `translateX(${tab.offsetLeft}px)`;
+    };
     const select = (index: number, focus = false) => {
+      const changed = active >= 0 && active !== index;
+      active = index;
       tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === index)); tab.tabIndex = i === index ? 0 : -1; panels[i].hidden = i !== index; });
+      if (initialized) positionThumb();
+      if (changed) root.dispatchEvent(new CustomEvent('admin:change'));
+      if (initialized && changed) motion.play(panels[index]);
       if (focus) tabs[index].focus();
+      requestAnimationFrame(() => ScrollTrigger.refresh());
     };
     const fromHash = () => { const index = panels.findIndex((panel) => `#${panel.id}` === location.hash); if (index >= 0) { select(index); requestAnimationFrame(() => panels[index].scrollIntoView({ block: 'start' })); } };
     list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', 'Módulos administrativos');
@@ -49,9 +74,14 @@ const modules = [
         event.preventDefault(); select(next, true);
       }, { signal: controller.signal });
     });
-    select(0); fromHash(); list.hidden = false;
+    select(0); fromHash(); list.hidden = false; positionThumb(); initialized = true;
+    const frame = requestAnimationFrame(() => { list.dataset.thumbReady = ''; });
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(positionThumb);
+    resizeObserver?.observe(list);
+    tabs.forEach((tab) => resizeObserver?.observe(tab));
+    window.addEventListener('resize', positionThumb, { signal: controller.signal });
     window.addEventListener('hashchange', fromHash, { signal: controller.signal });
-    cleanups.set(root, () => { controller.abort(); cleanups.delete(root); });
+    cleanups.set(root, () => { controller.abort(); resizeObserver?.disconnect(); cancelAnimationFrame(frame); delete list.dataset.thumbReady; motion.dispose(); cleanups.delete(root); });
   });
   document.addEventListener('astro:before-swap', () => document.querySelectorAll('[data-admin-root]').forEach((root) => cleanups.get(root)?.()));
   document.addEventListener('astro:page-load', init);

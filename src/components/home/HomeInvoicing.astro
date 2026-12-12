@@ -1,20 +1,16 @@
 ---
+import { adaptHomeSlides } from "../../utils/regionalCopy";
 import { invoiceSlides } from "../../data/modules/invoicing";
 import FeatureTabs from "./FeatureTabs.astro";
 import "../../styles/home.css";
-interface Props { intro?: string; detailLink?: { href: string; label: string }; emissionText?: string }
-const { intro, detailLink, emissionText } = Astro.props;
-const views = invoiceSlides.map((slide, index) => index === 0 && emissionText ? { ...slide, text: emissionText } : slide);
+interface Props { overrideHomeText?: boolean; adapt?: (text: string) => string; intro?: string; detailLink?: { href: string; label: string }; emissionText?: string }
+const { intro, detailLink, emissionText, overrideHomeText = false, adapt = (text: string) => text } = Astro.props;
+const views = adaptHomeSlides(invoiceSlides, adapt).map((slide, index) => index === 0 && emissionText ? { ...slide, text: emissionText, ...(overrideHomeText ? { homeText: emissionText } : {}) } : slide);
 ---
 <section class="home-band home-band--gray" id="software-facturacion-electronica" aria-labelledby="facturacion-electronica-title">
-  <div class="home-container"><h2 id="facturacion-electronica-title" class="section-heading"><span class="animate-text" style="--base-delay: 100ms;">Software de</span>{" "}<span class="title-accent animate-block inline-block" style="--base-delay: 380ms;">Facturación Electrónica</span></h2>
-    {intro && <p class="animate-block body-text home-intro" style="--base-delay: 420ms;">{intro}</p>}
+  <div class="home-container"><h2 id="facturacion-electronica-title" class="section-heading" data-split><span>Software de</span>{" "}<span class="title-accent">Facturación Electrónica</span></h2>
+    {intro && <p class="body-text home-intro" data-reveal>{intro}</p>}
     {detailLink && <p class="home-detail"><a href={detailLink.href} class="link-brand small-text">{detailLink.label} <span aria-hidden="true">→</span></a></p>}
     <div class="home-section-content"><FeatureTabs views={views} label="Vistas del software de facturación electrónica Posmovi" idPrefix="home-invoicing" /></div>
   </div>
 </section>
-<script>
-  import { initRevealAnimations } from "../../utils/animations";
-  document.addEventListener('astro:page-load', initRevealAnimations);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRevealAnimations); else initRevealAnimations();
-</script>

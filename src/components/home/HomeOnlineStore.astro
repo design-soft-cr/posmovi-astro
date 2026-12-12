@@ -1,19 +1,19 @@
 ---
+import { adaptHomeSlides } from "../../utils/regionalCopy";
 import { Picture } from "astro:assets";
 import { onlineStoreSlides } from "../../data/modules/online-store";
 import "../../styles/home.css";
-interface Props { intro?: string; detailLink?: { href: string; label: string } }
-const { intro, detailLink } = Astro.props;
+import "../../styles/home-store.css";
+interface Props { adapt?: (text: string) => string; intro?: string; detailLink?: { href: string; label: string } }
+const { intro, detailLink, adapt = (text: string) => text } = Astro.props;
 ---
 <section class="home-band" id="tienda-en-linea" aria-labelledby="tienda-linea-title">
-  <div class="home-container"><h2 id="tienda-linea-title" class="section-heading"><span class="animate-text" style="--base-delay: 100ms;">Software de </span><span class="title-accent animate-block inline-block" style="--base-delay: 380ms;">Tienda en Línea</span></h2>
-    {intro && <p class="animate-block body-text home-intro" style="--base-delay: 420ms;">{intro}</p>}
-    {detailLink && <p class="home-detail"><a href={detailLink.href} class="link-brand small-text">{detailLink.label} <span aria-hidden="true">→</span></a></p>}
-    <div class="home-store-rows home-section-content">{onlineStoreSlides.map((slide) => <figure class="home-store-row animate-block"><div class="home-media"><Picture src={slide.image} alt={slide.alt} class={slide.position} formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080]} sizes="(min-width: 1024px) 48vw, 92vw" quality={74} /></div><figcaption class="home-feature-copy"><span class="home-badge">{slide.badge}</span><p class="home-eyebrow">{slide.eyebrow}</p><h3 class="card-heading">{slide.title} <span>{slide.titleAccent}</span></h3><p class="body-text">{slide.text}</p></figcaption></figure>)}</div>
+  <div class="home-container"><h2 id="tienda-linea-title" class="section-heading" data-split><span>Software de </span><span class="title-accent">Tienda en Línea</span></h2>
+    {intro && <p class="body-text home-intro" data-reveal>{intro}</p>}
+    {detailLink && <p class="home-detail" data-reveal><a href={detailLink.href} class="link-brand small-text">{detailLink.label} <span aria-hidden="true">→</span></a></p>}
+    <div class="home-store-rows home-section-content">{adaptHomeSlides(onlineStoreSlides, adapt).map((slide) => <figure class="home-store-row" data-store-row><div class="home-store-visual"><div class="home-media"><Picture src={slide.image} alt={slide.alt} class={slide.position} formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080]} sizes="(min-width: 1024px) 48vw, 92vw" quality={74} /></div></div><figcaption class="home-feature-copy"><span class="home-badge">{slide.badge}</span><p class="home-eyebrow">{slide.eyebrow}</p><h3 class="card-heading">{slide.homeTitle ?? slide.title} {!slide.homeTitle && <span>{slide.titleAccent}</span>}</h3><p class="body-text">{slide.homeText ?? slide.text}</p></figcaption></figure>)}</div>
   </div>
 </section>
 <script>
-  import { initRevealAnimations } from "../../utils/animations";
-  document.addEventListener('astro:page-load', initRevealAnimations);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initRevealAnimations); else initRevealAnimations();
+  import "../../utils/storeRows";
 </script>

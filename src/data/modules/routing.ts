@@ -12,6 +12,8 @@ export const routeSlides = [
     title: "Agrega direcciones",
     titleAccent: "sin complicarte",
     text: "Registra puntos de entrega, organiza información del cliente y prepara rutas claras para tu equipo operativo.",
+    homeTitle: "Direcciones de entrega",
+    homeText: "Registra puntos de entrega e información del cliente para preparar rutas claras para tu equipo.",
     position: "object-top"
   },
   {
@@ -22,6 +24,8 @@ export const routeSlides = [
     title: "Visualiza órdenes",
     titleAccent: "en tiempo real",
     text: "Consulta el estado de cada orden, reduce confusiones y mantén control sobre entregas pendientes o completadas.",
+    homeTitle: "Órdenes de entrega",
+    homeText: "Consulta el estado de cada orden para controlar entregas pendientes o completadas y reducir confusiones.",
     position: "object-top"
   },
   {
@@ -32,6 +36,8 @@ export const routeSlides = [
     title: "Coordina rutas",
     titleAccent: "desde tablets",
     text: "Dale a tu equipo una vista práctica para revisar direcciones, rutas y tareas mientras trabaja fuera del negocio.",
+    homeTitle: "Ruteo en tablet",
+    homeText: "Consulta direcciones, rutas y tareas desde tablets para coordinar el trabajo fuera del negocio.",
     position: "object-top"
   },
   {
@@ -42,6 +48,8 @@ export const routeSlides = [
     title: "Gestiona entregas",
     titleAccent: "desde el celular",
     text: "Controla visitas, entregas y procesos fuera del local con una app pensada para operaciones móviles.",
+    homeTitle: "App de entregas",
+    homeText: "Controla visitas, entregas y procesos desde el celular para dar seguimiento a las operaciones móviles.",
     position: "object-top"
   }
 ];

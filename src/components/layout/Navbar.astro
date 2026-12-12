@@ -311,7 +311,7 @@ const isLight = tone === "light";
     const controller = new AbortController();
     const { signal } = controller;
 
-    const setPageScrollLock = (open: boolean) => {
+    const setPageScrollLock = (_open: boolean) => {
       const html = document.documentElement;
       const body = document.body;
 

@@ -5,6 +5,9 @@ import panama from "@icons/flag-panama.svg?raw";
 import mexico from "@icons/flag-mexico.svg?raw";
 import colombia from "@icons/flag-colombia.svg?raw";
 import peru from "@icons/flag-peru.svg?raw";
+import venezuela from "@icons/flag-venezuela.svg?raw";
+import elSalvador from "@icons/flag-el-salvador.svg?raw";
+import argentina from "@icons/flag-argentina.svg?raw";
 
 interface Props {
   placement: "footer" | "mobile";
@@ -12,7 +15,7 @@ interface Props {
 }
 
 const { placement, tone = "dark" } = Astro.props;
-const flags: Record<string, string> = { "costa-rica": costaRica, panama, mexico, colombia, peru };
+const flags: Record<string, string> = { "costa-rica": costaRica, panama, mexico, colombia, peru, venezuela, "el-salvador": elSalvador, argentina };
 const page = findLocalizedPage(Astro.url.pathname);
 const current = findPathRegion(Astro.url.pathname) ?? (page ? homeRegions[0] : undefined);
 // Fuera de las portadas por país el contenido corresponde a la versión de Costa Rica.
@@ -38,7 +41,7 @@ const triggerProps: Record<string, string | boolean> = isMobile ? {} : { type: "
     <ul class="country-list">
       {homeRegions.map((region) => (
         <li>
-          <a data-country-option href={page ? `${region.path}${page}/` : region.path} hreflang={region.lang} lang={region.lang} aria-current={current?.slug === region.slug ? "page" : undefined}>
+          <a data-country-option data-country-slug={region.slug} href={page ? `${region.path}${page}/` : region.path} hreflang={region.lang} lang={region.lang} aria-current={current?.slug === region.slug ? "page" : undefined}>
             <span class="country-flag" aria-hidden="true" set:html={flag(region.flag, "list")}></span>
             <span>{region.name}</span>
             <span class="country-current" aria-hidden="true" hidden={current?.slug !== region.slug}>✓</span>
@@ -117,6 +120,14 @@ const triggerProps: Record<string, string | boolean> = isMobile ? {} : { type: "
     document.addEventListener("click", (event) => {
       const target = event.target;
       if (!(target instanceof Element)) return;
+      const option = target.closest<HTMLAnchorElement>("a[data-country-option]");
+      if (option && option.dataset.countrySlug !== undefined) {
+        try { localStorage.setItem("posmovi-country-choice", option.dataset.countrySlug); } catch { /* Se intenta con la sesión. */ }
+        try {
+          sessionStorage.setItem("posmovi-country-choice", option.dataset.countrySlug);
+          sessionStorage.setItem("posmovi-country", option.dataset.countrySlug);
+        } catch { /* El enlace sigue funcionando sin almacenamiento. */ }
+      }
       const trigger = target.closest<HTMLButtonElement>("[data-country-trigger]");
       if (!trigger) {
         if (active && !active.panel.contains(target)) close();

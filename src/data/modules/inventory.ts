@@ -11,6 +11,8 @@ export const inventorySlides = [
     title: "Controla existencias",
     titleAccent: "sin perder tiempo",
     text: "Consulta productos, movimientos y existencias desde una vista clara para tomar decisiones más rápido.",
+    homeTitle: "Inventario web",
+    homeText: "Consulta productos, movimientos y existencias en POSMOVI para tomar decisiones sobre tu inventario.",
     position: "object-center"
   },
   {
@@ -21,6 +23,8 @@ export const inventorySlides = [
     title: "Evita faltantes",
     titleAccent: "antes de vender",
     text: "Mantén visible tu inventario, detecta movimientos y reduce errores en la operación diaria.",
+    homeTitle: "Control de inventario",
+    homeText: "Visualiza existencias y movimientos de inventario para detectar faltantes y reducir errores diarios.",
     position: "object-center"
   },
   {
@@ -31,6 +35,8 @@ export const inventorySlides = [
     title: "Revisa productos",
     titleAccent: "desde cualquier lugar",
     text: "Accede a información clave del inventario cuando estás en bodega, mostrador o fuera del negocio.",
+    homeTitle: "Inventario móvil",
+    homeText: "Consulta el inventario desde el celular en bodega, mostrador o fuera del negocio.",
     position: "object-center"
   }
 ];

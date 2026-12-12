@@ -1,8 +1,9 @@
 ---
 import { Picture } from "astro:assets";
 import type { ImageMetadata } from "astro";
-type FeatureView = { alt: string; badge: string; eyebrow: string; title: string; titleAccent: string; text: string; position: string } & ({ type: "image"; image: ImageMetadata } | { type: "video"; video: string });
+type FeatureView = { alt: string; badge: string; eyebrow: string; title: string; titleAccent: string; text: string; homeTitle?: string; homeText?: string; position: string } & ({ type: "image"; image: ImageMetadata } | { type: "video"; video: string });
 import "../../styles/home.css";
+import "../../styles/home-tabs-motion.css";
 interface Props { views: FeatureView[]; label: string; idPrefix: string }
 const { views, label, idPrefix } = Astro.props;
 ---
@@ -12,12 +13,13 @@ const { views, label, idPrefix } = Astro.props;
   </div>
   <div class="home-tabs-panels">
     {views.map((slide, index) => <article class="home-feature" id={`${idPrefix}-panel-${index}`} data-home-panel>
-      <div class="home-media">{slide.type === 'video' ? <video data-src={slide.video} loop muted playsinline preload="none" aria-label={slide.alt} data-home-tab-video></video> : <Picture src={slide.image} alt={slide.alt} class={slide.position} formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080]} sizes="(min-width: 1024px) 64vw, 92vw" quality={74} />}</div>
-      <div class="home-feature-copy"><span class="home-badge">{slide.badge}</span><p class="home-eyebrow">{slide.eyebrow}</p><h3 class="card-heading">{slide.title} <span>{slide.titleAccent}</span></h3><p class="body-text">{slide.text}</p></div>
+      <div class="home-media">{slide.type === 'video' ? <video src={slide.video} class={slide.position} loop muted playsinline controls preload="none" aria-label={slide.alt} data-home-tab-video></video> : <Picture src={slide.image} alt={slide.alt} class={`home-media-image ${slide.position}`} formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080]} sizes="(min-width: 1024px) 64vw, 92vw" quality={74} />}</div>
+      <div class="home-feature-copy"><span class="home-feature-step" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><h3 class="card-heading">{slide.homeTitle ?? slide.title} {!slide.homeTitle && <span>{slide.titleAccent}</span>}</h3><p class="body-text">{slide.homeText ?? slide.text}</p></div>
     </article>)}
   </div>
 </div>
 <script>
+  import { createTabsMotion } from "../../utils/tabsMotion";
   const cleanups = new WeakMap<Element, () => void>();
   const init = () => document.querySelectorAll<HTMLElement>('[data-home-tabs]').forEach((root) => {
     if (cleanups.has(root)) return;
@@ -26,14 +28,17 @@ const { views, label, idPrefix } = Astro.props;
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-home-panel]'));
     if (!list || !tabs.length || tabs.length !== panels.length) return;
     const controller = new AbortController();
+    const motion = createTabsMotion();
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const desktop = matchMedia('(min-width: 1024px)');
     const visible = new WeakMap<HTMLVideoElement, boolean>();
     let active = 0;
     const updateVideo = (video: HTMLVideoElement) => {
       const panel = video.closest<HTMLElement>('[data-home-panel]');
-      const shouldLoad = !!panel && !panel.hidden && visible.get(video) === true;
+      const shouldLoad = !!panel && panel === panels[active] && visible.get(video) === true;
       video.controls = reduced.matches;
+      const toggle = video.parentElement?.querySelector<HTMLButtonElement>('.home-video-toggle');
+      if (toggle) toggle.hidden = reduced.matches;
       if (shouldLoad) {
         if (video.dataset.src && !video.getAttribute('src')) { video.src = video.dataset.src; video.load(); }
         if (!reduced.matches && video.dataset.userPaused !== '1') video.play().catch(() => {});
@@ -56,10 +61,12 @@ const { views, label, idPrefix } = Astro.props;
       video.parentElement?.appendChild(button); buttons.push(button);
     });
     const select = (index: number, focus = false) => {
+      const previous = active;
+      const changed = previous !== index;
       active = index;
-      videos.forEach((video) => { if (video.closest('[data-home-panel]') !== panels[index]) visible.set(video, false); });
-      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === active)); tab.tabIndex = i === active ? 0 : -1; panels[i].hidden = i !== active; });
+      tabs.forEach((tab, i) => { tab.setAttribute('aria-selected', String(i === active)); tab.tabIndex = i === active ? 0 : -1; panels[i].inert = i !== active; panels[i].setAttribute('aria-hidden', String(i !== active)); });
       videos.forEach(updateVideo);
+      if (changed) motion.transition(panels, index, previous);
       if (focus) tabs[active].focus();
     };
     list.setAttribute('role', 'tablist'); list.setAttribute('aria-label', root.dataset.label || '');
@@ -80,8 +87,8 @@ const { views, label, idPrefix } = Astro.props;
     const change = () => videos.forEach(updateVideo);
     const orient = () => list.setAttribute('aria-orientation', desktop.matches ? 'vertical' : 'horizontal');
     orient(); desktop.addEventListener('change', orient);
-    reduced.addEventListener('change', change); select(0); list.hidden = false;
-    cleanups.set(root, () => { observer.disconnect(); controller.abort(); reduced.removeEventListener('change', change); desktop.removeEventListener('change', orient); videos.forEach((video) => video.pause()); buttons.forEach((b) => b.remove()); cleanups.delete(root); });
+    reduced.addEventListener('change', change); select(0); root.dataset.ready = ''; list.hidden = false;
+    cleanups.set(root, () => { observer.disconnect(); controller.abort(); motion.dispose(); reduced.removeEventListener('change', change); desktop.removeEventListener('change', orient); videos.forEach((video) => { video.pause(); video.controls = true; }); buttons.forEach((b) => b.remove()); panels.forEach((panel) => { panel.inert = false; panel.removeAttribute('aria-hidden'); panel.removeAttribute('role'); panel.removeAttribute('aria-labelledby'); }); delete root.dataset.ready; list.hidden = true; cleanups.delete(root); });
   });
   document.addEventListener('astro:before-swap', () => document.querySelectorAll('[data-home-tabs]').forEach((root) => cleanups.get(root)?.()));
   document.addEventListener('astro:page-load', init);
