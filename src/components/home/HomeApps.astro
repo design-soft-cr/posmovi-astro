@@ -1,4 +1,5 @@
 ---
+import { adaptHomeSlides } from "../../utils/regionalCopy";
 import { Image, Picture } from "astro:assets";
 import { downloadSlides } from "../../data/modules/apps";
 import appStoreImg from "@images/download-on-the-apple-app-store.webp";
@@ -10,17 +11,17 @@ import edgeIcon from "@icons/edge.svg?raw";
 import firefoxIcon from "@icons/firefox.svg?raw";
 import safariIcon from "@icons/safari.svg?raw";
 import "../../styles/home.css";
-interface Props { intro: string }
-const { intro } = Astro.props;
+interface Props { adapt?: (text: string) => string; appStoreUrl?: string; intro: string }
+const { intro, adapt = (text: string) => text, appStoreUrl = "https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB" } = Astro.props;
 const browsers = [{ label: "Chrome", icon: chromeIcon }, { label: "Edge", icon: edgeIcon }, { label: "Firefox", icon: firefoxIcon }, { label: "Safari", icon: safariIcon }];
 ---
 <section class="home-band home-band--gray" id="descargar-app" aria-labelledby="descarga-app-title"><div class="home-container">
-  <h2 id="descarga-app-title" class="section-heading">Descarga la <span class="title-accent">App Posmovi</span></h2><p class="body-text home-intro">{intro}</p>
-  <div class="home-app-grid home-section-content">{downloadSlides.map((slide) => <article class="home-mosaic-card">
+  <h2 id="descarga-app-title" class="section-heading" data-split>Descarga la <span class="title-accent">App Posmovi</span></h2><p class="body-text home-intro" data-reveal>{intro}</p>
+  <div class="home-app-grid home-section-content">{adaptHomeSlides(downloadSlides, adapt).map((slide) => <article class="home-mosaic-card" data-reveal>
     <div class="home-mosaic-media"><Picture src={slide.image} alt={slide.alt} class={slide.position} formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[320, 480, 640, 828]} sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 92vw" quality={74} /></div>
     <div class="home-feature-copy"><span class="home-badge home-app-badge">{slide.type === "apple" && <span class="home-app-icon" set:html={appleIcon}></span>}{slide.type === "google" && <span class="home-app-icon" set:html={androidIcon}></span>}{slide.badge}</span>
-      <p class="home-eyebrow">{slide.eyebrow}</p><h3 class="card-heading">{slide.title} <span class="title-accent">{slide.titleAccent}</span></h3><p class="body-text">{slide.text}</p>
-      {slide.type === "apple" && <a href="https://apps.apple.com/cr/app/posmovi-factura-electronica/id1348795307?l=en-GB" target="_blank" rel="noopener noreferrer" aria-label="Descargar Posmovi en App Store"><Image src={appStoreImg} alt="Descargar Posmovi en App Store" class="home-store-badge" loading="lazy" widths={[120, 160, 200, 240]} sizes="10rem" quality={88} /></a>}
+      <p class="home-eyebrow">{slide.eyebrow}</p><h3 class="card-heading">{slide.homeTitle ?? slide.title} {!slide.homeTitle && <span class="title-accent">{slide.titleAccent}</span>}</h3><p class="body-text">{slide.homeText ?? slide.text}</p>
+      {slide.type === "apple" && <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" aria-label="Descargar Posmovi en App Store"><Image src={appStoreImg} alt="Descargar Posmovi en App Store" class="home-store-badge" loading="lazy" widths={[120, 160, 200, 240]} sizes="10rem" quality={88} /></a>}
       {slide.type === "google" && <a href="https://play.google.com/store/apps/details?id=com.posmoviapprn&hl=es&gl=US" target="_blank" rel="noopener noreferrer" aria-label="Descargar Posmovi en Google Play"><Image src={googlePlayImg} alt="Descargar Posmovi en Google Play" class="home-store-badge" loading="lazy" widths={[120, 160, 200, 240]} sizes="10rem" quality={88} /></a>}
       {slide.type === "web" && <div><div class="home-browser-icons" role="group" aria-label="Navegadores compatibles">{browsers.map((browser) => <span title={browser.label} class="home-app-icon" set:html={browser.icon}></span>)}</div><p class="small-text">Recomendamos <a class="link-brand" href="https://www.mozilla.org/es-ES/firefox/new/" target="_blank" rel="noopener noreferrer">Firefox</a></p></div>}
     </div>

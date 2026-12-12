@@ -31,10 +31,9 @@ const {
         <article class="home-faq-item">
           <button
             class="home-faq-question-row"
-            aria-expanded="false"
-            aria-controls={item.id}
             data-home-faq-toggle={item.id}
             type="button"
+            disabled
           >
             <span class="home-faq-question">{item.question}</span>
             <span class="home-faq-toggle-icon" aria-hidden="true">
@@ -44,7 +43,7 @@ const {
               </svg>
             </span>
           </button>
-          <div class="home-faq-answer" id={item.id} hidden>
+          <div class="home-faq-answer" id={item.id}>
             <p>{item.answer}</p>
           </div>
         </article>
@@ -55,41 +54,40 @@ const {
 
 <script>
   const initHomeFaq = () => {
-    const root = document.querySelector("[data-home-faq-root]");
-    if (!(root instanceof HTMLElement) || root.dataset.faqBound === "true") return;
-    root.dataset.faqBound = "true";
+    document.querySelectorAll<HTMLElement>("[data-home-faq-root]").forEach((root) => {
+      if (root.dataset.enhanced !== undefined) return;
 
-    const controller = new AbortController();
+      const controller = new AbortController();
+      const toggles = root.querySelectorAll<HTMLButtonElement>("[data-home-faq-toggle]");
 
-    root.querySelectorAll("[data-home-faq-toggle]").forEach((toggle) => {
-      toggle.addEventListener("click", () => {
-        if (!(toggle instanceof HTMLButtonElement)) return;
+      toggles.forEach((toggle) => {
+        const answerId = toggle.dataset.homeFaqToggle;
+        if (!answerId) return;
+        toggle.setAttribute("aria-controls", answerId);
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.disabled = false;
 
-        const currentId = toggle.dataset.homeFaqToggle;
-        const currentAnswer = currentId ? document.getElementById(currentId) : null;
-        const isExpanded = toggle.getAttribute("aria-expanded") === "true";
-
-        root.querySelectorAll("[data-home-faq-toggle]").forEach((otherToggle) => {
-          if (!(otherToggle instanceof HTMLButtonElement)) return;
-          const otherId = otherToggle.dataset.homeFaqToggle;
-          const otherAnswer = otherId ? document.getElementById(otherId) : null;
-
-          if (otherToggle !== toggle) {
+        toggle.addEventListener("click", () => {
+          const isExpanded = toggle.getAttribute("aria-expanded") === "true";
+          toggles.forEach((otherToggle) => {
             otherToggle.setAttribute("aria-expanded", "false");
-            if (otherAnswer instanceof HTMLElement) otherAnswer.hidden = true;
-          }
+          });
+          toggle.setAttribute("aria-expanded", isExpanded ? "false" : "true");
+        }, { signal: controller.signal });
+      });
+
+      root.dataset.enhanced = "";
+
+      document.addEventListener("astro:before-swap", () => {
+        controller.abort();
+        delete root.dataset.enhanced;
+        toggles.forEach((toggle) => {
+          toggle.disabled = true;
+          toggle.removeAttribute("aria-expanded");
+          toggle.removeAttribute("aria-controls");
         });
-
-        toggle.setAttribute("aria-expanded", isExpanded ? "false" : "true");
-        if (currentAnswer instanceof HTMLElement) {
-          currentAnswer.hidden = isExpanded;
-        }
-      }, { signal: controller.signal });
+      }, { once: true, signal: controller.signal });
     });
-
-    document.addEventListener("astro:before-swap", () => {
-      controller.abort();
-    }, { once: true });
   };
 
   document.addEventListener("astro:page-load", initHomeFaq);
@@ -166,6 +164,9 @@ const {
     background: transparent;
     padding: 1.15rem 1.2rem;
     text-align: left;
+  }
+
+  [data-enhanced] .home-faq-question-row {
     cursor: pointer;
   }
 
@@ -182,12 +183,16 @@ const {
   }
 
   .home-faq-toggle-icon {
-    display: inline-flex;
+    display: none;
     width: 1.5rem;
     height: 1.5rem;
     flex-shrink: 0;
     color: var(--color-brand);
     transition: transform 180ms ease, color 180ms ease;
+  }
+
+  [data-enhanced] .home-faq-toggle-icon {
+    display: inline-flex;
   }
 
   .home-faq-question-row[aria-expanded="true"] .home-faq-toggle-icon {
@@ -196,18 +201,23 @@ const {
   }
 
   .home-faq-answer {
-    max-height: 0;
-    overflow: hidden;
-    padding: 0 1.2rem;
-    transition: max-height 220ms ease, padding 220ms ease;
+    display: grid;
+    grid-template-rows: 1fr;
+    padding: 0 1.2rem 1.2rem;
+    transition: grid-template-rows 220ms ease, padding 220ms ease, visibility 0s;
   }
 
-  .home-faq-question-row[aria-expanded="true"] + .home-faq-answer {
-    max-height: 18rem;
-    padding: 0 1.2rem 1.2rem;
+  [data-enhanced] .home-faq-question-row[aria-expanded="false"] + .home-faq-answer {
+    grid-template-rows: 0fr;
+    padding-top: 0;
+    padding-bottom: 0;
+    visibility: hidden;
+    transition: grid-template-rows 220ms ease, padding 220ms ease, visibility 0s linear 220ms;
   }
 
   .home-faq-answer p {
+    min-height: 0;
+    overflow: hidden;
     margin: 0;
     color: var(--color-ink-muted);
     font-size: var(--font-size-small);
@@ -230,17 +240,14 @@ const {
     }
 
     .home-faq-answer {
-      padding: 0 1rem;
-    }
-
-    .home-faq-question-row[aria-expanded="true"] + .home-faq-answer {
       padding: 0 1rem 1rem;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .home-faq-toggle-icon,
-    .home-faq-answer {
+    .home-faq-answer,
+    [data-enhanced] .home-faq-question-row[aria-expanded="false"] + .home-faq-answer {
       transition: none;
     }
   }

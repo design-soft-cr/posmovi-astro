@@ -31,6 +31,7 @@ export const mx: RegionHome = {
     sales: "Del escaneo del producto al corte de caja: ventas, clientes, cobros e inventario trabajan sobre la misma información. Emite la factura electrónica (CFDI) ante el SAT en el mismo flujo.",
     routing: "Organiza direcciones, pedidos y entregas de tu equipo en la calle. El ruteo está disponible desde el plan Premium.",
     reports: "Revisa ventas, cortes de caja, cuentas por cobrar, utilidad y rotación. El número de reportes depende del plan.",
+    dashboardText: "Consulta ventas, inventario, caja y equipo de tu negocio en México desde un solo panel accesible.",
     dashboard: "Un solo tablero para ver ventas, rotación y desempeño del equipo, desde la computadora o el celular, y decidir con tus propios datos."
   },
   terms: {

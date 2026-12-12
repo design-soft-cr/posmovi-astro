@@ -31,6 +31,7 @@ export const pa: RegionHome = {
     sales: "De la selección del producto al cierre de caja: ventas, clientes, cobros e inventario quedan relacionados. Emite la factura electrónica ante la DGI en el mismo flujo.",
     routing: "Organiza direcciones, órdenes y entregas de tu equipo fuera del local. El ruteo está disponible desde el plan Premium.",
     reports: "Consulta ventas, cierres de caja, cuentas por cobrar, utilidad y rotación. La cantidad de reportes depende del plan.",
+    dashboardText: "Consulta ventas, inventario, caja y equipo de tu negocio en Panamá desde un solo panel accesible.",
     dashboard: "Mira ventas, rotación y desempeño del equipo en un solo panel, desde la web o el celular, para decidir con datos de tu negocio."
   },
   terms: {

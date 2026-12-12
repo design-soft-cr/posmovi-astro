@@ -10,6 +10,8 @@ export const crmSlides = [
     title: "Controla oportunidades",
     titleAccent: "en cada etapa",
     text: "Organiza clientes, procesos comerciales y oportunidades para que tu equipo venda con más seguimiento.",
+    homeTitle: "CRM de oportunidades",
+    homeText: "Organiza clientes, procesos comerciales y oportunidades en POSMOVI para dar seguimiento a cada etapa.",
     position: "object-center"
   },
   {
@@ -20,6 +22,8 @@ export const crmSlides = [
     title: "Dale seguimiento",
     titleAccent: "a cada cliente",
     text: "Visualiza el avance de tus negociaciones, prioriza contactos y evita que oportunidades importantes se pierdan.",
+    homeTitle: "Pipeline de ventas",
+    homeText: "Visualiza negociaciones y prioriza contactos en el CRM para dar seguimiento a las oportunidades.",
     position: "object-center"
   }
 ];

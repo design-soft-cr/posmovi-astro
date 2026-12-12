@@ -1,25 +1,23 @@
 ---
-import Bodegas from "@components/sections/Bodegas.astro";
-import CRM from "@components/sections/CRM.astro";
-import Contabilidad from "@components/sections/Contabilidad.astro";
-import DashboardGeneral from "@components/sections/DashboardGeneral.astro";
-import DescargaApp from "@components/sections/DescargaApp.astro";
-import FacturacionElectronica from "@components/sections/FacturacionElectronica.astro";
-import GestionarNegocio from "@components/sections/GestionarNegocio.astro";
+import HomeBusinessTypes from "@components/home/HomeBusinessTypes.astro";
+import HomePointOfSale from "@components/home/HomePointOfSale.astro";
+import HomeInvoicing from "@components/home/HomeInvoicing.astro";
+import HomeOnlineStore from "@components/home/HomeOnlineStore.astro";
+import HomeControl from "@components/home/HomeControl.astro";
+import HomeCRM from "@components/home/HomeCRM.astro";
+import HomeAdmin from "@components/home/HomeAdmin.astro";
+import HomeReports from "@components/home/HomeReports.astro";
+import HomeApps from "@components/home/HomeApps.astro";
+import HomeDashboard from "@components/home/HomeDashboard.astro";
 import Hero from "@components/sections/Hero.astro";
 import HomeFaq from "@components/sections/HomeFaq.astro";
-import Inventario from "@components/sections/Inventario.astro";
-import Marcadas from "@components/sections/Marcadas.astro";
 import OfferBanner from "@components/sections/OfferBanner.astro";
-import RRHH from "@components/sections/RRHH.astro";
-import RuteoEntregas from "@components/sections/RuteoEntregas.astro";
-import Reportes from "@components/sections/Reportes.astro";
-import SoftwarePuntoVenta from "@components/sections/SoftwarePuntoVenta.astro";
-import TiendaLinea from "@components/sections/TiendaLinea.astro";
+import "../../styles/home.css";
+import { applyVocabulary } from "../../utils/regionalCopy";
 import MainLayout from "@layouts/MainLayout.astro";
 import { homeRegions } from "../../data/homeRegions.mjs";
 import { homePlans } from "../../data/home-cr";
-import { regionHomes, regionSections, whatsappMessage, type RegionHome } from "../../data/regions";
+import { regionHomes, regionSections, type RegionHome } from "../../data/regions";
 
 export function getStaticPaths() {
   return regionHomes.map((home) => ({ params: { region: home.slug }, props: { home } }));
@@ -32,6 +30,8 @@ interface Props {
 const { home } = Astro.props;
 const region = homeRegions.find((entry) => entry.slug === home.slug)!;
 const sections = regionSections(home);
+const adapt = (section: typeof sections.base) => (text: string) => applyVocabulary(text, section.vocabulary);
+const baseCopy = adapt(sections.base);
 const faqItems = home.faq.map((item, index) => ({ id: `home-faq-${index + 1}`, ...item }));
 const { intros } = home;
 
@@ -101,23 +101,17 @@ const faqSchema = {
 >
   <OfferBanner />
   <Hero heading={home.hero.h1} />
-  <GestionarNegocio tone="sky-muted" adapt={sections.base}>
-    <Fragment slot="definition">
-      ¿Ventas, facturas e inventario por separado? POSMOVI une tu <a href="/sistema-pos-para-negocios/" class="link-brand">punto de venta</a>, <a href="/software-facturacion-electronica/" class="link-brand">facturación electrónica</a> e <a href="/control-de-inventario/" class="link-brand">inventario</a> en un solo sistema para tu negocio en {home.country}, en web, tablet y celular.
-    </Fragment>
-  </GestionarNegocio>
-  <SoftwarePuntoVenta tone="surface" adapt={sections.pointOfSale} intro={intros.pointOfSale} detailLink={{ href: "/sistema-pos-para-negocios/", label: "Conocer el sistema POS" }} />
-  <Inventario tone="sky-light" adapt={sections.base} intro={intros.inventory} detailLink={{ href: "/control-de-inventario/", label: "Ver el control de inventario" }} />
-  <TiendaLinea tone="gray" adapt={sections.base} intro={intros.onlineStore} detailLink={{ href: "/tienda-en-linea/", label: "Ver la tienda en línea" }} />
-  <CRM tone="sky" adapt={sections.base} intro={intros.crm} />
-  <Contabilidad tone="surface" adapt={sections.base} intro={intros.accounting} detailLink={{ href: "/contabilidad/", label: "Conocer el módulo contable" }} />
-  <RRHH tone="ice" adapt={sections.hr} intro={intros.hr} detailLink={{ href: "/rrhh/", label: "Ver el software de recursos humanos" }} />
-  <Marcadas tone="sky-light" adapt={sections.attendance} intro={intros.attendance} detailLink={{ href: "/control-asistencia/", label: "Conocer el control de asistencia" }} />
-  <DescargaApp tone="sky-strong" adapt={sections.apps} intro={intros.apps} />
-  <Bodegas tone="surface" adapt={sections.warehouses} intro={intros.warehouses} detailLink={{ href: "/control-de-inventario/", label: "Ver el control de inventario" }} />
-  <FacturacionElectronica tone="sky-muted" adapt={sections.sales} intro={intros.sales} detailLink={{ href: "/sistema-pos-para-negocios/", label: "Ver el sistema de punto de venta" }} />
-  <RuteoEntregas tone="gray" adapt={sections.base} intro={intros.routing} />
-  <Reportes tone="sky" adapt={sections.reports} intro={intros.reports} detailLink={{ href: "/reportes-y-utilidades/", label: "Ver reportes y utilidades" }} />
-  <DashboardGeneral tone="dark" description={intros.dashboard} whatsappText={whatsappMessage(home)} pricingLink />
-  <HomeFaq tone="sky-light" items={faqItems} description={home.faqDescription} />
+  <HomeBusinessTypes adapt={baseCopy}>
+    <Fragment slot="definition">{home.definition.opening} <a href="/sistema-pos-para-negocios/" class="link-brand">punto de venta</a>, <a href={home.slug === "sv" ? "/facturacion-electronica-dte-el-salvador/" : "/software-facturacion-electronica/"} class="link-brand">facturación electrónica</a> e <a href="/control-de-inventario/" class="link-brand">inventario</a> {home.definition.closing}</Fragment>
+  </HomeBusinessTypes>
+  <HomePointOfSale intro={intros.pointOfSale} adapt={adapt(sections.pointOfSale)} appStoreUrl={sections.pointOfSale.appStoreUrl} detailLink={{ href: "/sistema-pos-para-negocios/", label: "Conocer el sistema POS" }} />
+  <HomeInvoicing overrideHomeText intro={intros.sales} emissionText={sections.sales.slides[0].text} adapt={adapt(sections.sales)} detailLink={{ href: home.slug === "sv" ? "/facturacion-electronica-dte-el-salvador/" : "/software-facturacion-electronica/", label: "Ver el software de facturación electrónica" }} />
+  <HomeOnlineStore intro={intros.onlineStore} adapt={baseCopy} detailLink={{ href: "/tienda-en-linea/", label: "Ver la tienda en línea" }} />
+  <HomeControl inventory={intros.inventory} warehouses={intros.warehouses} routing={intros.routing} adapt={baseCopy} warehouseAdapt={adapt(sections.warehouses)} warehouseHeading={home.terms.warehouses.heading} inventoryLink={{ href: "/control-de-inventario/", label: "Ver el control de inventario" }} warehousesLink={{ href: "/control-de-inventario/", label: baseCopy("Ver el inventario entre bodegas") }} />
+  <HomeCRM intro={intros.crm} adapt={baseCopy} />
+  <HomeAdmin accounting={intros.accounting} hr={intros.hr} attendance={intros.attendance} adapt={baseCopy} hrAdapt={adapt(sections.hr)} hrOverrides={sections.hr.slides} attendanceAdapt={adapt(sections.attendance)} attendanceHeading={home.terms.attendanceHeading} accountingLink={{ href: "/contabilidad/", label: "Conocer el módulo contable" }} hrLink={{ href: "/rrhh/", label: "Ver el software de recursos humanos" }} attendanceLink={{ href: "/control-asistencia/", label: "Conocer el control de asistencia" }} />
+  <HomeReports intro={intros.reports} adapt={adapt(sections.reports)} detailLink={{ href: "/reportes-y-utilidades/", label: "Ver reportes y utilidades" }} />
+  <HomeApps intro={intros.apps} adapt={adapt(sections.apps)} appStoreUrl={sections.apps.appStoreUrl} />
+  <HomeDashboard description={intros.dashboard} text={intros.dashboardText ?? intros.dashboard} />
+  <div class="home-faq-split"><HomeFaq tone="surface" items={faqItems} description={home.faqDescription} /></div>
 </MainLayout>

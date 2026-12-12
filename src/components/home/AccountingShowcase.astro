@@ -1,0 +1,36 @@
+---
+import { adaptHomeSlides } from "../../utils/regionalCopy";
+import { Picture } from "astro:assets";
+import { accountingSlides } from "../../data/modules/accounting";
+import "../../styles/home-showcase.css";
+interface Props { adapt?: (text: string) => string }
+const { adapt = (text: string) => text } = Astro.props;
+const views = adaptHomeSlides(accountingSlides, adapt);
+---
+<div class="accounting-showcase" data-accounting-showcase>
+  <div class="accounting-showcase__controls">
+  <div class="accounting-showcase__list" data-accounting-list>
+    {views.map((slide, index) => <div class="accounting-showcase__item">
+      <h3 class="accounting-showcase__heading">
+        <span data-accounting-fallback-title>{slide.homeTitle ?? `${slide.title} ${slide.titleAccent}`}</span>
+        <button type="button" id={`accounting-showcase-tab-${index}`} data-accounting-tab hidden>{slide.homeTitle ?? `${slide.title} ${slide.titleAccent}`}</button>
+      </h3>
+      <p class="accounting-showcase__description body-text" data-accounting-description>{slide.homeText ?? slide.text}</p>
+      <span class="accounting-showcase__progress" aria-hidden="true"><span data-accounting-progress></span></span>
+    </div>)}
+  </div>
+  <button type="button" class="accounting-showcase__pause" data-accounting-pause hidden>Pausar avance automático</button>
+  </div>
+  <div class="accounting-showcase__visuals">
+    {views.map((slide, index) => <div class="accounting-showcase__panel" id={`accounting-showcase-panel-${index}`} data-accounting-panel>
+      <Picture src={slide.image} alt={slide.alt} formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080]} sizes="(min-width: 1024px) 60vw, 92vw" quality={74} />
+    </div>)}
+  </div>
+</div>
+<script>
+  import { initAccountingShowcases, cleanupAccountingShowcases } from "../../utils/accountingShowcase";
+  document.addEventListener("astro:page-load", initAccountingShowcases);
+  document.addEventListener("astro:before-swap", cleanupAccountingShowcases);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAccountingShowcases, { once: true });
+  else initAccountingShowcases();
+</script>

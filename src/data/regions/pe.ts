@@ -31,6 +31,7 @@ export const pe: RegionHome = {
     sales: "Del producto escogido al cierre de caja: ventas, clientes, cobros y stock comparten la misma información. Emite la factura electrónica ante la SUNAT en el mismo flujo.",
     routing: "Organiza direcciones, pedidos y repartos de tu equipo fuera del local. El ruteo está disponible desde el plan Premium.",
     reports: "Consulta ventas, cierres de caja, cuentas por cobrar, utilidad y rotación. La cantidad de reportes depende del plan.",
+    dashboardText: "Consulta ventas, inventario, caja y equipo de tu negocio en Perú desde un solo panel accesible.",
     dashboard: "Ve en un panel las ventas, la rotación y el rendimiento del equipo, desde la computadora o el celular."
   },
   terms: {

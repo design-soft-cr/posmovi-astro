@@ -11,6 +11,8 @@ export type PosSlide = {
   title: string;
   titleAccent: string;
   text: string;
+  homeTitle?: string;
+  homeText?: string;
   position: string;
   showStores?: boolean;
 } & (
@@ -28,6 +30,8 @@ export const posSlides: PosSlide[] = [
     title: "Tu negocio",
     titleAccent: "en tu bolsillo",
     text: "Vende desde tu teléfono celular en pasillos, eventos o entregas, con información sincronizada en tiempo real.",
+    homeTitle: "Punto de venta móvil",
+    homeText: "Vende desde el celular en eventos, entregas o pasillos con información sincronizada en tiempo real.",
     position: "object-center",
     showStores: true
   },
@@ -40,6 +44,8 @@ export const posSlides: PosSlide[] = [
     title: "¿Mostrador",
     titleAccent: "lento y saturado?",
     text: "Ahorra espacio y agiliza la atención con un sistema fluido, moderno y adaptable a pantallas táctiles.",
+    homeTitle: "Punto de venta en tablet",
+    homeText: "Usa pantallas táctiles para ahorrar espacio en el mostrador y agilizar la atención.",
     position: "object-center",
     showStores: true
   },
@@ -52,6 +58,8 @@ export const posSlides: PosSlide[] = [
     title: "Cobros rápidos y",
     titleAccent: "facturación sin errores",
     text: "Acelera tus ventas y gestiona tu negocio con seguridad, rapidez y respaldo automático en la nube.",
+    homeTitle: "Punto de venta y facturación",
+    homeText: "Gestiona ventas y facturación desde POSMOVI con respaldo automático de la información en la nube.",
     position: "object-center"
   },
   {
@@ -63,6 +71,8 @@ export const posSlides: PosSlide[] = [
     title: "Completa ventas en",
     titleAccent: "tiempo récord",
     text: "Emite comprobantes en segundos, evita filas largas y mantiene tu operación siempre conectada.",
+    homeTitle: "Comprobantes de venta",
+    homeText: "Emite comprobantes para reducir filas y mantener conectada la operación de tu negocio.",
     position: "object-center"
   }
 ];

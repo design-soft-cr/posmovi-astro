@@ -1,179 +1,46 @@
 ---
+import { adaptHomeSlides } from "../../utils/regionalCopy";
 import { Picture } from "astro:assets";
 import { businessSlides } from "../../data/modules/business";
 import "../../styles/home.css";
+interface Props { adapt?: (text: string) => string }
+const { adapt = (text: string) => text } = Astro.props;
 ---
 <section class="home-band home-band--gray home-bc-band" aria-labelledby="gestionar-title">
   <div class="home-container home-bc-head">
     <div>
-      <h2 id="gestionar-title" class="section-heading">¿Qué es <span class="title-accent">POSMOVI?</span></h2>
-      <p class="body-text home-intro"><slot name="definition">¿Ventas, facturas e inventario por separado? POSMOVI une tu <a href="/sistema-pos-para-negocios/" class="link-brand">punto de venta</a>, <a href="/software-facturacion-electronica/" class="link-brand">facturación electrónica</a> e <a href="/control-de-inventario/" class="link-brand">inventario</a> en un solo sistema, en web, tablet y celular.</slot></p>
+      <h2 id="gestionar-title" class="section-heading" data-split>¿Qué es <span class="title-accent">POSMOVI?</span></h2>
+      <p class="body-text home-intro" data-reveal><slot name="definition">¿Ventas, facturas e inventario por separado? POSMOVI une tu <a href="/sistema-pos-para-negocios/" class="link-brand">punto de venta</a>, <a href="/software-facturacion-electronica/" class="link-brand">facturación electrónica</a> e <a href="/control-de-inventario/" class="link-brand">inventario</a> en un solo sistema, en web, tablet y celular.</slot></p>
     </div>
   </div>
   <div class="home-bc" data-home-bc>
+    <canvas class="home-bc-gl" data-home-bc-gl aria-hidden="true"></canvas>
+    <div class="home-bc-viewport" data-home-bc-viewport role="region" aria-label="Tipos de negocio">
     <ul class="home-bc-track" data-home-bc-track aria-label="Tipos de negocio que pueden gestionarse con Posmovi. Desliza o utiliza las teclas de dirección para explorar." tabindex="0">
-      {businessSlides.map((slide, index) => <li class="home-bc-card" data-home-bc-card>
-        <div class="home-bc-surface">
-        <div class="home-bc-image"><Picture src={slide.image} alt={slide.alt} formats={["avif", "webp"]} fallbackFormat="webp" loading={index < 4 ? "eager" : "lazy"} widths={[320, 480, 640, 828]} sizes="(min-width: 1024px) 24rem, 80vw" quality={72} /></div>
-        <div class="home-bc-copy"><a href={slide.href} class="home-bc-title">{slide.eyebrow}</a></div>
-        </div>
+      {adaptHomeSlides(businessSlides, adapt).map((slide, index) => <li class="home-bc-card" data-home-bc-card>
+        <a href={slide.href} class="home-bc-title">
+          <Picture src={slide.image} alt={slide.alt} formats={["avif", "webp"]} fallbackFormat="webp" loading={index < 2 ? "eager" : "lazy"} decoding="async" widths={[320, 480, 640]} sizes="(min-width: 768px) 25vw, 85vw" quality={72} />
+          <span>{slide.eyebrow}</span>
+        </a>
       </li>)}
     </ul>
+    </div>
   </div>
 </section>
 <script>
-  import { initRevealAnimations } from "../../utils/animations";
-  const cleanups = new WeakMap<Element, () => void>();
+  import { initBusinessCarousel } from "../../utils/businessCarousel";
+  import { initScrollReveal } from "../../utils/scrollReveal";
+
+  let cleanup: (() => void) | undefined;
   const init = () => {
-    initRevealAnimations();
-    document.querySelectorAll<HTMLElement>('[data-home-bc]').forEach((root) => {
-      if (cleanups.has(root)) return;
-      const track = root.querySelector<HTMLElement>('[data-home-bc-track]');
-      const originals = Array.from(root.querySelectorAll<HTMLElement>('[data-home-bc-card]'));
-      if (!track || originals.length < 2) return;
-
-      // Las copias existen solo en el navegador; el HTML conserva un enlace por negocio.
-      const makeCopies = () => originals.map((card) => {
-        const copy = card.cloneNode(true) as HTMLElement;
-        copy.dataset.homeBcClone = 'true';
-        copy.setAttribute('aria-hidden', 'true');
-        copy.querySelectorAll<HTMLElement>('a, button').forEach((item) => item.tabIndex = -1);
-        copy.querySelectorAll<HTMLImageElement>('img').forEach((image) => { image.alt = ''; image.loading = 'lazy'; });
-        return copy;
-      });
-      const before = makeCopies();
-      const after = makeCopies();
-      track.prepend(...before);
-      track.append(...after);
-      const cards = [...before, ...originals, ...after];
-      const images = cards.map((card) => card.querySelector<HTMLElement>('.home-bc-image'));
-      const controller = new AbortController();
-      const { signal } = controller;
-      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-      const size = originals.length;
-      let frame = 0;
-      let motionFrame = 0;
-      let lastTime = 0;
-      let inView = false;
-      let pointerInside = false;
-      let dragging = false;
-      let touchActive = false;
-      let touchTimer = 0;
-      let pending: number | null = null;
-      let pendingTimer = 0;
-      let centered = size;
-      const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-      const current = () => Math.round(track.scrollLeft / step());
-      const update = () => {
-        frame = 0;
-        const width = step();
-        if (!width) return;
-        let index = current();
-        if (index < size || index >= size * 2) {
-          const shift = index < size ? size : -size;
-          track.scrollLeft += shift * width;
-          if (pending !== null) pending += shift;
-          index += shift;
-        }
-        centered = index;
-        const position = track.scrollLeft / width;
-        const halfViewport = track.clientWidth / 2;
-        images.forEach((image, i) => {
-          if (!image) return;
-          if (reduced.matches) { image.style.removeProperty('transform'); return; }
-          const relative = Math.max(-1, Math.min(1, ((i - position) * width) / halfViewport));
-          const curve = Math.abs(relative) ** 3;
-          const amount = window.innerWidth < 768 ? .5 : 1;
-          const scale = 1 + .4 * curve * amount;
-          const angle = -relative * 28 * amount;
-          const transform = `perspective(1100px) scaleY(${scale.toFixed(3)}) rotateY(${angle.toFixed(2)}deg)`;
-          if (image.style.transform !== transform) image.style.transform = transform;
-        });
-      };
-      const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
-      const canMove = () => inView && !document.hidden && !reduced.matches && !pointerInside && !dragging && !touchActive && !root.contains(document.activeElement);
-      const stopMotion = () => { if (motionFrame) cancelAnimationFrame(motionFrame); motionFrame = 0; lastTime = 0; track.classList.remove('is-autoplay'); };
-      const tick = (time: number) => {
-        motionFrame = 0;
-        if (!canMove()) { stopMotion(); return; }
-        if (lastTime) track.scrollLeft += Math.min(time - lastTime, 50) * .045;
-        lastTime = time;
-        schedule();
-        motionFrame = requestAnimationFrame(tick);
-      };
-      const startMotion = () => {
-        if (canMove() && !motionFrame) { track.classList.add('is-autoplay'); lastTime = 0; motionFrame = requestAnimationFrame(tick); }
-      };
-      const goTo = (index: number, behavior: ScrollBehavior = reduced.matches ? 'auto' : 'smooth') => {
-        pending = Math.max(0, Math.min(cards.length - 1, index));
-        clearTimeout(pendingTimer);
-        pendingTimer = window.setTimeout(() => { pending = null; }, 900);
-        track.scrollTo({ left: pending * step(), behavior });
-      };
-      track.addEventListener('scroll', schedule, { signal, passive: true });
-      reduced.addEventListener('change', () => { schedule(); if (reduced.matches) stopMotion(); else startMotion(); }, { signal });
-      const observer = new IntersectionObserver((entries) => {
-        inView = entries.some((entry) => entry.isIntersecting);
-        if (inView) startMotion(); else stopMotion();
-      }, { threshold: .1 });
-      observer.observe(root);
-      root.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') { pointerInside = true; stopMotion(); } }, { signal });
-      root.addEventListener('pointerleave', (event) => { if (event.pointerType === 'mouse') { pointerInside = false; startMotion(); } }, { signal });
-      root.addEventListener('focusin', stopMotion, { signal });
-      root.addEventListener('focusout', () => window.setTimeout(startMotion, 0), { signal });
-      document.addEventListener('visibilitychange', () => { if (document.hidden) stopMotion(); else startMotion(); }, { signal });
-      window.addEventListener('resize', () => { track.scrollTo({ left: centered * step(), behavior: 'auto' }); schedule(); }, { signal });
-      track.addEventListener('keydown', (event) => {
-        if (event.key === 'ArrowRight') { event.preventDefault(); goTo((pending ?? current()) + 1); }
-        else if (event.key === 'ArrowLeft') { event.preventDefault(); goTo((pending ?? current()) - 1); }
-      }, { signal });
-      track.addEventListener('dragstart', (event) => event.preventDefault(), { signal });
-
-      let startX = 0;
-      let startScroll = 0;
-      let moved = false;
-      track.addEventListener('pointerdown', (event) => {
-        if (event.pointerType !== 'mouse') { touchActive = true; clearTimeout(touchTimer); stopMotion(); return; }
-        if (event.button !== 0) return;
-        dragging = true; moved = false; startX = event.clientX; startScroll = track.scrollLeft; stopMotion();
-      }, { signal });
-      window.addEventListener('pointermove', (event) => {
-        if (!dragging) return;
-        const delta = event.clientX - startX;
-        if (Math.abs(delta) > 6 && !moved) { moved = true; track.classList.add('is-dragging'); }
-        if (moved) track.scrollLeft = startScroll - delta;
-      }, { signal });
-      const endDrag = () => {
-        if (touchActive) { clearTimeout(touchTimer); touchTimer = window.setTimeout(() => { touchActive = false; startMotion(); }, 1200); }
-        if (!dragging) return;
-        dragging = false;
-        if (moved) {
-          track.classList.remove('is-dragging');
-          goTo(current());
-          window.setTimeout(() => { moved = false; }, 0);
-        }
-        startMotion();
-      };
-      track.addEventListener('click', (event) => { if (moved) { event.preventDefault(); event.stopPropagation(); } }, { signal, capture: true });
-      window.addEventListener('pointerup', endDrag, { signal });
-      window.addEventListener('pointercancel', endDrag, { signal });
-
-      track.scrollTo({ left: size * step(), behavior: 'auto' });
-      update();
-      cleanups.set(root, () => {
-        clearTimeout(pendingTimer);
-        clearTimeout(touchTimer);
-        stopMotion();
-        observer.disconnect();
-        if (frame) cancelAnimationFrame(frame);
-        controller.abort();
-        before.forEach((card) => card.remove());
-        after.forEach((card) => card.remove());
-        cleanups.delete(root);
-      });
-    });
+    if (cleanup) return;
+    const root = document.querySelector<HTMLElement>("[data-home-bc]");
+    const stopCarousel = root ? initBusinessCarousel(root) : () => {};
+    const stopReveal = initScrollReveal();
+    cleanup = () => { stopCarousel(); stopReveal(); cleanup = undefined; };
   };
-  document.addEventListener('astro:before-swap', () => document.querySelectorAll('[data-home-bc]').forEach((root) => cleanups.get(root)?.()));
-  document.addEventListener('astro:page-load', init);
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true }); else init();
+  document.addEventListener("astro:before-swap", () => cleanup?.());
+  document.addEventListener("astro:page-load", init);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
 </script>

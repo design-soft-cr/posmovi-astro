@@ -14,6 +14,8 @@ export type InvoiceSlide = {
   title: string;
   titleAccent: string;
   text: string;
+  homeTitle?: string;
+  homeText?: string;
   position: string;
 } & (
   | { type: "image"; image: ImageMetadata }
@@ -41,6 +43,8 @@ export const invoiceSlides: InvoiceSlide[] = [
     title: "Cobra de forma",
     titleAccent: "rápida y dinámica",
     text: "Aprovecha pantallas táctiles para un flujo de caja más fluido, seleccionando productos visualmente y emitiendo comprobantes al instante.",
+    homeTitle: "Punto de venta táctil",
+    homeText: "Selecciona productos en pantallas táctiles y emite comprobantes para agilizar el flujo de caja.",
     position: "object-top"
   },
   {
@@ -52,6 +56,8 @@ export const invoiceSlides: InvoiceSlide[] = [
     title: "Lleva tu facturador",
     titleAccent: "en el bolsillo",
     text: "Emite facturas electrónicas desde tu smartphone. Ideal para ventas en ruta, eventos, entregas a domicilio y ferias comerciales.",
+    homeTitle: "Facturación electrónica móvil",
+    homeText: "Emite facturas electrónicas desde el celular para ventas en ruta, eventos, entregas y ferias comerciales.",
     position: "object-top"
   },
   {
@@ -63,6 +69,8 @@ export const invoiceSlides: InvoiceSlide[] = [
     title: "Completa ventas en",
     titleAccent: "tiempo récord",
     text: "Evita filas largas en tu mostrador. Posmovi procesa transacciones y emite documentos fiscales sin esperas.",
+    homeTitle: "Venta y facturación electrónica",
+    homeText: "Procesa transacciones y emite documentos fiscales con POSMOVI para reducir las filas en el mostrador.",
     position: "object-center"
   },
   {
@@ -74,6 +82,8 @@ export const invoiceSlides: InvoiceSlide[] = [
     title: "Control detallado",
     titleAccent: "de turnos",
     text: "Audita cada movimiento, registra pagos en efectivo o tarjeta y asegura que el dinero cuadre al final del día.",
+    homeTitle: "Cierre de caja por turno",
+    homeText: "Audita movimientos y registra pagos en efectivo o tarjeta para revisar el cierre de caja diario.",
     position: "object-top"
   },
   {
@@ -85,6 +95,8 @@ export const invoiceSlides: InvoiceSlide[] = [
     title: "Finaliza tu jornada",
     titleAccent: "rápidamente",
     text: "Revisa el resumen exacto de transacciones y completa el cierre diario directamente desde tu punto de venta.",
+    homeTitle: "Resumen para cierre de caja",
+    homeText: "Revisa las transacciones desde el punto de venta para completar el cierre de caja diario.",
     position: "object-top"
   },
   {
@@ -96,6 +108,8 @@ export const invoiceSlides: InvoiceSlide[] = [
     title: "Supervisa tu dinero",
     titleAccent: "desde cualquier lugar",
     text: "Recibe notificaciones instantáneas y revisa resúmenes de caja de todas tus sucursales sin importar dónde estés.",
+    homeTitle: "Auditoría remota de caja",
+    homeText: "Recibe notificaciones y consulta resúmenes de caja de tus sucursales desde cualquier lugar.",
     position: "object-top"
   }
 ];

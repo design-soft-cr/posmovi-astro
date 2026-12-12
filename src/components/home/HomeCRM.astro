@@ -1,12 +1,13 @@
 ---
+import { adaptHomeSlides } from "../../utils/regionalCopy";
 import { crmSlides } from "../../data/modules/crm";
 import Mosaic from "./Mosaic.astro";
 import "../../styles/home.css";
-interface Props { intro: string }
-const { intro } = Astro.props;
+interface Props { adapt?: (text: string) => string; intro: string }
+const { intro, adapt = (text: string) => text } = Astro.props;
 ---
 <section class="home-band" id="crm" aria-labelledby="crm-title"><div class="home-container">
-  <h2 id="crm-title" class="section-heading">Software <span class="title-accent">CRM</span></h2>
-  <p class="body-text home-intro">{intro}</p>
-  <div class="home-section-content"><Mosaic views={crmSlides} layout="crm" /></div>
+  <h2 id="crm-title" class="section-heading" data-split>Software <span class="title-accent">CRM</span></h2>
+  <p class="body-text home-intro" data-reveal>{intro}</p>
+  <div class="home-section-content"><Mosaic views={adaptHomeSlides(crmSlides, adapt)} layout="crm" /></div>
 </div></section>

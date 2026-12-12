@@ -35,3 +35,9 @@ export const adaptSlides = <T extends object>(slides: T[], adapt?: SectionAdapt)
     ...adapt.slides?.[index]
   }));
 };
+
+/** Adapta el texto visible de las tarjetas sin alterar recursos ni enlaces. */
+export const adaptHomeSlides = <T extends object>(slides: T[], adapt: (text: string) => string): T[] =>
+  slides.map((slide) => Object.fromEntries(
+    Object.entries(slide).map(([key, value]) => [key, typeof value === "string" && !fixedKeys.has(key) ? adapt(value) : value])
+  ) as T);

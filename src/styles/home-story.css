@@ -1,0 +1,34 @@
+/* The complete vertical story is the default, including without JavaScript. */
+.warehouse-story { color: var(--color-ink); }
+.warehouse-steps { display: grid; gap: 3rem; }
+.warehouse-step { min-width: 0; }
+.warehouse-image { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border: 1px solid var(--color-border-soft); border-radius: 1.5rem; background: var(--color-surface-alt); box-shadow: var(--shadow-card); }
+.warehouse-image picture, .warehouse-image img { display: block; width: 100%; height: 100%; }
+.warehouse-image img { object-fit: cover; object-position: top center; }
+.warehouse-inline-image { margin-bottom: 1.5rem; }
+.warehouse-copy { max-width: 32rem; }
+.warehouse-number { display: block; margin-bottom: 1rem; color: var(--color-ink-soft); font-size: clamp(2.5rem, 5vw, 5rem); font-weight: 600; line-height: 1; }
+.warehouse-heading { margin: 0 0 1rem; font-size: clamp(1.5rem, 2.4vw, 2.5rem); line-height: 1.15; letter-spacing: -.03em; }
+.warehouse-copy p { margin: 0; }
+.warehouse-counter, .warehouse-controls, .warehouse-stack { display: none; }
+#software-traslado-bodegas .home-section-content { margin-top: 2.5rem; }
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .warehouse-story[data-ready] .warehouse-layout { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(3rem, 6vw, 6rem); align-content: start; align-items: start; padding-bottom: 2rem; }
+  .warehouse-story[data-ready] .warehouse-panel { min-width: 0; }
+  .warehouse-story[data-ready] .warehouse-counter { display: block; margin-bottom: 1.5rem; font-size: clamp(3rem, 5vw, 5rem); font-weight: 600; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .warehouse-counter-total { color: var(--color-ink-soft); font-size: .35em; letter-spacing: 0; }
+  .warehouse-story[data-ready] .warehouse-steps { display: grid; gap: 0; }
+  .warehouse-story[data-ready] .warehouse-step { grid-area: 1 / 1; }
+  .warehouse-story[data-ready] .warehouse-inline-image { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); border: 0; }
+  .warehouse-story[data-ready] .warehouse-number { display: none; }
+  .warehouse-story[data-ready] .warehouse-controls { display: block; margin-top: 2rem; }
+  .warehouse-progress { height: 2px; overflow: hidden; background: var(--color-border-strong); }
+  .warehouse-progress span { display: block; width: 100%; height: 100%; background: var(--color-brand-700); transform: scaleX(0); transform-origin: left; }
+  .warehouse-nav { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+  .warehouse-nav button { display: grid; place-items: center; min-width: 2.75rem; min-height: 2.75rem; border: 0; border-radius: 50%; background: transparent; color: var(--color-ink-soft); font: inherit; font-size: .875rem; font-weight: 600; cursor: pointer; }
+  .warehouse-nav button[aria-current="step"] { background: var(--color-brand-900); color: var(--color-white); }
+  .warehouse-nav button:focus-visible { outline: 3px solid var(--color-brand-700); outline-offset: 3px; }
+  .warehouse-story[data-ready] .warehouse-stack { display: grid; min-width: 0; width: clamp(0px, calc(var(--warehouse-card-height) * 1.6), 100%); justify-self: center; }
+  .warehouse-card { grid-area: 1 / 1; }
+  #software-traslado-bodegas:has([data-warehouse-pin-ready]) + .home-control-section { margin-top: 0; }
+}

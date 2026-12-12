@@ -1,12 +1,13 @@
 ---
+import { adaptHomeSlides } from "../../utils/regionalCopy";
 import { reportSlides } from "../../data/modules/reports";
 import Mosaic from "./Mosaic.astro";
 import "../../styles/home.css";
-interface Props { intro: string; detailLink: { href: string; label: string } }
-const { intro, detailLink } = Astro.props;
+interface Props { adapt?: (text: string) => string; intro: string; detailLink: { href: string; label: string } }
+const { intro, detailLink, adapt = (text: string) => text } = Astro.props;
 ---
 <section class="home-band" id="software-reportes" aria-labelledby="reportes-title"><div class="home-container">
-  <h2 id="reportes-title" class="section-heading">Software de <span class="title-accent">Reportes</span></h2>
-  <p class="body-text home-intro">{intro}</p><p class="home-detail"><a href={detailLink.href} class="link-brand small-text">{detailLink.label} <span aria-hidden="true">→</span></a></p>
-  <div class="home-section-content"><Mosaic views={reportSlides} layout="reports" /></div>
+  <h2 id="reportes-title" class="section-heading" data-split>Software de <span class="title-accent">Reportes</span></h2>
+  <p class="body-text home-intro" data-reveal>{intro}</p><p class="home-detail" data-reveal><a href={detailLink.href} class="link-brand small-text">{detailLink.label} <span aria-hidden="true">→</span></a></p>
+  <div class="home-section-content"><Mosaic views={adaptHomeSlides(reportSlides, adapt)} layout="reports" /></div>
 </div></section>

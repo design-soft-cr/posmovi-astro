@@ -1,16 +1,70 @@
 ---
 import { Picture } from "astro:assets";
 import dashboardImg from "@images/Dashboard-Posmovi-Devices.webp";
-import whatsappIcon from "@icons/whatsapp.svg?raw";
 import "../../styles/home.css";
-interface Props { description: string }
-const { description } = Astro.props;
-const whatsappUrl = `https://wa.me/50670243401?text=${encodeURIComponent("Hola, vengo del sitio web de Posmovi y quiero contactar a ventas.")}`;
+interface Props { description?: string; text?: string }
+const { text = "Ventas, inventario, caja y rendimiento del equipo de tu negocio en un solo dashboard, en tiempo real y desde cualquier dispositivo." } = Astro.props;
 ---
-<section class="home-band" id="dashboard-general" aria-labelledby="dashboard-general-title"><div class="home-container"><div class="home-dashboard">
-  <div><p class="home-dashboard-eyebrow">Dashboard Gerencial</p><h2 id="dashboard-general-title" class="section-heading">Dashboard General de tu <span class="title-accent">Negocio</span></h2><p class="lead-text home-intro">{description}</p>
-    <div class="home-dashboard-actions"><a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="button-primary"><span class="home-app-icon" set:html={whatsappIcon}></span>Contactar a Ventas</a>
-      <a href="/precios/" class="button-secondary" data-track-event="click_pricing" data-track-category="conversion" data-track-location="home_dashboard" data-track-label="Ver precios" data-track-text="Ver precios"><svg class="home-app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"></path><circle cx="7.5" cy="7.5" r="1.25" fill="currentColor"></circle></svg>Ver precios</a></div>
-    <ul class="home-dashboard-features"><li>Reportes automatizados</li><li>Ventas en vivo</li><li>Multi-sucursal</li></ul>
-  </div><div class="home-dashboard-media"><Picture src={dashboardImg} alt="Dashboard general Posmovi en varios dispositivos" formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080]} sizes="(min-width: 1024px) 42vw, 88vw" quality={78} /></div>
-</div></div></section>
+<section class="dash-final" id="dashboard-general" data-dashboard-expand aria-labelledby="dashboard-general-title">
+  <div class="dash-pista" data-dashboard-track>
+    <div class="dash-escenario" data-dashboard-stage>
+      <div class="dash-cabeza" data-cabeza>
+        <h2 id="dashboard-general-title" class="dash-marca"><span class="dash-palabra" data-palabra>Dashboard General de tu Negocio</span></h2>
+        <p class="dash-regla" data-regla><span>Ventas en vivo</span><i aria-hidden="true"></i><span>Reportes automatizados</span></p>
+      </div>
+      <div class="dash-aro" data-aro aria-hidden="true"></div>
+      <div class="dash-tarjeta" data-dashboard-card>
+        <div class="dash-contenido" data-contenido>
+          <p class="dash-kicker" data-item data-dashboard-text>Dashboard de gestión</p>
+          <p class="dash-texto" data-item data-dashboard-text>{text}</p>
+          <div class="dash-sombra" data-item>
+            <div class="dash-imagen">
+              <Picture src={dashboardImg} alt="Dashboard general Posmovi en varios dispositivos" formats={["avif", "webp"]} fallbackFormat="webp" loading="lazy" widths={[480, 640, 828, 1080, 1440, 1920]} sizes="(min-width: 1200px) 1120px, 90vw" quality={78} />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  import "../../utils/dashboardExpand";
+</script>
+<style>
+  @property --dash-giro { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+  .dash-final { --dash-header: calc(4.5rem + env(safe-area-inset-top)); --dash-padding: clamp(1rem, 2.4vw, 2rem); position: relative; z-index: 2; background: var(--color-surface); color: #eef3ff; overflow-x: clip; border-radius: 0 0 clamp(1.75rem, 4vw, 3rem) clamp(1.75rem, 4vw, 3rem); }
+  .dash-escenario { position: relative; }
+  .dash-cabeza { padding: clamp(3rem, 8vw, 5rem) clamp(1.25rem, 4vw, 2.5rem) 2rem; color: var(--color-ink); }
+  .dash-marca { display: flex; justify-content: center; max-width: 90rem; margin: 0 auto; font-size: clamp(1.25rem, 3.8vw, 4rem); font-weight: 600; letter-spacing: -.055em; line-height: 1; white-space: nowrap; }
+  .dash-palabra { display: block; will-change: translate, opacity; }
+  .dash-regla { display: flex; align-items: center; gap: 1.25rem; max-width: 90rem; margin: clamp(.8rem, 1.6vw, 1.6rem) auto 0; color: var(--color-ink); font-size: .8rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .dash-regla i { flex: 1; height: 1px; background: rgb(16 27 51 / .14); }
+  .dash-aro { display: none; }
+  .dash-final[data-animado] .dash-aro { display: block; position: absolute; z-index: 1; inset: 0 0 -60px; background: conic-gradient(from var(--dash-giro), #0f1c3d 0deg, #2f5fd0 150deg, #a9cafa 230deg, #fff 262deg, #a9cafa 295deg, #2f5fd0 330deg, #0f1c3d 360deg); animation: dash-gira-aro 5s linear infinite; pointer-events: none; }
+  @keyframes dash-gira-aro { to { --dash-giro: 360deg; } }
+  @media (prefers-reduced-motion: reduce) { .dash-final[data-animado] .dash-aro { animation: none; } }
+  .dash-tarjeta { position: relative; z-index: 2; width: min(100% - 1.5rem, 76rem); margin: 1rem auto 0; overflow: hidden; border-radius: 2.5rem; background: radial-gradient(56rem 24rem at 50% 14%, rgb(47 95 208 / .6), transparent 70%), radial-gradient(40rem 20rem at 80% 88%, rgb(99 140 240 / .35), transparent 70%), radial-gradient(34rem 18rem at 12% 80%, rgb(99 102 241 / .25), transparent 70%), linear-gradient(rgb(238 243 255 / .05) 1px, transparent 0) 50% 0 / 80px 80px, linear-gradient(90deg, rgb(238 243 255 / .05) 1px, transparent 0) 50% 0 / 80px 80px, #0a1124; }
+  .dash-contenido { box-sizing: border-box; container-type: inline-size; display: grid; align-content: start; justify-items: center; row-gap: .75rem; padding: var(--dash-padding); }
+  .dash-kicker, .dash-texto { margin: 0; text-align: center; }
+  .dash-kicker { color: #eef3ff; font-size: .72rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+  .dash-texto { max-width: 40rem; color: rgb(238 243 255 / .78); font-size: clamp(.95rem, 1.3vw, 1.1rem); text-wrap: balance; }
+  .dash-sombra { width: 100%; filter: drop-shadow(0 1rem 2rem rgb(0 0 0 / .2)); }
+  .dash-imagen { aspect-ratio: 2547 / 1195; overflow: hidden; isolation: isolate; border-radius: 1.5rem; }
+  .dash-imagen :global(picture), .dash-imagen :global(img) { display: block; width: 100%; height: 100%; border-radius: inherit; }
+  .dash-imagen :global(img) { aspect-ratio: 2547 / 1195; object-fit: cover; }
+  .dash-final[data-animado] .dash-pista { height: 175svh; }
+  .dash-final[data-animado] .dash-escenario { position: sticky; top: var(--dash-header); height: calc(100svh - var(--dash-header)); overflow: hidden; }
+  .dash-final[data-animado] .dash-cabeza { position: absolute; inset: clamp(4.5rem, 10svh, 6rem) 0 auto; padding-block: 0; }
+  .dash-final[data-animado] .dash-tarjeta { position: absolute; inset: 0 0 -60px; width: auto; margin: 0; border-radius: 0; will-change: clip-path; }
+  .dash-final[data-animado] .dash-contenido { position: absolute; top: var(--t1); left: 50%; translate: -50% 0; width: var(--w1); height: var(--h1); padding: var(--dash-padding); }
+  .dash-final[data-animado] [data-item] { will-change: opacity, translate, filter; }
+  @media (width < 768px), (height < 600px) {
+    .dash-cabeza { padding: 2.5rem 1.25rem 1rem; }
+    .dash-marca { font-size: clamp(1.5rem, 7vw, 2rem); line-height: 1.1; white-space: normal; text-align: center; text-wrap: balance; }
+    .dash-regla { justify-content: center; flex-wrap: wrap; gap: .5rem 1rem; margin-top: 1rem; font-size: .7rem; text-align: center; }
+    .dash-regla i { flex: 0 0 1.5rem; }
+    .dash-tarjeta { margin-top: 0; border-radius: 1.5rem; }
+    .dash-contenido { padding: 1.25rem; }
+    .dash-imagen { border-radius: 1rem; }
+  }
+</style>

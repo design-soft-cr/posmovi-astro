@@ -345,7 +345,7 @@ const supportEmail = "soporte@posmovi.com";
   }
 </style>
 
-<script define:vars={{ TURNSTILE_SITE_KEY }}>
+<script is:inline define:vars={{ TURNSTILE_SITE_KEY }}>
   const initContactForm = () => {
     const form = document.getElementById("contactForm");
     if (!form || form.dataset.initialized === "true") return;

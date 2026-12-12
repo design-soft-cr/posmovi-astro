@@ -1,7 +1,7 @@
 // Registro de las portadas por país. Es JavaScript plano porque también lo usa astro.config.mjs
 // para declarar las alternativas hreflang en el sitemap.
 
-/** @typedef {{ slug: "" | "pa" | "mx" | "co" | "pe", path: string, lang: string, name: string, flag: string }} HomeRegion */
+/** @typedef {{ slug: "" | "pa" | "mx" | "co" | "pe" | "ve" | "sv" | "ar", path: string, lang: string, name: string, flag: string }} HomeRegion */
 
 /** @type {readonly HomeRegion[]} */
 export const homeRegions = [
@@ -9,7 +9,10 @@ export const homeRegions = [
   { slug: "pa", path: "/pa/", lang: "es-PA", name: "Panamá", flag: "panama" },
   { slug: "mx", path: "/mx/", lang: "es-MX", name: "México", flag: "mexico" },
   { slug: "co", path: "/co/", lang: "es-CO", name: "Colombia", flag: "colombia" },
-  { slug: "pe", path: "/pe/", lang: "es-PE", name: "Perú", flag: "peru" }
+  { slug: "pe", path: "/pe/", lang: "es-PE", name: "Perú", flag: "peru" },
+  { slug: "ve", path: "/ve/", lang: "es-VE", name: "Venezuela", flag: "venezuela" },
+  { slug: "sv", path: "/sv/", lang: "es-SV", name: "El Salvador", flag: "el-salvador" },
+  { slug: "ar", path: "/ar/", lang: "es-AR", name: "Argentina", flag: "argentina" }
 ];
 
 /** @param {string} pathname */
@@ -24,7 +27,7 @@ export const homeAlternates = () => [
   { hreflang: "x-default", path: "/" }
 ];
 
-/** Páginas disponibles para los cinco países. */
+/** Páginas disponibles para los países. */
 export const localizedPages = ["precios", "contacto", "sistema-pos-para-negocios", "control-de-inventario", "navidad"];
 export const indexedPages = ["sistema-pos-para-negocios", "control-de-inventario", "navidad"];
 

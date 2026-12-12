@@ -40,7 +40,9 @@ export const regionSections = (region: RegionHome) => {
       vocabulary,
       appStoreUrl,
       slides: {
-        0: { text: `Genera facturas y comprobantes electrónicos ante ${authority} a partir de los datos de la venta, sin digitarlos dos veces.` },
+        0: { text: ["ve", "sv", "ar"].includes(region.slug)
+          ? `Organiza los datos de venta y consulta con el equipo la disponibilidad de facturación electrónica para ${country} y los requisitos de ${authority}.`
+          : `Genera facturas y comprobantes electrónicos ante ${authority} a partir de los datos de la venta, sin digitarlos dos veces.` },
         4: { badge: terms.cashClose, alt: `Módulo de ${cashCloseLower} y control de turnos en Posmovi` }
       }
     } satisfies SectionAdapt,

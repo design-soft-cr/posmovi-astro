@@ -164,7 +164,7 @@ const messageIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
 
 <div class="offer-page-transition" aria-hidden="true"></div>
 
-<script define:vars={{ CONTACT_ENDPOINT, TURNSTILE_SITE_KEY }}>
+<script is:inline define:vars={{ CONTACT_ENDPOINT, TURNSTILE_SITE_KEY }}>
   const initOfferContactForm = () => {
     const form = document.getElementById("offerContactForm");
     if (!form || form.dataset.initialized === "true") return;

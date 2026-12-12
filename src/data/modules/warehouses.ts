@@ -13,6 +13,8 @@ export const warehouseSlides = [
     title: "Transferencia de",
     titleAccent: "productos",
     text: "Gestiona traslados de mercadería. Controla pedidos en espera, en trámite, aprobados y rechazados fácilmente.",
+    homeTitle: "Transferencia de productos",
+    homeText: "Gestiona traslados de mercadería y consulta pedidos en espera, en trámite, aprobados o rechazados.",
     position: "object-top"
   },
   {
@@ -23,6 +25,8 @@ export const warehouseSlides = [
     title: "Recepción de",
     titleAccent: "mercadería",
     text: "Revisa los traslados aprobados por otras bodegas que están listos para ingresar a tu inventario físico.",
+    homeTitle: "Recepción de mercadería",
+    homeText: "Revisa los traslados aprobados por otras bodegas para preparar su ingreso al inventario físico.",
     position: "object-top"
   },
   {
@@ -33,6 +37,8 @@ export const warehouseSlides = [
     title: "Peticiones de",
     titleAccent: "otras sucursales",
     text: "Revisa las solicitudes de productos enviadas por otras tiendas y aprueba o rechaza los envíos rápidamente.",
+    homeTitle: "Solicitudes entre sucursales",
+    homeText: "Revisa pedidos de productos de otras tiendas y aprueba o rechaza los envíos entre sucursales.",
     position: "object-top"
   },
   {
@@ -43,6 +49,8 @@ export const warehouseSlides = [
     title: "Registro histórico",
     titleAccent: "detallado",
     text: "Mantén una auditoría completa de envíos exitosos y traslados rechazados entre todos tus locales comerciales.",
+    homeTitle: "Histórico de traslados",
+    homeText: "Consulta envíos exitosos y traslados rechazados entre locales para auditar los movimientos de mercadería.",
     position: "object-top"
   },
   {
@@ -53,6 +61,8 @@ export const warehouseSlides = [
     title: "Gestión central de",
     titleAccent: "bodegas",
     text: "Administra todas las ubicaciones de almacenamiento de tu empresa y controla el inventario de cada una por separado.",
+    homeTitle: "Gestión de bodegas",
+    homeText: "Administra las ubicaciones de almacenamiento y controla el inventario de cada bodega por separado.",
     position: "object-top"
   }
 ];

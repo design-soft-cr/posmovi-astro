@@ -1,6 +1,6 @@
-export type RegionSlug = "pa" | "mx" | "co" | "pe";
+export type RegionSlug = "pa" | "mx" | "co" | "pe" | "ve" | "sv" | "ar";
 
-/** Todo lo propio de un país. Lo que comparten las cuatro portadas vive en shared.ts. */
+/** Todo lo propio de un país. Lo que comparten las portadas vive en shared.ts. */
 export type RegionHome = {
   slug: RegionSlug;
   country: string;
@@ -26,6 +26,7 @@ export type RegionHome = {
     routing: string;
     reports: string;
     dashboard: string;
+    dashboardText?: string;
   };
   terms: {
     vocabulary: readonly (readonly [string, string])[];
